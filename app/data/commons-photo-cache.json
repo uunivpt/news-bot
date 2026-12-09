@@ -15,8 +15,15 @@
     "photo": null
   },
   "Akhilesh Yadav": {
-    "checked_at": "2026-11-17T16:51:10.108291+00:00",
-    "photo": null
+    "checked_at": "2026-12-09T16:50:57.089415+00:00",
+    "photo": {
+      "image_credit": "Harshv7777",
+      "image_license": "cc0",
+      "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "image_source": "wikimedia-commons",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Shri_Akhilesh_Yadav.png",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Shri_Akhilesh_Yadav.png/1280px-Shri_Akhilesh_Yadav.png"
+    }
   },
   "Amit Shah": {
     "checked_at": "2026-12-02T07:51:19.057724+00:00",
