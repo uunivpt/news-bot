@@ -33,6 +33,17 @@
     "checked_at": "2026-12-05T08:51:20.079689+00:00",
     "photo": null
   },
+  "Donald Trump": {
+    "checked_at": "2026-12-15T07:50:59.938828+00:00",
+    "photo": {
+      "image_credit": "Daniel Torok",
+      "image_license": "pdm",
+      "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image_source": "wikimedia-commons",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg/1280px-Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg"
+    }
+  },
   "Elon Musk": {
     "checked_at": "2026-11-19T02:50:55.368070+00:00",
     "photo": {
