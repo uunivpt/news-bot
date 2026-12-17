@@ -17,8 +17,8 @@
         "name": "World Bank · World Development Indicators",
         "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=IN",
         "data_url": "https://api.worldbank.org/v2/country/IND/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100&source=2",
-        "updated_on": "2026-11-11",
-        "retrieved_on": "2026-12-16",
+        "updated_on": "2026-12-16",
+        "retrieved_on": "2026-12-17",
         "license": "CC BY 4.0",
         "license_url": "https://data.worldbank.org/summary-terms-of-use"
       },
@@ -34,19 +34,19 @@
         },
         {
           "label": "2022",
-          "value": 7.6093649776932
+          "value": 7.85399867475213
         },
         {
           "label": "2023",
-          "value": 7.210224629335
+          "value": 7.32458491438675
         },
         {
           "label": "2024",
-          "value": 7.09927893176518
+          "value": 7.19386279098725
         },
         {
           "label": "2025",
-          "value": 7.56666179284244
+          "value": 7.81882437165595
         }
       ]
     },
@@ -65,7 +65,7 @@
         "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IN",
         "data_url": "https://api.worldbank.org/v2/country/IND/indicator/FP.CPI.TOTL.ZG?format=json&per_page=100&source=2",
         "updated_on": "2026-11-11",
-        "retrieved_on": "2026-12-16",
+        "retrieved_on": "2026-12-17",
         "license": "CC BY 4.0",
         "license_url": "https://data.worldbank.org/summary-terms-of-use"
       },
@@ -112,8 +112,8 @@
         "name": "World Bank · World Development Indicators",
         "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=IN",
         "data_url": "https://api.worldbank.org/v2/country/IND/indicator/SL.UEM.TOTL.ZS?format=json&per_page=100&source=2",
-        "updated_on": "2026-11-11",
-        "retrieved_on": "2026-12-16",
+        "updated_on": "2026-12-16",
+        "retrieved_on": "2026-12-17",
         "license": "CC BY 4.0",
         "license_url": "https://data.worldbank.org/summary-terms-of-use"
       },
