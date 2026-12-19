@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 from xml.sax.saxutils import escape
@@ -51,6 +52,19 @@ def _date(value):
         return None
 
 
+@lru_cache(maxsize=1)
+def _exam_hosts():
+    from app.official_exams import sources
+    return tuple(host for source in sources() if source.get("enabled") for host in source["allowed_hosts"])
+
+
+def _official_document(url):
+    from app.source_http import public_http_url
+    if not urlsplit(url).path.lower().endswith(".pdf"):
+        return False
+    return public_http_url(url, _exam_hosts())
+
+
 def is_indexable(row, now=None):
     """Require genuine original-source context; exclusion is NOT a fact-check."""
     if not isinstance(row, dict) or row.get("status", "published") != "published":
@@ -76,7 +90,10 @@ def is_indexable(row, now=None):
         return False
     published = _date(row.get("published_at_site") or row.get("published_at_iso") or row.get("published_at"))
     if not published:
-        return False
+        # An official PDF may have no published date. Do not invent one.
+        return (row.get("source_type") == "official_exam"
+                and not any(row.get(k) for k in ("published_at_site", "published_at_iso", "published_at"))
+                and _official_document(url))
     current = now or datetime.now(timezone.utc)
     if published > current + timedelta(minutes=30):
         return False
@@ -85,7 +102,7 @@ def is_indexable(row, now=None):
 
 def is_report_eligible(row, now=None):
     """Preserve full-report standards independently of web indexing."""
-    if not is_indexable(row, now):
+    if row.get("source_type") == "official_exam" or not is_indexable(row, now):
         return False
     # Automated RSS summaries are useful as a source directory, but they are
     # not automatically unique search articles. Leave them browsable and
@@ -130,7 +147,11 @@ def eligible_articles(rows, now=None, *, predicate=is_indexable):
 
 
 def news_sitemap_xml(rows, now=None):
-    articles = eligible_articles(rows, now=now)
+    return selected_sitemap_xml(eligible_articles(rows, now=now))
+
+
+def selected_sitemap_xml(articles):
+    """Serialize an already checked page without ranking the archive twice."""
     entries = "".join("<url><loc>" + escape(SITE_ORIGIN + canonical_path(r)) + "</loc></url>" for r in articles)
     return '<?xml version="1.0" encoding="UTF-8"?>' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + "</urlset>"
 

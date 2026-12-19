@@ -243,8 +243,10 @@ def _hindi_rows():
  return [dict(row) for row in rows]
 
 def _validated_hindi_rows(payload):
+ from app.live_publication import source_withheld
  return [dict(row) for row in payload if isinstance(row,dict) and row.get('title') and
-  str(row.get('category') or '').lower()=='hindi' and row.get('status','published')=='published' and _safe_source_url(row.get('url'))]
+  str(row.get('category') or '').lower()=='hindi' and row.get('status','published')=='published'
+  and row.get('public_source') and _safe_source_url(row.get('url')) and not source_withheld(row['url'])]
 
 
 def _official_exam_payload():
@@ -989,6 +991,7 @@ def _article_html(row):
   "publisher":{"@type":"Organization","name":"PoliticsHub.in","url":SITE_ORIGIN,"logo":{"@type":"ImageObject","url":SITE_ORIGIN+"/favicon.svg"}},
   "mainEntityOfPage":{"@type":"WebPage","@id":canonical},"isAccessibleForFree":True
  }
+ if row.get("source_type")=="official_exam":data["@type"]="Article"
  if published_at:
   data["datePublished"]=pub_iso
  if modified_iso:
@@ -1762,25 +1765,27 @@ def public_search():
  if period not in {"all","day","week","month"}:return jsonify({"error":"Invalid search period"}),400
  cutoff=time.time()-{"day":1,"week":7,"month":30}[period]*86400 if period!="all" else 0
  database=None
+ overlay_applied=False
  try:
   database=db()
   if hosted_enabled():
    from app.hosted_publication import overlay
-   rows=overlay(database,_archive_rows(search=q)+_snapshot_rows('all',q))
+   rows=overlay(database,_archive_rows(search=q)+_snapshot_rows('all',q)+matching_news(_hindi_rows()+_official_exam_rows(),q))
    rows=matching_news(rows,q)
+   overlay_applied=True
   else:rows=[dict(row) for row in database.search_public(q)]+_archive_rows(database,q)
  except RuntimeError:
   rows=_snapshot_rows("all",q)+_archive_rows(search=q)
  finally:
   if database is not None:database.close()
- rows+=matching_news(_hindi_rows()+_official_exam_rows(),q)
+ if not overlay_applied:rows+=matching_news(_hindi_rows()+_official_exam_rows(),q)
  # Deduplicate identities, not similar headlines across different news dates.
  unique=[]; ids=set(); urls=set()
  for row in rows:
   if str(row["id"]) in ids or row.get("url") in urls:continue
   ids.add(str(row["id"])); urls.add(row.get("url"))
   row["category"]=normalize_category(row.get("category"),row.get("title"),row.get("bot_summary") or row.get("summary"))
-  if not _matches_public_desk(row,category):continue
+  if category!="all" and not _matches_public_desk(row,category):continue
   if source and str(row.get("source_name") or row.get("source") or "").casefold()!=source:continue
   if cutoff and _public_timestamp(row)<cutoff:continue
   unique.append(row)
@@ -2588,13 +2593,25 @@ def _sitemap_static_xml():
  return "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"+body+"</urlset>"
 
 
+def _discovery_feed():
+ # IDs retired by archive consolidation resolve to a newer canonical article.
+ from app.live_publication import source_withheld
+ result=[]
+ for row in _snapshot_rows("all")+_hindi_rows():
+  if source_withheld(row.get("url")):continue
+  current=public_archive.by_id(row.get("id"))
+  if current and str(current["id"])!=str(row.get("id")):continue
+  result.append(row)
+ return result
+
+
 def _published_sitemap_rows():
  try:
   database=db()
   try:
    if hosted_enabled():
     from app.hosted_publication import overlay
-    visible=overlay(database,_snapshot_rows('all')+_archive_rows(discovery=True))
+    visible=overlay(database,_discovery_feed()+_archive_rows(discovery=True))
     approved=[int(row['id']) for row in visible if row.get('approved_at')]
     bodies={}
     ph='%s' if database._postgres else '?'
@@ -2612,12 +2629,18 @@ def _published_sitemap_rows():
     "AND LOWER(COALESCE(source_type,''))<>'telegram' "
     "ORDER BY COALESCE(NULLIF(published_at_site,''),published_at) DESC,id DESC"
    ).fetchall()
-   return [dict(row) for row in rows]+_archive_rows(database,discovery=True)
+   hindi=_hindi_rows()
+   overrides=database.archive_overrides(hindi) if hindi else []
+   hidden_ids={str(r["id"]) for r in overrides}
+   hidden_urls={r["url"] for r in overrides}
+   from app.live_publication import source_withheld
+   current=[r for r in hindi if str(r["id"]) not in hidden_ids and r["url"] not in hidden_urls and not source_withheld(r["url"])]
+   return [dict(row) for row in rows]+current+_archive_rows(database,discovery=True)
   finally:
    database.close()
  except (RuntimeError, PostgresError):
   # A transient PostgreSQL outage must not turn sitemap discovery into HTTP 500.
-  return _snapshot_rows("all")+_archive_rows(discovery=True)
+  return _discovery_feed()+_archive_rows(discovery=True)
 
 
 def _discovery_row(row):
@@ -2639,7 +2662,7 @@ def _discovery_row(row):
 def seo_archive():
  # Only genuinely index-eligible, available stories receive discovery links.
  raw=request.args.get("page","1")
- if not raw.isdigit() or len(raw)>5 or int(raw)<1:
+ if not raw.isascii() or not raw.isdigit() or len(raw)>5 or int(raw)<1:
   return Response("Not found",status=404)
  page=int(raw)
  try:
@@ -2670,6 +2693,15 @@ def seo_archive():
   pager+='<a href="'+prev+'">← Newer stories</a> '
  if start+per_page<len(stories):
   pager+='<a href="/archive/?page='+str(page+1)+'">Older stories →</a>'
+ total=(len(stories)+per_page-1)//per_page
+ if total>1:
+  # Halve the distance to either end, keeping adjacent links for reading.
+  jumps={1,(page+1)//2,(page+total+1)//2,total}
+  pager+=' <span aria-current="page">Page '+str(page)+' of '+str(total)+'</span>'
+  for target in sorted(jumps):
+   if abs(target-page)<=1:continue
+   href="/archive/" if target==1 else "/archive/?page="+str(target)
+   pager+=' · <a href="'+href+'">Page '+str(target)+'</a>'
  if not stories and page==1:
   items.append('<li><p>No additional long-form reports are currently available. Read our <a href="/guides/election-results.html">election verification guide</a> or visit <a href="/maharashtra/">Maharashtra coverage</a>.</p></li>')
  page_html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>News Archive'+(" · Page "+str(page) if page>1 else "")+' — PoliticsHub.in</title><meta name="description" content="Browse the source-linked, published news reports from PoliticsHub.in."><link rel="canonical" href="'+html.escape(canonical,quote=True)+'"><link rel="stylesheet" href="/assets/site.css?v=phui23"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/polish.css?v=phui30"><script src="/assets/ui.js?v=phui30" defer></script></head><body><header id="hd"><div class="top"><a class="logo" href="/"><img src="/favicon.svg" alt="PoliticsHub.in"></a><nav><a href="/">Home</a> · <a href="/india/">India</a> · <a href="/politics/">Politics</a> · <a href="/world/">World</a></nav></div></header><main class="wrap" style="max-width:1000px;padding:38px 22px"><h1>News Archive</h1><p>Browse individual published reports. Every headline opens its dedicated article page.</p><ol style="list-style:none;padding:0">'+''.join(items)+'</ol><nav aria-label="Archive pages">'+pager+'</nav></main><footer><div class="wrap"><p>PoliticsHub.in · <a href="/">Home</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/contact.html">Contact</a></p></div></footer></body></html>'
@@ -2726,7 +2758,8 @@ def _news_sitemap_page(page):
  chunk=SITEMAP_PAGE_SIZE
  if (page-1)*chunk >= len(selected) and page!=1:
   return Response("Not found",status=404)
- xml=news_sitemap_xml(selected[(page-1)*chunk:page*chunk])
+ from app.seo_indexing import selected_sitemap_xml
+ xml=selected_sitemap_xml(selected[(page-1)*chunk:page*chunk])
  if page==1:
   xml=xml.replace("</urlset>",standalone_sitemap_url_xml()+"</urlset>")
  return Response(xml,mimetype="application/xml",headers={"Cache-Control":"public,max-age=300,s-maxage=300"})

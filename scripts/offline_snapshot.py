@@ -280,6 +280,30 @@ def load_mobile_reviewed(path=MOBILE_REVIEWED):
     except (ValueError, OSError) as exc:
         raise RuntimeError("Invalid reviewed feed; existing snapshot preserved") from exc
 
+def published_hindi_briefs(path):
+    """Retain public Hindi links alongside the main feed on archive refresh."""
+    from app.source_http import public_http_url
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if not isinstance(rows, list):
+        return []
+    result = []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("category") != "hindi":
+            continue
+        if row.get("public_source") is not True or row.get("status") != "published" or row.get("source_type") != "rss":
+            continue
+        url = row.get("url")
+        if not isinstance(url, str) or not valid_url(url) or not public_http_url(url):
+            continue
+        expected = 1_000_000_000_000 + int(hashlib.sha256(url.encode("utf-8")).hexdigest()[:11], 16)
+        if row.get("id") == expected and row.get("title") and row.get("summary"):
+            result.append(row)
+    return result
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     sources = load_sources()
@@ -319,7 +343,7 @@ def main():
     result, fresh = build(current, collected, now)
     result, mobile_changes = merge_mobile_reviewed(result, mobile, now)
     fresh += mobile_changes
-    retain_public_records(current + result)
+    retain_public_records(published_hindi_briefs(OUTPUT.with_name("hindi-news.json")) + current + result)
     newest = max((parse_date(row.get("published_at")) for row in result), default=None)
     age_minutes = max(0, int((now - newest).total_seconds() / 60)) if newest else None
     log.info("Feed freshness: newest=%s age_minutes=%s; sources_ok=%s sources_failed=%s", newest, age_minutes, good, len(failed))
