@@ -709,15 +709,18 @@ def _is_source_supplied_image(row):
 
 
 def _public_image_path(row):
- # Every published story gets a branded editorial poster. The poster renderer
- # uses the bot's already-collected, rights-cleared source photo when available;
- # otherwise it creates a typography-led branded card without inventing a photo.
- if isinstance(row,dict) and row.get("source_type")=="x" and row.get("status")=="published":
-  try:return "/api/x-card/"+str(int(row.get("id")))
-  except (TypeError,ValueError):return ""
- if not isinstance(row,dict) or row.get("status")!="published":return ""
- try:return "/api/poster/"+str(int(row.get("id")))
- except (TypeError,ValueError):return ""
+ from app.commons_photos import valid_photo
+ if not isinstance(row,dict) or row.get("status","published")!="published":return ""
+ try:item_id=int(row.get("id"))
+ except (TypeError,ValueError,OverflowError):return ""
+ if item_id<=0:return ""
+ if row.get("source_type")=="x" and row.get("status")=="published":
+  return f"/api/x-card/{item_id}"
+ if valid_photo(row):return row["image_url"]
+ if _is_source_supplied_image(row):return f"/api/image/{item_id}"
+ # A public projection may already contain the validated local proxy path.
+ if row.get("image_url")==f"/api/image/{item_id}":return row["image_url"]
+ return f"/api/poster/{item_id}" if row.get("status")=="published" else ""
 
 
 def _safe_public_image_origin(url):
@@ -1000,9 +1003,17 @@ def _article_html(row):
  photo_html=""
  if photo_url:
   caption="PoliticsHub editorial poster · News source: "+html.escape(str(row.get("source_name") or "PoliticsHub"))
-  if row.get("image_credit") and row.get("image_license"):
-   caption+=" · Visual credit: "+html.escape(str(row.get("image_credit")))
-  photo_html="<figure class='ahero'><img data-news-photo src='"+html.escape(photo_url,quote=True)+"' alt='PoliticsHub editorial poster: "+html.escape(title,quote=True)+"' loading='eager' decoding='async'><figcaption class='ph-photo-credit'>"+caption+"</figcaption></figure>"
+  alt="PoliticsHub editorial poster: "
+  if valid_photo(row) and photo_url==row["image_url"]:
+   alt="Illustrative archive photo: "
+   caption=alt+html.escape(str(row.get("image_credit") or "Wikimedia Commons"))
+   for label,key in (("Photo source","image_source_url"),("License","image_license_url")):
+    caption+=' · <a rel="noopener noreferrer" href="'+html.escape(row[key],quote=True)+'">'+label+'</a>'
+  elif photo_url.startswith("/api/image/"):
+   alt="Photo: "
+   caption=alt+html.escape(str(row.get("image_credit") or row.get("source_name") or "Public domain"))
+   caption+=" · "+html.escape(str(row.get("image_license") or ""))
+  photo_html="<figure class='ahero'><img data-news-photo src='"+html.escape(photo_url,quote=True)+"' alt='"+alt+html.escape(title,quote=True)+"' loading='eager' decoding='async'><figcaption class='ph-photo-credit'>"+caption+"</figcaption></figure>"
 
  return f"""<!doctype html>
 <html lang="{language}"><head>
@@ -1086,7 +1097,7 @@ def admin_page():
 def security_headers(response):
  response.headers["X-Content-Type-Options"]="nosniff"
  response.headers["X-Frame-Options"]="DENY"
- response.headers["Referrer-Policy"]="strict-origin-when-cross-origin"
+ response.headers.setdefault("Referrer-Policy","strict-origin-when-cross-origin")
  response.headers["Permissions-Policy"]="camera=(), microphone=(), geolocation=(), payment=(), usb=()"
  response.headers["Strict-Transport-Security"]="max-age=63072000; includeSubDomains; preload"
  response.headers["Content-Security-Policy"]="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://fundingchoicesmessages.google.com https://www.gstatic.com https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://www.google.com https://www.googletagmanager.com https://www.googleadservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; media-src 'self' https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://fundingchoicesmessages.google.com https://www.google.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src 'self' https://fundingchoicesmessages.google.com https://www.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; worker-src 'self'; upgrade-insecure-requests"

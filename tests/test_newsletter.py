@@ -13,6 +13,16 @@ from app.newsletter import (
 
 
 class NewsletterTests(unittest.TestCase):
+    def test_token_pages_keep_private_response_headers(self):
+        from api.index import app
+        client = app.test_client()
+        for path in ("/newsletter/confirm", "/newsletter/unsubscribe"):
+            response = client.get(path, query_string={"token": "fixture"})
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.headers["Referrer-Policy"], "no-referrer")
+            self.assertIn("no-store", response.headers["Cache-Control"])
+            self.assertIn("noindex", response.headers["X-Robots-Tag"])
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.db = NewsDatabase(path=str(Path(self.tmp.name) / "news.db"))
