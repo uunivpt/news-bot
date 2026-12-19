@@ -11,7 +11,6 @@ import logging
 import os
 import re
 from datetime import datetime, timedelta, timezone
-from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -19,8 +18,8 @@ from app.public_archive import retain_public_records
 from app.collector import load_sources
 from app.news_api import collect_newsdata
 from app.category_routing import normalize_category
-from app.rss import collect_rss
-from app.source_text import source_text
+from app.rss import collect_rss_candidates, parse_date, rss_limit
+from app.source_text import source_text, complete_excerpt, reader_headline, HONORIFIC
 from app.normalize import normalize_url
 
 OUTPUT = Path("public/news-data.json")
@@ -45,22 +44,6 @@ def is_source_error_page(title):
 
 
 
-def parse_date(value):
-    if not value:
-        return None
-    raw = str(value).strip()
-    try:
-        stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-    except (TypeError, ValueError):
-        try:
-            stamp = parsedate_to_datetime(raw)
-        except (TypeError, ValueError, IndexError):
-            return None
-    if stamp.tzinfo is None:
-        stamp = stamp.replace(tzinfo=timezone.utc)
-    return stamp.astimezone(timezone.utc)
-
-
 def clean_text(value):
     return source_text(value)
 
@@ -71,9 +54,6 @@ def valid_url(value):
         return parsed.scheme == "https" and bool(parsed.hostname) and not parsed.username
     except ValueError:
         return False
-
-
-from app.source_text import complete_excerpt, reader_headline, HONORIFIC
 
 
 def public_story(item, now):
@@ -118,7 +98,42 @@ def public_story(item, now):
     }
 
 
+def select_stories(items, now, make_story, limit):
+    """Only distinct, publishable URLs consume the per-source quota."""
+    selected = {}
+    for item in items:
+        story = make_story(item, now)
+        if story:
+            selected.setdefault(normalize_url(story["url"]), story)
+            if len(selected) >= limit:
+                break
+    return list(selected.values())
+
+
 def build(current, collected, now):
+    return merge_stories(current, (public_story(item, now) for item in collected), now)
+
+
+def newer_rss_brief(old, story):
+    """Refresh only a changed, unedited brief from the same publisher."""
+    if old.get("source_type") != "rss" or story["source_type"] != "rss":
+        return False
+    if any(old.get(field) for field in ("bot_article", "article", "status", "phone_public_id",
+                                        "canonical_public_id", "editorial_featured", "approved_at")):
+        return False
+    if any(old.get(field) != story[field] for field in ("id", "url", "source_name")):
+        return False
+    if old.get("summary") != old.get("bot_summary"):
+        return False
+    previous = parse_date(old.get("published_at"))
+    return (previous is not None and previous == parse_date(old.get("published_at_site"))
+            and parse_date(story["published_at"]) > previous
+            and (old.get("title"), old.get("summary")) != (story["title"], story["summary"]))
+
+
+def merge_stories(current, stories, now):
+    from app.live_publication import publication_key
+
     indexed = {}
     fresh = 0
     for row in current:
@@ -130,7 +145,7 @@ def build(current, collected, now):
         published = parse_date(row.get("published_at") or row.get("published_at_site"))
         if not published or published > now + timedelta(minutes=30) or now - published > ARCHIVE_AGE:
             continue
-        key = str(row["url"]).strip()
+        key = publication_key(row)
         row = dict(row)
         repaired = False
         for field in ("summary", "bot_summary"):
@@ -144,15 +159,18 @@ def build(current, collected, now):
         row["category"] = normalize_category(row.get("category"), row.get("title"), row.get("summary") or row.get("bot_summary"))
         indexed[key] = row
 
-    for item in collected:
-        story = public_story(item, now)
+    for story in stories:
         if not story:
             continue
-        key = story["url"]
+        key = publication_key(story)
         if key in indexed:
             # Repair older incomplete emergency excerpts without duplicating stories.
             old = indexed[key]
-            if HONORIFIC.search(old.get("summary") or ""):
+            if newer_rss_brief(old, story):
+                for field in ("title", "summary", "bot_summary", "published_at", "published_at_site", "category"):
+                    old[field] = story[field]
+                fresh += 1
+            elif HONORIFIC.search(old.get("summary") or ""):
                 old.update(summary=story["summary"], bot_summary=story["summary"])
                 fresh += 1
             elif old.get("source_type") == "newsdata" and old.get("summary") != story["summary"]:
@@ -164,6 +182,7 @@ def build(current, collected, now):
                     and str(old.get("image_credit") or "").strip()):
                     for field in ("image_url", "image_source", "image_license", "image_credit", "image_source_url"):
                         story[field] = old.get(field)
+                story.update(id=old["id"], url=old["url"])
                 indexed[key] = story
                 fresh += 1
             continue
@@ -309,19 +328,27 @@ def main():
     sources = load_sources()
     now = datetime.now(timezone.utc)
     collected = []
-    good = 0
+    responded = 0
+    productive = 0
     failed = []
     # Only providers whose APIs/feed metadata are explicitly enabled.
     # Private sites and Telegram scraping are intentionally excluded.
-    for source_type, fn in (("newsdata", collect_newsdata), ("rss", collect_rss)):
+    for source_type in ("newsdata", "rss"):
         for source in sources.get(source_type, []):
-            if not source.get("enabled", True) or not source.get("public_source", False):
+            if not source.get("enabled", True) or source.get("public_source") is not True:
                 continue
             try:
-                items = fn(source)
-                collected.extend(items)
-                good += 1
-                log.info("%s: %s source items", source.get("name"), len(items))
+                if source_type == "rss":
+                    items = collect_rss_candidates(source, now)
+                    limit = rss_limit(source)
+                else:
+                    items = collect_newsdata(source)
+                    limit = len(items)
+                stories = select_stories(items, now, public_story, limit)
+                collected.extend(stories)
+                responded += 1
+                productive += bool(stories)
+                log.info("%s: candidates=%s eligible=%s", source.get("name"), len(items), len(stories))
             except Exception as exc:
                 failed.append(str(source.get("name") or source_type))
                 log.warning("Feed source unavailable: %s (%s)", source.get("name"), type(exc).__name__)
@@ -336,21 +363,22 @@ def main():
             log.warning("Ignoring corrupt local snapshot (%s)", type(exc).__name__)
 
     mobile = load_mobile_reviewed()
-    if not good and not any(mobile_reviewed_story(row, now) for row in mobile):
+    if not responded and not any(mobile_reviewed_story(row, now) for row in mobile):
         log.error("All offline feed sources failed; preserving last published snapshot")
         raise SystemExit(1)
 
-    result, fresh = build(current, collected, now)
+    result, fresh = merge_stories(current, collected, now)
     result, mobile_changes = merge_mobile_reviewed(result, mobile, now)
     fresh += mobile_changes
     retain_public_records(published_hindi_briefs(OUTPUT.with_name("hindi-news.json")) + current + result)
     newest = max((parse_date(row.get("published_at")) for row in result), default=None)
     age_minutes = max(0, int((now - newest).total_seconds() / 60)) if newest else None
-    log.info("Feed freshness: newest=%s age_minutes=%s; sources_ok=%s sources_failed=%s", newest, age_minutes, good, len(failed))
+    log.info("Feed freshness: newest=%s age_minutes=%s; responded=%s with_eligible=%s failed=%s",
+             newest, age_minutes, responded, productive, len(failed))
     report_path = os.getenv("GITHUB_STEP_SUMMARY")
     if report_path:
         with open(report_path, "a", encoding="utf-8") as report:
-            report.write(f"\n### Public feed freshness\nSuccessful sources: {good}; failed sources: {len(failed)}; new/updated stories: {fresh}.\n\nNewest source story: {newest.isoformat() if newest else 'none'}; age: {age_minutes} minutes.\n")
+            report.write(f"\n### Public feed freshness\nSources responding: {responded}; with eligible stories: {productive}; failed sources: {len(failed)}; new/updated stories: {fresh}.\n\nNewest source story: {newest.isoformat() if newest else 'none'}; age: {age_minutes} minutes.\n")
     if age_minutes is None or age_minutes > 180:
         log.warning("No source story within the last three hours; check provider delay and source availability")
         if os.getenv("GITHUB_ACTIONS"):
