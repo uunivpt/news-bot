@@ -37,10 +37,15 @@ class SEOIndexingTests(unittest.TestCase):
         self.assertEqual(len(list(root)),1)
         self.assertEqual(root[0][0].text,SITE_ORIGIN+canonical_path(row))
 
-    def test_unreviewed_source_only_rss_is_browsable_but_not_indexable(self):
+    def test_rss_brief_gets_web_discovery_without_news_promotion(self):
         original = example()
         original["source_type"] = "rss"
-        self.assertFalse(is_indexable(original))
+        original["bot_article"] = ""
+        self.assertTrue(is_indexable(original))
+        self.assertIn(canonical_path(original), news_sitemap_xml([original]))
+        self.assertNotIn(canonical_path(original), google_news_sitemap_xml([original]))
+        original["bot_article"] = example()["bot_article"]
+        self.assertNotIn(canonical_path(original), google_news_sitemap_xml([original]))
         original["editorial_value"] = True
         self.assertTrue(is_indexable(original))
         original["editorial_value"] = False
@@ -61,15 +66,15 @@ class SEOIndexingTests(unittest.TestCase):
         with api.app.test_request_context("/"):
             public_unreviewed = api._publicize(unreviewed)
         self.assertFalse(public_unreviewed["seo_reviewed"])
-        self.assertFalse(is_indexable(public_unreviewed))
-        self.assertIn("noindex,follow", api._article_html(public_unreviewed))
+        self.assertTrue(is_indexable(public_unreviewed))
+        self.assertNotIn("noindex,follow", api._article_html(public_unreviewed))
 
     def test_excludes_thin_future_unsourced_and_telegram(self):
         row=example()
         mutations=(
-            {"bot_article":""},{"bot_article":"short"}, {"public_source":False},
+            {"bot_article":"","summary":"","bot_summary":""}, {"public_source":False},
             {"source_type":"telegram"},{"url":"http://example.org/news"},
-            {"title":"Short"}, {"published_at":(datetime.now(timezone.utc)+timedelta(days=2)).isoformat()},
+            {"title":""}, {"published_at":(datetime.now(timezone.utc)+timedelta(days=2)).isoformat()},
             {"status":"pending"},
         )
         for change in mutations:
@@ -169,7 +174,7 @@ class SEOIndexingTests(unittest.TestCase):
             resp2=client.get("/api/seo-article/india/44-incorrect-slug")
             self.assertEqual(resp2.status_code,301)
             self.assertEqual(resp2.headers["Location"],SITE_ORIGIN+canonical)
-        with patch.object(api,"_public_row_by_id",return_value=dict(row,bot_article="short")):
+        with patch.object(api,"_public_row_by_id",return_value=dict(row,bot_article="short",public_source=False)):
             noindex=client.get("/api/seo-article"+canonical)
             self.assertIn('noindex,follow',noindex.get_data(as_text=True))
             self.assertNotIn("pagead2.googlesyndication.com",noindex.get_data(as_text=True))

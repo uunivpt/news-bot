@@ -1,8 +1,4 @@
-"""Canonical URLs and conservative eligibility for search-engine sitemaps.
-
-Source of truth for both Google discovery XML and page-level indexability.
-Never put missing/thin/unattributed articles into the discoverable sitemap.
-"""
+"""Web discovery includes public briefs. News and ads retain stricter checks."""
 from __future__ import annotations
 
 import re
@@ -61,17 +57,6 @@ def is_indexable(row, now=None):
         return False
     if not row.get("public_source") or str(row.get("source_type") or "").lower() == "telegram":
         return False
-    # Automated RSS summaries are useful as a source directory, but they are
-    # not automatically unique search articles. Leave them browsable and
-    # source-linked; only promote separately curated or explicitly reviewed
-    # RSS copy to Google's article discovery surfaces.
-    if str(row.get("source_type") or "").lower() == "rss" and not (
-        row.get("editorial_value")
-        or str(row.get("fact_check_status") or "").lower() == "reviewed"
-        or row.get("seo_reviewed") is True
-        or row.get("ads_eligible") is True
-    ):
-        return False
     try:
         if int(row.get("id") or 0) <= 0:
             return False
@@ -87,15 +72,7 @@ def is_indexable(row, now=None):
     title = re.sub(r"\s+", " ", str(row.get("title") or "")).strip()
     lead = re.sub(r"\s+", " ", str(row.get("bot_summary") or row.get("summary") or "")).strip()
     article = str(row.get("bot_article") or row.get("article") or "").strip()
-    if not 5 <= len(title.split()) <= 28 or len(title) > 210:
-        return False
-    if "..." in title or "…" in title or lead.endswith(("...", "…", "read more")):
-        return False
-    if len(lead) < 80 or len(article) < 300 or len(article.split()) < 45:
-        return False
-    if re.sub(r"\s+", " ", article).strip().casefold() == lead.casefold():
-        # A publisher excerpt repeated as its own article is a reading aid,
-        # not a separate full report for the search/news sitemap.
+    if not title or not (article or lead):
         return False
     published = _date(row.get("published_at_site") or row.get("published_at_iso") or row.get("published_at"))
     if not published:
@@ -106,10 +83,41 @@ def is_indexable(row, now=None):
     return True
 
 
-def eligible_articles(rows, now=None):
+def is_report_eligible(row, now=None):
+    """Preserve full-report standards independently of web indexing."""
+    if not is_indexable(row, now):
+        return False
+    # Automated RSS summaries are useful as a source directory, but they are
+    # not automatically unique search articles. Leave them browsable and
+    # source-linked; only promote separately curated or explicitly reviewed
+    # RSS copy to the Google News sitemap.
+    if str(row.get("source_type") or "").lower() == "rss" and not (
+        row.get("editorial_value")
+        or str(row.get("fact_check_status") or "").lower() == "reviewed"
+        or row.get("seo_reviewed") is True
+        or row.get("ads_eligible") is True
+    ):
+        return False
+    title = re.sub(r"\s+", " ", str(row.get("title") or "")).strip()
+    lead = re.sub(r"\s+", " ", str(row.get("bot_summary") or row.get("summary") or "")).strip()
+    article = str(row.get("bot_article") or row.get("article") or "").strip()
+    if not 5 <= len(title.split()) <= 28 or len(title) > 210:
+        return False
+    if "..." in title or "…" in title or lead.endswith(("...", "…", "read more")):
+        return False
+    if len(lead) < 80 or len(article) < 300 or len(article.split()) < 45:
+        return False
+    if re.sub(r"\s+", " ", article).strip().casefold() == lead.casefold():
+        # A publisher excerpt repeated as its own article is a reading aid,
+        # not a separate full report for the search/news sitemap.
+        return False
+    return True
+
+
+def eligible_articles(rows, now=None, *, predicate=is_indexable):
     seen_ids, seen_urls, eligible = set(), set(), []
     for row in rows:
-        if not is_indexable(row, now=now):
+        if not predicate(row, now=now):
             continue
         key, url = int(row["id"]), str(row["url"]).strip()
         if key in seen_ids or url in seen_urls:
@@ -167,7 +175,7 @@ def google_news_sitemap_xml(rows, now=None):
     current = now or datetime.now(timezone.utc)
     start = current - timedelta(hours=48)
     candidates = []
-    for row in eligible_articles(rows, now=current):
+    for row in eligible_articles(rows, now=current, predicate=is_report_eligible):
         published = _date(row.get("published_at_iso") or row.get("published_at_site") or row.get("published_at"))
         if published and start <= published <= current + timedelta(minutes=30):
             candidates.append((SITE_ORIGIN + canonical_path(row), str(row["title"]), published, _news_language(row)))

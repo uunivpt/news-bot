@@ -7,7 +7,7 @@ import hashlib
 import json
 import re
 
-from app.seo_indexing import is_indexable
+from app.seo_indexing import is_report_eligible
 
 
 def review_fingerprint(row):
@@ -73,7 +73,7 @@ def requires_sensitive_ad_review(row):
 def is_monetizable(row):
     if str(row.get("fact_check_status") or "").lower() != "reviewed" or not row.get("approved_at"):
         return False
-    if not is_indexable(row) or not has_distinct_body(row):
+    if not is_report_eligible(row) or not has_distinct_body(row):
         return False
     if row.get("image_url") and (str(row.get("image_license") or "").lower() not in
                                 {"cc0", "pdm", "rights-owned", "licensed"}

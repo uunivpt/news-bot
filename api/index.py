@@ -28,7 +28,7 @@ from app.source_inventory import source_inventory
 from app.newsroom_operations import source_triage, publication_operations
 from app.newsroom_alerts import newsroom_alerts
 from app.category_routing import normalize_category, is_political_headline
-from app.seo_indexing import is_indexable, eligible_articles, news_sitemap_xml, google_news_sitemap_xml, standalone_sitemap_url_xml, STANDALONE_NEWS, SITE_ORIGIN as CANONICAL_ORIGIN
+from app.seo_indexing import is_indexable, is_report_eligible, eligible_articles, news_sitemap_xml, google_news_sitemap_xml, standalone_sitemap_url_xml, STANDALONE_NEWS, SITE_ORIGIN as CANONICAL_ORIGIN
 from app.models import NewsItem
 from app import public_archive
 from app.news_numbers import news_number
@@ -953,7 +953,7 @@ def _article_html(row):
  visual_html=render_visual(for_article(row.get('id'))) or render_story_visuals(row)
  indexable=is_indexable(row)
  from app.monetization import is_monetizable
- ads_eligible=(row["ads_eligible"] is True and indexable) if "ads_eligible" in row else is_monetizable(row)
+ ads_eligible=(row["ads_eligible"] is True and is_report_eligible(row)) if "ads_eligible" in row else is_monetizable(row)
  robots_meta = '<meta name="robots" content="max-image-preview:large">' if indexable else '<meta name="robots" content="noindex,follow,max-image-preview:large">'
  # Search eligibility never substitutes for a recorded review of this copy.
  article_ad_code = ('<meta name="google-adsense-account" content="ca-pub-1752666987448533"><script src="/assets/measurement.js?v=consent1" defer></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1752666987448533" crossorigin="anonymous"></script>' if ads_eligible else '')
@@ -2599,8 +2599,6 @@ def _published_sitemap_rows():
     "bot_summary,summary,source_type,public_source,url,status,fact_check_status "
     "FROM news_items WHERE status='published' AND public_source<>0 "
     "AND LOWER(COALESCE(source_type,''))<>'telegram' "
-    "AND LENGTH(COALESCE(NULLIF(bot_summary,''),summary,''))>=80 "
-    "AND LENGTH(COALESCE(NULLIF(bot_article,''),NULLIF(bot_summary,''),summary,''))>=300 "
     "ORDER BY COALESCE(NULLIF(published_at_site,''),published_at) DESC,id DESC"
    ).fetchall()
    return [dict(row) for row in rows]+_archive_rows(database,discovery=True)

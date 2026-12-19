@@ -56,7 +56,7 @@ class OneClickPublishTests(unittest.TestCase):
         self.assertEqual(len(audits), 1)
         with api.app.test_request_context('/'):
             page = api._article_html(row)
-        self.assertIn('noindex,follow', page)
+        self.assertNotIn('noindex,follow', page)
         self.assertNotIn('adsbygoogle.js', page)
         self.assertIn(row['summary'], page)
 

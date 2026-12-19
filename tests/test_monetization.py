@@ -48,7 +48,7 @@ class MonetizationTests(unittest.TestCase):
     def test_repeated_summary_cannot_be_monetized_even_with_review(self):
         row = story()
         row['summary'] = row['bot_article']
-        self.assertFalse(is_indexable(row))
+        self.assertTrue(is_indexable(row))
         self.assertFalse(is_monetizable(reviewed(row)))
         with api.app.test_request_context('/'):
             page = api._article_html(row)
