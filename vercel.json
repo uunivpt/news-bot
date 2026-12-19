@@ -198,6 +198,14 @@
       "destination": "/api/seo-archive"
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/seo-sitemap-index"
+    },
+    {
+      "source": "/news-sitemap-:page.xml",
+      "destination": "/api/seo-news-sitemap/:page"
+    },
+    {
       "source": "/news-sitemap.xml",
       "destination": "/api/seo-news-sitemap"
     },

@@ -15,7 +15,7 @@
   var photo=typeof newsPhoto==='function'?newsPhoto(i):'';
   // Render only approved article photographs, never generated headline posters.
   // When no licensed image exists, preserve the text-led layout instead.
-  if(!photo || /^\/api\/(?:og|x-card)\//.test(photo))return '';
+  if(!photo || /^\/api\/(?:og|x-card|poster)\//.test(photo))return '';
   var kind=lead?'ph14-media':'ph14-thumb';
   var alt=i.image_source==='wikimedia-commons'?'Illustrative archive photo, not this news event':'Licensed source photograph (see photo credit)';
   var credit=lead&&i.image_credit

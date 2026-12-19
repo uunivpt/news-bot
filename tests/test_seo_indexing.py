@@ -180,6 +180,23 @@ class SEOIndexingTests(unittest.TestCase):
             self.assertNotIn("pagead2.googlesyndication.com",noindex.get_data(as_text=True))
             self.assertIn("not an independently reported",noindex.get_data(as_text=True))
 
+    def test_sitemap_overflow_and_exact_boundary(self):
+        client = api.app.test_client()
+        rows = [dict(example(), id=i, url=f"https://example.org/{i}") for i in range(1, 4)]
+        with patch.object(api, "SITEMAP_PAGE_SIZE", 2), patch.object(api, "_published_sitemap_rows", return_value=rows):
+            index = client.get("/api/seo-sitemap-index").get_data(as_text=True)
+            self.assertIn("/news-sitemap-2.xml", index)
+            self.assertNotIn("/news-sitemap-3.xml", index)
+            first = ET.fromstring(client.get("/api/seo-news-sitemap").data)
+            second = ET.fromstring(client.get("/api/seo-news-sitemap/2").data)
+            self.assertEqual((len(first), len(second)), (2, 1))
+            self.assertEqual(len({item[0].text for item in [*first, *second]}), 3)
+            rows.pop()
+            self.assertNotIn(b"news-sitemap-2.xml", client.get("/sitemap.xml").data)
+            self.assertEqual(client.get("/news-sitemap-2.xml").status_code, 404)
+            rows.clear()
+            self.assertEqual(client.get("/sitemap.xml").status_code, 503)
+
     def test_static_pages_canonical_match_sitemap(self):
         from app.seo_indexing import STATIC_PAGES
         for path in STATIC_PAGES:
