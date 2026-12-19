@@ -2666,10 +2666,23 @@ def seo_archive():
   page_html=page_html.replace("<head>","<head><meta name='robots' content='noindex,follow'>",1)
  return Response(page_html,mimetype="text/html",headers={"Cache-Control":"public,max-age=60,s-maxage=180"})
 
+SITEMAP_PAGE_SIZE = 40000
+
+def _sitemap_articles():
+ rows=_published_sitemap_rows()
+ if not rows:
+  return None
+ return eligible_articles([_discovery_row(r) for r in rows])
+
+@app.get("/api/seo-sitemap-index")
 @app.get("/sitemap.xml")
 def sitemap_index():
  from app.seo_indexing import sitemap_index_xml
- return Response(sitemap_index_xml(),mimetype="application/xml",headers={"Cache-Control":"public,max-age=300"})
+ selected=_sitemap_articles()
+ if selected is None:
+  return Response("Sitemap temporarily unavailable",status=503,headers={"Retry-After":"300"})
+ pages=max(1,(len(selected)+SITEMAP_PAGE_SIZE-1)//SITEMAP_PAGE_SIZE)
+ return Response(sitemap_index_xml(pages),mimetype="application/xml",headers={"Cache-Control":"public,max-age=300"})
 
 @app.get("/static-sitemap.xml")
 def static_sitemap():
@@ -2689,19 +2702,17 @@ def google_news_sitemap_page():
  body=google_news_sitemap_xml(selected)
  return Response(body,mimetype="application/xml",headers={"Cache-Control":"public,max-age=300,s-maxage=300"})
 
+@app.get("/api/seo-news-sitemap/<int:page>")
 @app.get("/news-sitemap-<int:page>.xml")
 def news_sitemap_page(page):
  return _news_sitemap_page(page)
 
 def _news_sitemap_page(page):
  if page<1:return Response("Not found",status=404)
- rows=_published_sitemap_rows()
- if not rows:
+ selected=_sitemap_articles()
+ if selected is None:
   return Response("Sitemap temporarily unavailable",status=503,headers={"Retry-After":"300"})
- # Build sitemap URLs from the same public headline representation served
- # on article pages. Long/cleaned headlines otherwise yield divergent slugs.
- selected=eligible_articles([_discovery_row(r) for r in rows])
- chunk=40000
+ chunk=SITEMAP_PAGE_SIZE
  if (page-1)*chunk >= len(selected) and page!=1:
   return Response("Not found",status=404)
  xml=news_sitemap_xml(selected[(page-1)*chunk:page*chunk])

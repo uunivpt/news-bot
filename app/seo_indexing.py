@@ -205,6 +205,9 @@ def google_news_sitemap_xml(rows, now=None):
         + "".join(items) + "</urlset>"
     )
 
-def sitemap_index_xml():
-    entries = "".join("<sitemap><loc>" + escape(SITE_ORIGIN + file) + "</loc></sitemap>" for file in ("/static-sitemap.xml", "/news-sitemap.xml", "/google-news.xml"))
+def sitemap_index_xml(page_count=1):
+    files = ["/static-sitemap.xml", "/news-sitemap.xml"]
+    files.extend(f"/news-sitemap-{i}.xml" for i in range(2, page_count + 1))
+    files.append("/google-news.xml")
+    entries = "".join("<sitemap><loc>" + escape(SITE_ORIGIN + file) + "</loc></sitemap>" for file in files)
     return '<?xml version="1.0" encoding="UTF-8"?>' + '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + "</sitemapindex>"
