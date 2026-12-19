@@ -24,3 +24,10 @@ test('potentially restricted news needs explicit advertising suitability evidenc
   assert.match(monetization,/def requires_sensitive_ad_review\(row\):/);
   assert.match(monetization,/Ad suitability reviewed for sensitive coverage/);
 });
+
+test('each consent banner has a single rejection action',()=>{
+ for(const source of [html,site,staticUI,fs.readFileSync('public/cookies.html','utf8')]){
+  assert.equal((source.match(/<button [^>]*data-(?:consent-choice|site-preference)="essential">Reject All<\/button>/g)||[]).length,1);
+  assert.doesNotMatch(source,/>Essential Only<\/button>/);
+ }
+});
