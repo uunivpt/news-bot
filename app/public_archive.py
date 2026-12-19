@@ -41,6 +41,10 @@ def _load():
 
 def rows(search=None):
     from .news_search import matching
+    if search and str(search).strip().isascii() and str(search).strip().isdigit():
+        key = str(search).strip()
+        item = by_id(key)
+        return matching([item], key) if item else []
     records=[dict(row) for row in _load()]
     return matching(records,search) if search else records
 
