@@ -153,10 +153,8 @@
   // publisher's low-res icon occupy a full story photo slot.
   function removeUnusablePhoto(image) {
     if (!image?.matches?.('[data-news-photo]')) return;
-    const wrapper = image.closest('.ph14-media,.ph14-thumb,.ahero,.edition-cover,.edition-story figure');
+    const wrapper = image.closest('.ph14-media,.ph14-thumb,.ahero,.edition-cover,.edition-story figure,.related-photo');
     if (wrapper) { wrapper.remove(); return; }
-    const card = image.closest('.card');
-    if (card) { card.classList.remove('im'); card.classList.add('tx'); }
     image.remove();
   }
   document.addEventListener('error', event => {
@@ -165,7 +163,7 @@
   function checkPhoto(photo) {
     if (!photo?.matches?.('[data-news-photo]')) return;
     const width=photo.naturalWidth, height=photo.naturalHeight;
-    const large=Boolean(photo.closest('.ph14-media,.ahero,.tile.cv'));
+    const large=Boolean(photo.closest('.ph14-media,.ahero,.edition-cover'));
     if (!width || !height || width < (large ? 480 : 280) ||
         height < (large ? 210 : 140) ||
         width / height > 3.5 || width / height < 0.5) {
