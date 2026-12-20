@@ -505,7 +505,7 @@ function updateFeedStatus(){
 document.addEventListener('error',event=>{
  const image=event.target;if(!(image instanceof HTMLImageElement))return;
  const card=image.closest('.card');if(card){card.classList.remove('im');card.classList.add('tx')}
- const wrapper=image.closest('.ahero,.edition-cover,.ph14-media,.ph14-thumb');if(wrapper)wrapper.remove();else image.remove();
+ const wrapper=image.closest('.ahero,.edition-cover,.ph14-media,.ph14-thumb,.edition-story figure');if(wrapper)wrapper.remove();else image.remove();
 },true);
 
  document.addEventListener('keydown',event=>{

@@ -246,7 +246,9 @@ html{font-synthesis:none}
 .edition-index small{margin-left:6px;color:var(--mut)}
 .edition-cards>div{display:flow-root;padding:25px 0;border-top:1px solid var(--line)}
 .edition-story{display:block}
-.edition-story img{width:min(35%,260px);height:auto;float:right;margin-left:24px}
+.edition-story>img,.edition-story figure{width:min(35%,260px);height:auto;float:right;margin:0 0 12px 24px}
+.edition-story figure img{display:block;width:100%;height:auto}
+.edition-story figcaption{color:var(--mut);font:12px/1.45 var(--sans);overflow-wrap:anywhere}
 .edition-story h3{font:600 clamp(24px,3vw,40px)/1.15 var(--display);margin:12px 0}
 .edition-story .m,.edition-story .chip,.edition-cards small{font:14px var(--sans);color:var(--mut)}
 .edition-story .go{display:none}

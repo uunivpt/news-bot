@@ -1463,7 +1463,7 @@ def run(base, output,admin_fixture=False):
                     try:
                         plain_page = plain.new_page()
                         plain_page.goto(base + '/hindi/', wait_until='domcontentloaded')
-                        require(plain_page.locator('.card').count() == 2, 'Server-rendered Hindi reports were dropped')
+                        require(plain_page.locator('.edition-cards a.edition-story[href]').count() == 2, 'Server-rendered Hindi reports were dropped')
                         require(plain_page.locator('html').get_attribute('lang') == 'hi', 'No-JavaScript Hindi desk declares English')
                         plain_page.goto(base + api.article_path(rows[0]), wait_until='domcontentloaded')
                         require(plain_page.locator('html').get_attribute('lang') == 'hi', 'No-JavaScript Hindi article declares English')
@@ -1574,7 +1574,8 @@ def run(base, output,admin_fixture=False):
             plain.route('**/*',lambda route:route.continue_() if route.request.url.startswith(base+'/') else route.abort())
             plain_page=plain.new_page()
             plain_page.goto(base+'/india/',wait_until='domcontentloaded')
-            card=plain_page.locator('.card').first
+            card=plain_page.locator('.edition-cards a.edition-story[href]').first
+            require(not plain_page.locator('.edition-cards img[src*="/api/poster/"]').count(), 'Generated posters are not article photographs')
             require(card.count()==1,'Server-rendered cards are missing')
             require(card.evaluate('(node)=>Number(getComputedStyle(node).opacity)')==1,'Server-rendered cards require JavaScript to become visible')
             plain.close()

@@ -153,7 +153,7 @@
   // publisher's low-res icon occupy a full story photo slot.
   function removeUnusablePhoto(image) {
     if (!image?.matches?.('[data-news-photo]')) return;
-    const wrapper = image.closest('.ph14-media,.ph14-thumb,.ahero,.edition-cover');
+    const wrapper = image.closest('.ph14-media,.ph14-thumb,.ahero,.edition-cover,.edition-story figure');
     if (wrapper) { wrapper.remove(); return; }
     const card = image.closest('.card');
     if (card) { card.classList.remove('im'); card.classList.add('tx'); }

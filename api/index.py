@@ -403,6 +403,10 @@ def _section_html(category="all"):
    media=""
    if image.startswith(("http://","https://","/")):
     media='<img data-news-photo src="'+html.escape(image,quote=True)+'" alt="" loading="lazy" decoding="async">'
+    if row.get("image_credit"):
+     photo_label="Archive photo" if row.get("image_source")=="wikimedia-commons" else "Source photo"
+     credit=html.escape(str(row["image_credit"])+" · "+str(row.get("image_license") or ""))
+     media='<figure>'+media+'<figcaption>'+photo_label+' · '+credit+'</figcaption></figure>'
    card_class="edition-story"
    cards.append('<a class="'+card_class+'" href="'+html.escape(href,quote=True)+'">'+media+'<span class="chip stk">'+html.escape(str(row.get("category") or category or "News"))+'</span><span class="go" aria-hidden="true">↗</span><h3>'+title+'</h3><p>'+summary+'</p><span class="m">'+source+" · "+date+"</span></a>")
    original=_safe_source_url(row.get("url"))

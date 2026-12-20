@@ -1,4 +1,4 @@
-"""Exercise the Watermelon-derived news UI against isolated local fixtures.
+"""Exercise the PoliticsHub edition against isolated local fixtures.
 
 Run from the repository root:
   python scripts/newsroom_ui_browser_audit.py --output artifacts/newsroom-ui
@@ -109,6 +109,25 @@ def run(base: str, output: Path) -> None:
 
         check('homepage loads the story UI without Reading Room statistics', home)
         require(page.locator('.ph-ui-dashboard, .ph-ui-stats, #ph-ui-overview-tab, #ph-ui-desks-tab').count() == 0, 'Reading Room still appears publicly')
+
+        def edition():
+            require(page.locator('#hd').evaluate("e=>getComputedStyle(e).position") == 'static', 'Header stays fixed while reading')
+            require(page.locator('#hd .logo').bounding_box()['x'] < page.locator('#sbtn').bounding_box()['x'], 'Search moved before the brand')
+            require(page.locator('#hd a[href="/saved.html"], #app a[href="/saved.html"]').count() == 0, 'Saved link escaped the menu')
+            require(page.locator('#dl a[href="/saved.html"]').count() == 1, 'Saved stories missing from menu')
+            first = page.locator('.edition-read').get_attribute('href')
+            page.get_by_role('button', name='Next explainer').click()
+            require(page.locator('.edition-read').get_attribute('href') != first, 'Next did not change the explainer')
+            page.get_by_role('button', name='Previous explainer').click()
+            require(page.locator('.edition-read').get_attribute('href') == first, 'Previous did not restore the explainer')
+            page.eval_on_selector('.edition-cover img', "img => img.src='/missing-edition-image.jpg'")
+            page.locator('.edition-cover').wait_for(state='detached')
+            require(page.locator('.edition-read').is_visible(), 'Missing photo removed the story')
+            page.locator('.edition-read').click()
+            page.wait_for_url(base + first)
+            require(page.locator('article:target h2').is_visible(), 'Explainer body or anchor missing')
+            home()
+        check('edition navigation and photo failures preserve readable stories', edition)
 
         def delivery_paths():
             for path in ('/india/', '/__newsroom_static_fixture'):
