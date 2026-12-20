@@ -58,7 +58,8 @@
  function enhanceArticle(){
   const article=$('article.art'),heading=article?.querySelector('h1');if(!heading)return;
   const url=location.href;
-  current=window.PHReadingList.clean({url,title:heading.textContent,source:article.querySelector('.by')?.textContent||''},location.origin);
+  const text=Array.from(article.querySelectorAll('.body p'),p=>p.textContent.trim()).filter(Boolean).join('\n\n');
+  current=window.PHReadingList.clean({url,title:heading.textContent,text,source:article.querySelector('.by')?.textContent||''},location.origin);
   if(!current||article.querySelector('.reader-tools'))return;
   const words=(article.querySelector('.body')?.textContent||'').trim().split(/\s+/).filter(Boolean).length;
   const tools=document.createElement('div');tools.className='reader-tools';tools.setAttribute('aria-label','Reading tools');
@@ -75,7 +76,7 @@
   const choices=$('#savedConsent');if(choices)choices.hidden=allowed();
   const clear=$('[data-reader-clear]');if(clear)clear.disabled=!items.length;
   const exporter=$('[data-reader-export]');if(exporter)exporter.disabled=!items.length;
-  root.innerHTML=rows.length?rows.map(row=>'<article class="saved-story"><div><h2><a href="'+esc(row.url)+'">'+esc(row.title)+'</a></h2><p>Saved '+esc(new Date(row.savedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))+'</p></div><button type="button" data-reader-remove="'+esc(row.url)+'" aria-label="Remove '+esc(row.title)+' from saved stories">Remove</button></article>').join(''):items.length?'<div class="reader-empty"><h2>No matching saved stories.</h2><p>Try another headline word or reset the filters to see your full list.</p></div>':'<div class="reader-empty"><h2>Your next read belongs here.</h2><p>Open a report and choose Save story. Your list stays on this browser, with up to 100 stories.</p><a class="btn" href="/">Explore latest news ↗</a></div>';
+  root.innerHTML=rows.length?rows.map(row=>'<article class="saved-story"><div><h2><a href="'+esc(row.url)+'">'+esc(row.title)+'</a></h2><p>Saved '+esc(new Date(row.savedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))+'</p>'+(row.text?'<details class="saved-copy"><summary>Read saved text</summary><p>'+esc(row.text)+'</p><button type="button" data-download-copy="'+esc(row.url)+'">Download text</button></details>':'')+'</div><button type="button" data-reader-remove="'+esc(row.url)+'" aria-label="Remove '+esc(row.title)+' from saved stories">Remove</button></article>').join(''):items.length?'<div class="reader-empty"><h2>No matching saved stories.</h2><p>Try another headline word or reset the filters to see your full list.</p></div>':'<div class="reader-empty"><h2>Your next read belongs here.</h2><p>Open a report and choose Save story. Your list stays on this browser, with up to 100 stories.</p><a class="btn" href="/">Explore latest news ↗</a></div>';
  }
  $('#savedFilters')?.addEventListener('submit',event=>event.preventDefault());
  $('#savedQuery')?.addEventListener('input',renderSaved);
@@ -84,6 +85,17 @@
   $('#savedQuery').value='';$('#savedOrder').value='recent';renderSaved();$('#savedQuery').focus();
  });
  document.addEventListener('click',event=>{
+  const download=event.target.closest('[data-download-copy]');
+  if(download){
+   const item=list.read().find(row=>row.url===download.dataset.downloadCopy);
+   if(!item?.text)return;
+   const copy=[item.title,item.source,new URL(item.url,location.origin).href,item.text].join('\n\n');
+   const fileURL=URL.createObjectURL(new Blob([copy],{type:'text/plain;charset=utf-8'}));
+   const link=document.createElement('a');link.href=fileURL;link.download='politicshub-article.txt';
+   document.body.append(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(fileURL),10000);
+   return;
+  }
   if(event.target.closest('[data-reader-export]')){
    let url;
    try{

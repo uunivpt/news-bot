@@ -1,7 +1,7 @@
 
 const CATS=[['all','Home'],['maharashtra','Maharashtra'],['india','India'],['politics','Politics'],['world','World'],['hindi','Hindi']];
-const NAV_CATS=[['all','Home'],['maharashtra','Maharashtra'],['india','India'],['world','World'],['exams','India Exams']];
-const TABS=[['all','All'],['maharashtra','Maharashtra'],['politics','Politics'],['india','India'],['world','World'],['hindi','Hindi']];
+const NAV_CATS=[['all','Home'],['latest','Latest'],['india','India'],['politics','Politics'],['world','World'],['explainers','Explainers'],['maharashtra','मराठी'],['hindi','हिंदी']];
+function sectionLink(key){return key==='latest'?'/archive/':key==='explainers'?'/explainers.html':hl(key)}
 const ENDPOINTS={api:'/api/news?category=all&limit=120',item:'/api/news/',search:'/api/search',snap:'/news-data.json',hindi:'/api/hindi-feed'};
 // Static reports under source review are not injected into the news feed.
 
@@ -44,7 +44,7 @@ function showConsentBanner(force=false){
   return;
  }
  const box=document.createElement('section');box.id='privacyConsent';box.className='privacy-consent';box.setAttribute('role','region');box.setAttribute('aria-label','Privacy choices');
- box.innerHTML='<div><strong>Site preferences</strong><p>PoliticsHub.in uses essential storage for your privacy choice. Optional storage keeps theme, article text size and saved-story links. This does not grant advertising consent. Google manages separate advertising privacy messages where applicable.</p><a href="/cookies.html">Cookie Policy</a> · <a href="/privacy.html">Privacy Policy</a></div><div class="privacy-actions"><button type="button" class="btn secondary" data-consent-choice="essential">Reject All</button><button type="button" class="btn" data-consent-choice="preferences">Allow preferences</button></div>';
+ box.innerHTML='<div><strong>Site preferences</strong><p>PoliticsHub.in uses essential storage for your privacy choice. Optional storage keeps theme, article text size and saved stories including text. This does not grant advertising consent. Google manages separate advertising privacy messages where applicable.</p><a href="/cookies.html">Cookie Policy</a> · <a href="/privacy.html">Privacy Policy</a></div><div class="privacy-actions"><button type="button" class="btn secondary" data-consent-choice="essential">Reject All</button><button type="button" class="btn" data-consent-choice="preferences">Allow preferences</button></div>';
  document.body.append(box);
 }
 document.addEventListener('click',e=>{
@@ -162,13 +162,15 @@ function newsPhoto(item){
  const provenance=String(item?.image_source||'').toLowerCase();
  if(provenance==='wikimedia-commons'){
   if(!['upload.wikimedia.org','thumb.wikimedia.org'].includes(url.hostname)||!url.pathname.startsWith('/wikipedia/commons/'))return '';
-  if(!['cc0','pdm','cc-by-4.0','cc-by-sa-4.0','cc-by-3.0','cc-by-sa-3.0','cc-by-2.0','cc-by-sa-2.0'].includes(license))return '';
+  if(!['cc0','pdm','cc-by-4.0','cc-by-sa-4.0','cc-by-3.0','cc-by-sa-3.0','cc-by-2.0','cc-by-sa-2.0','godl-india'].includes(license))return '';
   if(!String(item?.image_credit||'').trim())return '';
   try{
    const page=new URL(item?.image_source_url||'');
    const rights=new URL(item?.image_license_url||'');
    if(page.protocol!=='https:'||page.hostname!=='commons.wikimedia.org'||!page.pathname.startsWith('/wiki/File:'))return '';
-   if(rights.protocol!=='https:'||rights.hostname!=='creativecommons.org')return '';
+   if(license==='godl-india'){
+    if(rights.href!=='https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf')return '';
+   }else if(rights.protocol!=='https:'||rights.hostname!=='creativecommons.org')return '';
   }catch(_){return ''}
   return url.href;
  }
@@ -178,12 +180,12 @@ function newsPhoto(item){
 }
 function img(item){
  const src=newsPhoto(item);
- if(!src)return'';
+ if(!src||/^\/api\/(poster|x-card|og)\//.test(src))return'';
  return '<img data-news-photo src="'+esc(src)+'" alt="Licensed article image" loading="lazy" decoding="async">';
 }
 function card(item){
  const k=ck(item),title=String(item?.title||'Untitled'),summary=String(item?.summary||'').trim();
- return '<a class="card '+(item?.image?'im':'tx')+' rv" data-k="'+k+'" href="'+esc(articleHref(item))+'" aria-label="'+esc(title)+'">'+
+ return '<a class="card '+(img(item)?'im':'tx')+' rv" data-k="'+k+'" href="'+esc(articleHref(item))+'" aria-label="'+esc(title)+'">'+
  (item?.image?img(item):'')+
  '<span class="chip stk">'+esc(item?.category||k)+'</span>'+
  '<span class="go" aria-hidden="true">↗</span>'+
@@ -193,18 +195,14 @@ function card(item){
 }
 function setActive(cat){
  const key=cat||'all';
- $$('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.k===key));
- $$('#dl a.l').forEach(a=>a.classList.toggle('on',a.dataset.k===key));
- moveInd();
-}
-function moveInd(){
- // Editorial navigation hides #ind; active state uses the .on class.
- // No geometry read is needed for an invisible indicator.
+ $$('nav.main a').forEach(a=>{a.classList.toggle('on',a.dataset.k===key);if(a.dataset.k===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $$('#dl a.l').forEach(a=>{a.classList.toggle('on',a.dataset.k===key);if(a.dataset.k===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+
 }
 function build(){
  const nav=$('nav.main'),drawer=$('#dl');
- if(nav)nav.innerHTML='<span id="ind" aria-hidden="true"></span>'+NAV_CATS.map(([k,l])=>'<a href="'+hl(k)+'" data-k="'+k+'">'+l+'</a>').join('');
- if(drawer)drawer.innerHTML=NAV_CATS.map(([k,l])=>'<a class="l" href="'+hl(k)+'" data-k="'+k+'">'+l+'</a>').join('')+'<a class="l" href="/briefing/">Quick Briefing</a><a class="l" href="/sources.html">Sources & references</a><a class="l" href="/saved.html">Saved stories</a><a class="l" href="/archive/">Full archive</a>';
+ if(nav)nav.innerHTML=NAV_CATS.map(([k,l])=>'<a href="'+sectionLink(k)+'" data-k="'+k+'">'+l+'</a>').join('');
+ if(drawer)drawer.innerHTML=NAV_CATS.map(([k,l])=>'<a class="l" href="'+sectionLink(k)+'" data-k="'+k+'">'+l+'</a>').join('')+'<a class="l" href="/briefing/">Quick Briefing</a><a class="l" href="/sources.html">Sources & references</a><a class="l" href="/saved.html">Saved stories</a><a class="l" href="/exams/">India Exams</a><a class="l" href="/library/">Library</a><a class="l" href="/#/settings">Settings</a><a class="l" href="/newsletter.html">Newsletter</a>';
  const y=$('#yr');if(y)y.textContent=new Date().getFullYear();
 }
 function ticker(){
@@ -259,22 +257,8 @@ async function load(opts={}){
  } else {S.mode='empty'}
  updateSearchSources();updateFeedStatus();
 }
-function home(c){document.documentElement.lang=c==='hindi'?'hi':'en';setActive(c);document.title=(c==='all'?'':CATS.find(x=>x[0]===c)?.[1]+' — ')+'PoliticsHub.in';
- const list=S.items.filter(i=>inCat(i,c));const f=list[0];const rest=list.filter(i=>i!==f);
- const tabs=`<div class="tabs" role="tablist" aria-label="Categories">${TABS.map(([k,l])=>`<a role="tab" href="${hl(k)}" data-c="${k}" data-k="${k}" class="${k===c?'on':''}" aria-selected="${k===c}">${l}</a>`).join('')}</div>`;
- if(!f){$('#app').innerHTML=tabs+`<div class="msg"><h3>No stories here yet</h3><p>Nothing in ${esc(c)} right now. Try another section or check back soon.</p></div>`;return}
- const ctn=CATS.find(x=>x[0]===c)[1],fk=ck(f),date=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
- const words=f.title.split(' ').map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
- const lt=rest.slice(0,3).map(i=>`<a class="li" data-k="${ck(i)}" href="${articleHref(i)}"><span>${esc(i.title)}</span><small>${ago(i.date)}</small></a>`).join('')||'<p class="msg" style="padding:20px 0">No other stories yet.</p>';
- const pl=CATS.slice(1).map(([k,l])=>`<a data-k="${k}" href="${hl(k)}">${l}<small>${S.items.filter(i=>inCat(i,k)).length}</small></a>`).join('');
- const cover=f.image?`<a class="tile cv im" data-k="${fk}" style="--d:1" href="${articleHref(f)}" aria-label="${esc(f.title)}">${img(f)}<span class="chip stk">${esc(f.category)}</span><span class="cap">${esc(f.source)} ${ago(f.date)}</span></a>`:'';
- const hero=`<section class="bento"><div class="tile hl" data-k="${fk}"><span class="burst" aria-hidden="true">✺</span><span class="lbl"><i class="dot"></i>What matters, clearly. ${date}</span><h1>${words}</h1><p>${esc(f.summary)}</p><a class="btn" data-mag href="${articleHref(f)}">Read latest story <span aria-hidden="true">↗</span></a></div>
- ${cover}
- <div class="tile ct" style="--d:2"><span class="lbl">Today on PoliticsHub.in</span><b class="num" data-n="${list.length}">${list.length}</b><span>stories in ${esc(ctn)}</span></div>
- <div class="tile sc" style="--d:3"><span class="lbl">Jump to a desk</span><div class="pills">${pl}</div></div>
- <div class="tile lt" style="--d:4"><span class="lbl">Just in</span>${lt}</div></section>`;
- const bs=CATS.slice(1).map(([k,l])=>`<a data-k="${k}" href="${hl(k)}">${l}</a><i>✦</i>`).join(''),band=`<div class="band" aria-label="Browse sections"><div class="bt">${bs}<span class="bt-dup" aria-hidden="true" data-nosnippet>${bs+bs}</span></div></div>`;
- $('#app').innerHTML=hero+band+tabs+`<div class="sh"><h2>Latest stories</h2><span class="lbl">${list.length} stories</span></div><div class="grid">${rest.map(card).join('')||'<p class="msg" style="grid-column:1/-1">That is the only story in this section for now.</p>'}</div><section class="newsletter-card"><span class="lbl red">PoliticsHub Brief</span><h2>Important stories. No noise.</h2><p>Get a concise newsroom update in your inbox.</p><form id="homeNl"><input type="email" required placeholder="you@example.com" aria-label="Email address"><label class="consent-check"><input name="privacy" type="checkbox" required> I agree to receive the newsletter and to the <a href="/privacy.html">Privacy Policy</a>.</label><label class="consent-check"><input name="adult" type="checkbox" required> I confirm I am 18 or older.</label><button class="btn">Subscribe</button></form><small id="homeNlMsg"></small></section>`;fx();bindNewsletter()}
+// The edition renderer is installed by editorial-home.js after this controller.
+var home;
 let articleRequest=0,articleController;
 async function article(id){setActive('');
  const requestId=++articleRequest;articleController?.abort();articleController=new AbortController();
@@ -289,10 +273,11 @@ async function article(id){setActive('');
   ? `<time class="article-published" datetime="${storyPublishedAt.toISOString()}">Published: ${esc(storyPublishedAt.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}))} IST</time>`
   : '<span class="article-published">Publication date unavailable</span>';
  const paras=(it.body||'').split(/\n+/).filter(Boolean).map(p=>`<p>${articleInline(p)}</p>`).join('')||(it.summary?`<p>${articleInline(it.summary)}</p>`:'');
+ const articleImage=img(it);
  const commonsPhoto=it.image&&it.image_source==='wikimedia-commons';
  const photoCredit=commonsPhoto ? '<div class="ph-photo-credit">Illustrative archive photo — not a photo of the reported event · '+esc(it.image_credit||'Wikimedia Commons')+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(safeSourceUrl(it.image_source_url))+'">File source</a> · <a target="_blank" rel="noopener noreferrer" href="'+esc(safeSourceUrl(it.image_license_url))+'">License</a></div>' : (it.image&&it.image_credit ? '<div class="ph-photo-credit">Photo: '+esc(it.image_credit)+' · '+esc(it.image_license||'Licensed')+'</div>' : '');
  const rel=S.items.filter(i=>i.id!==it.id&&i.category===it.category).concat(S.items.filter(i=>i.id!==it.id&&i.category!==it.category)).slice(0,3);
- $('#app').innerHTML=`<article class="art" data-k="${ck(it)}"><div class="ah"><a class="chip" href="${hl(CATS.find(c=>it.category.toLowerCase().includes(c[0]))?.[0]||'all')}">${esc(it.category)}</a><h1>${esc(it.title)}</h1>${it.summary&&it.body&&it.summary.replace(/\s+/g," ").trim()!==it.body.replace(/\s+/g," ").trim()?`<p class="dek">${articleInline(it.summary)}</p>`:''}<div class="by"><span>Compiled by <a href="/author/politicshub-news-desk">PoliticsHub Editorial Desk</a></span>${articleDateHtml}<span>${esc(it.source)}</span></div></div>${it.image?`<div class="ahero"><div class="im">${img(it)}</div>${photoCredit}</div>`:''}<div class="body">${paras}</div><div class="src"><strong>Story format:</strong> ${it.source_type==='manual'?'Editorially prepared PoliticsHub copy. Review the cited sources and corrections for context.':'Source-linked brief based on reporting from the named publisher. It is not independently reported by PoliticsHub.'}</div>${it.url?`<div class="src">Source: ${esc(it.source||'original report')}. <a href="${esc(safeSourceUrl(it.url))}" target="_blank" rel="noopener noreferrer">Read the original report</a></div>`:''}<button class="article-share" type="button" data-share-title="${esc(it.title)}" aria-haspopup="dialog" aria-label="Share this story"><span aria-hidden="true">↗</span><b>Share</b></button></article><section class="rel"><div class="sh"><h2>Related stories</h2></div><div class="grid">${rel.map(card).join('')}</div></section>`;fx();
+ $('#app').innerHTML=`<article class="art" data-k="${ck(it)}"><div class="ah"><a class="chip" href="${hl(CATS.find(c=>it.category.toLowerCase().includes(c[0]))?.[0]||'all')}">${esc(it.category)}</a><h1>${esc(it.title)}</h1>${it.summary&&it.body&&it.summary.replace(/\s+/g," ").trim()!==it.body.replace(/\s+/g," ").trim()?`<p class="dek">${articleInline(it.summary)}</p>`:''}<div class="by"><span>Compiled by <a href="/author/politicshub-news-desk">PoliticsHub Editorial Desk</a></span>${articleDateHtml}<span>${esc(it.source)}</span></div></div>${articleImage?`<div class="ahero"><div class="im">${articleImage}</div>${photoCredit}</div>`:''}<div class="body">${paras}</div><div class="src"><strong>Story format:</strong> ${it.source_type==='manual'?'Editorially prepared PoliticsHub copy. Review the cited sources and corrections for context.':'Source-linked brief based on reporting from the named publisher. It is not independently reported by PoliticsHub.'}</div>${it.url?`<div class="src">Source: ${esc(it.source||'original report')}. <a href="${esc(safeSourceUrl(it.url))}" target="_blank" rel="noopener noreferrer">Read the original report</a></div>`:''}<button class="article-share" type="button" data-share-title="${esc(it.title)}" aria-haspopup="dialog" aria-label="Share this story"><span aria-hidden="true">↗</span><b>Share</b></button></article><section class="rel"><div class="sh"><h2>Related stories</h2></div><div class="grid">${rel.map(card).join('')}</div></section>`;
  const visualRoot=$('#app .art');
  import('/assets/article-data.js?v=4').then(module=>module.mount(visualRoot,it.id)).catch(()=>{});
  return it.id}
@@ -308,20 +293,25 @@ function settings(sub){document.documentElement.lang='en';setActive('');document
 function render(background=false){
  articleRequest++;articleController?.abort();
  const path=location.pathname.split('/').filter(Boolean); const hash=location.hash.slice(1).split('/').filter(Boolean); const p=path.length>=2&&/^\d+-/.test(path[1])?['article',path[1].split('-')[0]]:(path.length===1&&CATS.some(x=>x[0]===path[0])?['c',path[0]]:hash); if(!background){closeAll();window.scrollTo(0,0)}
- const m=$('#app');m.style.animation='';
+ const m=$('#app');
+ const tape=$('#tick');if(tape&&m.contains(tape)){tape.hidden=true;m.after(tape)}
+m.style.animation='';
  if(p[0]==='article'){let id=p[1]||'';try{id=decodeURIComponent(id)}catch(_){}article(id)}else if(p[0]==='settings')settings(p[1]);
- else{const c=p[0]==='c'&&CATS.some(x=>x[0]===p[1])?p[1]:'all';home(c);if(p[0]==='search')openS()}
+ else{const c=p[0]==='c'&&CATS.some(x=>x[0]===p[1])?p[1]:'all';if(home)home(c);if(p[0]==='search')openS()}
  prog()}
 let rt;function route(){clearTimeout(rt);closeAll();window.__r=1;render()}
-/* effects */
-let io;function fx(){io?.disconnect();$$('.num').forEach(n=>{const T=+n.dataset.n;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let s=null;const st=ts=>{s??=ts;const p=Math.min(1,(ts-s)/900);n.textContent=Math.round(T*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)});io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});$$('.rv').forEach(e=>io.observe(e));
- if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  $$('.card,.cv').forEach(h=>{const k=h.classList.contains('cv')?6:3;h.onpointermove=e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;h.style.setProperty('--ry',x*k+'deg');h.style.setProperty('--rx',-y*k+'deg')};h.onpointerleave=()=>{h.style.setProperty('--ry','0deg');h.style.setProperty('--rx','0deg')}});
-  $$('[data-mag]').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`};b.onpointerleave=()=>b.style.transform=''})}}
-let tk=0;function prog(){if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,d=document.documentElement.scrollHeight-innerHeight;const a=$('.art');const bt=$('.bt');const tickerWidth=bt?bt.scrollWidth/3:0;$('#prog').style.transform=`scaleX(${a&&d>0?Math.min(1,y/d):0})`;$('#hd').classList.toggle('is-scrolled',y>20);if(bt&&tickerWidth>0){bt.style.transform=`translateX(${-((y*.8)%tickerWidth)}px)`}const ah=$('.ahero img');if(ah&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ah.style.transform=`translateY(${Math.min(y*.06,30)}px) scale(1.08)`})}
-addEventListener('scroll',prog,{passive:true});addEventListener('resize',moveInd);
-$('#hd').addEventListener('pointermove',e=>{if(!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=$('#lg').getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth,y=(e.clientY-r.top-r.height/2)/200;$('#lg').style.transform=`translate(${x*14}px,${y*2}px) rotateY(${x*14}deg) rotateX(${-y*4}deg)`});
-$('#hd').addEventListener('pointerleave',()=>$('#lg').style.transform='');
+let tk=0;
+function prog(){
+ if(tk)return;
+ tk=requestAnimationFrame(()=>{
+  tk=0;
+  const distance=document.documentElement.scrollHeight-innerHeight;
+  $('#prog').style.transform='scaleX('+($('.art')&&distance>0?Math.min(scrollY/distance,1):0)+')';
+ });
+}
+
+addEventListener('scroll',prog,{passive:true});
+
 /* drawer, search */
 const dr=$('#dr');let last,searchLast;
 function openD(){closeS();last=document.activeElement;document.body.classList.add('dro');dr.setAttribute('aria-hidden','false');$('#bg').setAttribute('aria-expanded','true');$('#dx').focus()}
@@ -340,10 +330,6 @@ function openS(){
 }
 function closeS(){cancelAnimationFrame(searchFocusFrame);searchFocusFrame=0;const opened=$('#sp').classList.contains('open');$('#sp').classList.remove('open');$('#sp').setAttribute('aria-hidden','true');document.body.classList.remove('search-open');searchController?.abort();if(opened)searchLast?.focus?.()}
 function closeAll(){closeD();closeS()}
-async function doS(){const q=$('#si').value.trim();if(!q){$('#sc').textContent='Type to search the full archive';$('#sres').innerHTML='';return}
- let r=[];try{r=await get(ENDPOINTS.search+'?q='+encodeURIComponent(q)+'&limit=50')}catch(e){r=S.items.filter(i=>[i.title,i.summary,i.source,i.category].join(' ').toLowerCase().includes(q.toLowerCase())).slice(0,50)}
- $('#sc').textContent=r.length?(r.length+' '+(r.length===1?'story':'stories')+' found in the archive'):'No stories match your search.';
- $('#sres').innerHTML=r.slice(0,50).map(i=>`<a class="sr" href="${articleHref(i)}">${i.image?`<img src="${esc(i.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div><span class="lbl red">${esc(i.category)}</span><h3>${esc(i.title)}</h3><small>${esc(i.source)} ${ago(i.date)}</small></div></a>`).join('')}
 $('#bg').onclick=openD;$('#dx').onclick=closeD;$('#bd').onclick=closeD;$('#sbtn').onclick=()=>openS();$('#sx').onclick=closeS;$('#si').oninput=()=>{searchRequest++;searchController?.abort();clearTimeout(searchTimer);searchTimer=setTimeout(()=>doS(),250)};$('#sf').onsubmit=e=>e.preventDefault();
 $('#sres').onclick=e=>{if(!e.defaultPrevented&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.target.closest('a'))closeS()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();openS()}});
@@ -438,7 +424,7 @@ function ensureSearchFilters(){
 }
 const __openS=openS; openS=function(){__openS();ensureSearchFilters()};
 let searchRequest=0,searchTimer,searchOffset=0,searchResults=[],searchController;
-const __doS=doS; doS=async function(append=false,restoreFocus=false){
+async function doS(append=false,restoreFocus=false){
  const requestId=++searchRequest;
  searchController?.abort();searchController=new AbortController();
  const q=$('#si')?.value.trim()||'',cat=window.searchCat||'all';
@@ -474,7 +460,7 @@ const __doS=doS; doS=async function(append=false,restoreFocus=false){
  $('#sc').textContent=(r.length?(r.length+(totalMatches!==null?' of '+totalMatches:'')+' '+(r.length===1?'story':'stories')+' found'):'No stories match your search.')+(localFallback?' Archive unavailable; searching loaded stories only.':'');
  // Continue past the replaced More button unless the reader moved focus while waiting.
  const resumeFocus=restoreFocus&&$('#sp').classList.contains('open')&&(document.activeElement===document.body||document.activeElement===$('#searchMore'));
- $('#sres').innerHTML=r.map(i=>'<a class="sr" href="'+esc(articleHref(i))+'">'+(i.image?'<img src="'+esc(i.image)+'" alt="" loading="lazy">':'')+'<div><span class="lbl red">'+esc(i.category)+'</span><h3>'+esc(i.title)+'</h3><small>'+esc(i.source)+' '+ago(i.date)+'</small></div></a>').join('')+(hasMore?'<button type="button" class="btn" id="searchMore">Load more stories</button>':'');
+ $('#sres').innerHTML=r.map(i=>'<a class="sr" href="'+esc(articleHref(i))+'">'+img(i)+'<div><span class="lbl red">'+esc(i.category)+'</span><h3>'+esc(i.title)+'</h3><small>'+esc(i.source)+' '+ago(i.date)+'</small></div></a>').join('')+(hasMore?'<button type="button" class="btn" id="searchMore">Load more stories</button>':'');
  const more=$('#searchMore');if(more)more.onclick=()=>{const restoreFocus=more===document.activeElement;more.disabled=true;doS(true,restoreFocus)};
  if(resumeFocus){const links=$$('.sr',$('#sres'));(links[previousCount]||more||links.at(-1)||$('#si')).focus()}
 };
@@ -519,7 +505,7 @@ function updateFeedStatus(){
 document.addEventListener('error',event=>{
  const image=event.target;if(!(image instanceof HTMLImageElement))return;
  const card=image.closest('.card');if(card){card.classList.remove('im');card.classList.add('tx')}
- const wrapper=image.closest('.ahero,.tile.cv,.ph14-media,.ph14-thumb');if(wrapper)wrapper.remove();else image.remove();
+ const wrapper=image.closest('.ahero,.edition-cover,.ph14-media,.ph14-thumb,.edition-story figure');if(wrapper)wrapper.remove();else image.remove();
 },true);
 
  document.addEventListener('keydown',event=>{
@@ -535,7 +521,7 @@ document.addEventListener('error',event=>{
 /* Start after every controller and renderer is initialized, including cached routes. */
 function boot(){
 $('#yr').textContent=new Date().getFullYear();build();
-document.fonts?.ready.then(moveInd);
+
 addEventListener('hashchange',route);
 const qcat=new URLSearchParams(location.search).get('category');if(!location.hash&&qcat&&CATS.some(x=>x[0]===qcat))location.hash='#/c/'+qcat;
 

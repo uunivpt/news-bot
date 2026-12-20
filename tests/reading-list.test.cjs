@@ -113,3 +113,18 @@ test('bookmark export is deduplicated and bounded without changing the reading l
  const storage=memory(),list=create(storage,origin,()=>false);storage.setItem(KEY,JSON.stringify(rows));
  assert.equal(bookmarks(list.read(),origin).count,0);assert.equal(storage.getItem(KEY),original);
 });
+
+test('saved text survives five days locally, older link-only entries remain readable',()=>{
+ const storage=memory();
+ const list=create(storage,origin,()=>true);
+ const savedAt=Date.now()-5*86400000;
+ assert.ok(list.add({...story(1),savedAt,text:'संपूर्ण बातमी'}));
+ assert.ok(list.add(story(2)));
+ const reopened=create(storage,origin,()=>true).read();
+ assert.equal(reopened[1].text,'संपूर्ण बातमी');
+ assert.equal(reopened[1].savedAt,savedAt);
+ assert.equal(reopened[0].text,undefined);
+ assert.equal(clean({...story(3),text:'a'.repeat(20000)},origin).text.length,16000);
+ assert.ok(list.remove(story(1).url));
+ assert.equal(storage.getItem(KEY).includes('संपूर्ण'),false);
+});

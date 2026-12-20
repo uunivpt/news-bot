@@ -7,7 +7,7 @@
 })(typeof window === 'undefined' ? globalThis : window, function () {
   'use strict';
   const state = { density: 'comfortable' };
-  let observer, currentHome, frame = 0;
+  let observer, currentHome;
 
   function icon(name) {
     const paths = {
@@ -43,28 +43,14 @@
 
   function bind(home) {
     observer?.disconnect(); observer = null;
-    if (frame) { cancelAnimationFrame(frame); frame = 0; }
     currentHome = home;
     if (!home) return;
     applyDensity(home);
     home.addEventListener('click', event => {
       const density = event.target.closest('[data-news-density]');
       if (density) { state.density = density.dataset.newsDensity; applyDensity(home); }
-      if (event.target.closest('[data-news-search]')) document.getElementById('sbtn')?.click();
     });
     home.addEventListener('focusin', event => event.target.closest('.ph-ui-reveal')?.classList.add('is-visible'));
-    home.addEventListener('pointermove', event => {
-      if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
-      const card = event.target.closest('.ph-ui-card');
-      if (!card || frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        if (!card.isConnected) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--spot-x', (event.clientX-rect.left)+'px');
-        card.style.setProperty('--spot-y', (event.clientY-rect.top)+'px');
-      });
-    }, { passive: true });
     observe(home);
   }
 

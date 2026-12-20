@@ -44,3 +44,8 @@
 .mh-editorial-intro h2{margin:0 0 8px;color:var(--ink);font:750 17px/1.35 Inter,Mukta,sans-serif;letter-spacing:-.02em}
 .mh-editorial-intro p{margin:0;max-width:94ch;font:450 13px/1.75 Inter,Mukta,sans-serif;color:#50555c;overflow-wrap:break-word}
 @media(max-width:700px){.mh-editorial-intro{padding:14px 15px;margin:14px 0 1px}.mh-editorial-intro h2{font-size:16px}.mh-editorial-intro p{font-size:12.5px;line-height:1.7}}
+
+.mh-photo{margin:0 0 12px}
+.mh-photo img{max-width:100%;display:block;object-fit:contain;max-height:320px}
+.mh-photo figcaption{font-size:12px;overflow-wrap:anywhere;color:var(--muted);margin-top:5px}
+.mh-list-card .mh-photo img{max-height:170px}

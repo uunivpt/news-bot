@@ -31,6 +31,7 @@ STATIC_PAGES = (
     "/guides/government-notifications.html",
     "/guides/reading-breaking-news.html",
     "/guides/verify-political-claims.html",
+    "/explainers.html",
 )
 
 

@@ -11,6 +11,64 @@
   return valid(item.url)?'<a class="ph14-source-link" href="'+esc(item.url)+'">Original source ↗</a>':'';
  }
  function phMeta(i){return '<span class="meta"><b>'+esc(i.category||'News')+' · '+reportType(i)+'</b><span>'+esc(ago(i.date)||fmt(i.date))+'</span><span>'+esc(i.source||'PoliticsHub')+'</span></span>'}
+ const guides = [
+  {
+    "key": "house",
+    "topic": "Parliament",
+    "title": "How a bill becomes law in India",
+    "summary": "From its first reading to the President’s assent, follow an ordinary bill through both Houses of Parliament.",
+    "caption": "Lok Sabha, New Delhi"
+  },
+  {
+    "key": "vote",
+    "topic": "Elections",
+    "title": "What happens to your vote after polling ends?",
+    "summary": "At closing time, the presiding officer closes the voting machine and records how many votes were cast. Polling agents can obtain a copy of that account.",
+    "caption": "EVM and VVPAT"
+  },
+  {
+    "key": "court",
+    "topic": "Judiciary",
+    "title": "When can you go directly to the Supreme Court?",
+    "summary": "Article 32 gives people the right to approach the Supreme Court to enforce fundamental rights. The Court can issue orders known as writs to protect those rights.",
+    "caption": "Supreme Court, New Delhi"
+  },
+  {
+    "key": "city",
+    "topic": "Maharashtra",
+    "title": "Who runs Mumbai? A guide to the city’s civic bodies",
+    "summary": "Mumbai’s municipal corporation handles local services such as water supply, waste collection and many streets. The state government also runs agencies with duties in the city.",
+    "caption": "Gateway of India, Mumbai"
+  }
+];
+ let activeGuide=0;
+ function guidePhoto(g,eager){
+  return '<img data-news-photo src="/assets/edition/'+g.key+'.jpg" alt="'+esc(g.caption)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async">';
+ }
+ function showGuide(root){
+  const g=guides[activeGuide],url='/explainers.html#'+g.key;
+  root.querySelector('.edition-slide').innerHTML=`
+   <a class="edition-cover" href="${url}">${guidePhoto(g,true)}<small>${esc(g.caption)}</small></a>
+   <div class="edition-copy">
+    <span class="edition-topic">The big read　/　${esc(g.topic)}</span>
+    <h2><a href="${url}">${esc(g.title)}</a></h2>
+    <p>${esc(g.summary)}</p>
+    <a class="edition-read" href="${url}">Read explainer　→</a>
+   </div>`;
+  root.querySelector('.edition-position').textContent='0'+(activeGuide+1)+' / 04';
+  root.querySelector('.edition-guides').innerHTML=guides.filter(item=>item!==g).map(item=>`
+   <a href="/explainers.html#${item.key}">${guidePhoto(item,false)}
+   <div><span class="edition-topic">${esc(item.topic)}</span><h3>${esc(item.title)}</h3><small>Explainer</small></div></a>`).join('');
+ }
+ function latest(item,index,published){
+  const date=phTs(item.date),clock=date?new Date(date).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'}):'';
+  const title=index?'h3':'h1';
+  return `<div class="edition-item"><a class="${index?'ph14-brief':'ph14-lead'} ph-ui-card" href="${esc(articleHref(item))}" title="${reportType(item)==='Short brief'?'Read source-linked brief':'Read detailed report'}">
+   <span class="edition-time">${esc(clock)}</span>
+   <div><${title}>${esc(item.title)}</${title}>
+   <small class="ph14-source-label">${esc(item.source||'Original publisher')} · <span class="${index?'':'ph14-kicker'}">${esc(item.category||'News')}</span></small>
+   ${published||''}</div>${phMedia(item,!index)}</a>${sourceActions(item)}</div>`;
+ }
  function phMedia(i,lead){
   var photo=typeof newsPhoto==='function'?newsPhoto(i):'';
   // Render only approved article photographs, never generated headline posters.
@@ -18,7 +76,7 @@
   if(!photo || /^\/api\/(?:og|x-card|poster)\//.test(photo))return '';
   var kind=lead?'ph14-media':'ph14-thumb';
   var alt=i.image_source==='wikimedia-commons'?'Illustrative archive photo, not this news event':'Licensed source photograph (see photo credit)';
-  var credit=lead&&i.image_credit
+  var credit=i.image_credit
    ?'<figcaption class="ph14-photo-credit">'+(i.image_source==='wikimedia-commons'?'Archive photo — not this event':'Source photo')+' · '+esc(String(i.image_credit).slice(0,140))+' · '+esc(i.image_license||'Licensed')+'</figcaption>':'';
   return '<figure class="'+kind+'"><img data-news-photo src="'+esc(photo)+'" alt="'+esc(alt)+'" loading="'+(lead?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer">'+credit+'</figure>';
  }
@@ -28,23 +86,47 @@
   var list=phSorted(S.items.filter(function(i){return inCat(i,c)})),lead=list[0],briefs=list.slice(1,4),rows=list.slice(4,24),remaining=list.slice(24);
   var found=CATS.find(function(x){return x[0]===c}),label=found?found[1]:'Home',day=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'});
   var ui=window.PHNewsroomUI;
-  var cats=NAV_CATS.map(function(x){return '<a href="'+hl(x[0])+'" class="'+(x[0]===c?'on':'')+'"'+(x[0]===c?' aria-current="page"':'')+'>'+esc(x[1])+'</a>'}).join('');
-  var start='<div class="ph14-home ph-ui-home"><div class="ph14-datebar"><strong>PoliticsHub News Desk</strong><span>'+esc(day)+' · '+esc(label)+'</span></div><nav class="ph14-cats" aria-label="News desks">'+cats+'</nav>';
+  const nav=$('nav.main');
+  if(nav)nav.classList.add('ph14-cats');
+  const trigger=$('#sbtn');
+  if(trigger&&ui){trigger.innerHTML=ui.icon('search');trigger.setAttribute('data-news-search','')}
+  const start=`<div class="ph14-home ph-ui-home"><div class="edition-day">
+   <span><b>${esc(c==='all'?'India edition':label)}</b>${esc(day)}</span>
+   <div class="ph-ui-intro-actions"><a href="/briefing/">Quick briefing　→</a></div></div>`;
   if(!lead&&c==='all'&&document.querySelector('#news-home-title'))return;
   if(!lead){$('#app').innerHTML=start+'<div class="msg"><h1>No reports in this desk yet</h1><p>Browse another desk or return when more stories are published.</p><p><a class="btn secondary" href="/archive/">Browse the archive</a></p></div>'+'</div>';if(ui)ui.bind($('#app .ph-ui-home'));return}
   var leadPublished=phTs(lead.date);
   var leadPublishedMarkup=leadPublished>0 && leadPublished<Date.now()+86400000
     ? '<time class="ph14-published-date" datetime="'+new Date(leadPublished).toISOString()+'">Published: '+esc(new Date(leadPublished).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}))+' IST</time>'
     : '';
-  var leadHtml='<a class="ph14-lead ph-ui-card" href="'+esc(articleHref(lead))+'"><div class="ph14-copy"><span class="ph14-kicker"><i aria-hidden="true"></i>'+(lead.is_breaking?'Breaking · ':'')+esc(lead.category||'Top story')+'</span><h1>'+esc(lead.title)+'</h1><p>'+esc(lead.summary||'')+'</p><small class="ph14-source-label">Source: '+esc(lead.source||'Original publisher')+'</small>'+leadPublishedMarkup+'<span class="ph14-read">'+(reportType(lead)==='Short brief'?'Read source-linked brief':'Read detailed report')+' <b aria-hidden="true">↗</b></span></div>'+phMedia(lead,true)+'</a>';
-  leadHtml='<div>'+leadHtml+sourceActions(lead)+'</div>';
-  var briefHtml=briefs.map(function(i){return '<div><a class="ph14-brief ph-ui-card" href="'+esc(articleHref(i))+'">'+phMeta(i)+'<h3>'+esc(i.title)+'</h3>'+(i.summary?'<p>'+esc(i.summary)+'</p>':'')+'</a>'+sourceActions(i)+'</div>'}).join('');
   function phRow(i){return '<div><a class="ph14-row ph-ui-card ph-ui-reveal" href="'+esc(articleHref(i))+'"><div>'+phMeta(i)+'<h3>'+esc(i.title)+'</h3>'+(i.summary?'<p>'+esc(i.summary)+'</p>':'')+'</div>'+phMedia(i,false)+'</a>'+sourceActions(i)+'</div>'}
   var rowHtml=rows.map(phRow).join('');
   var subscribeHtml='<section class="ph14-newsletter" aria-labelledby="ph14NlTitle"><div><span class="ph14-newsletter-eyebrow">THE POLITICSHUB BRIEF</span><h2 id="ph14NlTitle">One important story.<br>Delivered daily.</h2><p>A clear, source-linked news briefing delivered to your email. Free, opt-in, and easy to unsubscribe.</p></div><form id="homeNl"><label for="homeNlEmail" class="ph14-newsletter-label">Your email address</label><div class="ph14-newsletter-fields"><input id="homeNlEmail" type="email" placeholder="you@example.com" autocomplete="email" required><button class="btn" type="submit">Subscribe free →</button></div><label class="ph14-newsletter-check"><input name="privacy" type="checkbox" required> I agree to receive daily emails and the <a href="/privacy.html">Privacy Policy</a>.</label><label class="ph14-newsletter-check"><input name="adult" type="checkbox" required> I confirm I am 18 or older.</label><p id="homeNlMsg" class="ph14-newsletter-message" role="status" aria-live="polite"></p><p class="ph14-newsletter-hint">We email you a confirmation link first. Unsubscribe anytime.</p></form></section>';
-  var intro='<div class="ph-ui-intro"><div><span class="ph-ui-eyebrow">INDEPENDENT READING. INFORMED PERSPECTIVES.</span><h2>What matters, clearly.</h2><p>India, the world and the stories in between. Always with the source.</p></div><div class="ph-ui-intro-actions"><button type="button" class="btn secondary ph-ui-shortcut" data-news-search>'+(ui?ui.icon('search'):'')+'<span>Find a story</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></button><a class="btn" href="/briefing/">Quick briefing <span aria-hidden="true">↗</span></a></div></div>';
   var density='<div class="ph-ui-density" role="group" aria-label="Story list spacing"><button type="button" data-news-density="comfortable" aria-pressed="true">Comfortable</button><button type="button" data-news-density="compact" aria-pressed="false">Compact</button></div>';
-  $('#app').innerHTML=start+intro+'<section class="ph14-hero" aria-label="Top stories">'+leadHtml+'<aside class="ph14-side"><div class="ph14-side-head"><h2>On the radar</h2><span>From this feed</span></div>'+briefHtml+'</aside></section>'+'<div class="ph14-section-head"><div><span class="ph-ui-eyebrow">THE NEWS STREAM</span><h2>Latest stories</h2></div>'+density+'</div><section class="ph14-feed" aria-label="Latest reports" data-density="comfortable"><div>'+rowHtml+'</div></section>'+subscribeHtml+'</div>';
+  const topNews=[lead,...briefs].map((item,index)=>latest(item,index,index?'':leadPublishedMarkup)).join('');
+  const feature=c==='all'?`<section class="edition-feature" aria-label="Featured explainers">
+    <div class="edition-slide" aria-live="polite"></div>
+    <div class="edition-controls"><button aria-label="Previous explainer" data-step="-1">←</button>
+    <span class="edition-position"></span><button aria-label="Next explainer" data-step="1">→</button></div>
+   </section>`:'';
+  const focus=c==='all'?`<section class="edition-focus"><div class="edition-heading"><h2>In focus</h2>
+   <a href="/explainers.html">All explainers　→</a></div><div class="edition-guides"></div></section>`:'';
+  const tape=$('#tick');
+  $('#app').innerHTML=start+feature+`<div class="ph14-hero">${focus}
+   <section class="ph14-side"><div class="edition-heading"><h2>${c==='all'?'Latest news':esc(label)}</h2><a href="/archive/">View all　→</a></div>
+    ${topNews}</section></div>
+   <div class="ph14-section-head edition-heading"><h2>More stories</h2>${density}</div>
+   <section class="ph14-feed" aria-label="Latest reports" data-density="comfortable"><div>${rowHtml}</div></section>
+   ${subscribeHtml}</div>`;
+  const root=$('#app .ph-ui-home');
+  if(tape){root.querySelector('.ph14-section-head').before(tape);tape.hidden=!lead}
+  if(feature){
+   showGuide(root);
+   root.querySelectorAll('[data-step]').forEach(button=>button.addEventListener('click',()=>{
+    activeGuide=(activeGuide+Number(button.dataset.step)+guides.length)%guides.length;
+    showGuide(root);
+   }));
+  }
   if(remaining.length){
    var listEl=$('#app .ph14-feed > div:first-child');
    if(listEl){
@@ -66,7 +148,7 @@
     listEl.append(button);
    }
   }
-  fx();
+
   if(typeof bindNewsletter==='function')bindNewsletter();
   if(ui)ui.bind($('#app .ph-ui-home'));
  };
