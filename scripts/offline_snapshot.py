@@ -21,7 +21,6 @@ from app.news_api import collect_newsdata
 from app.category_routing import normalize_category
 from app.rss import collect_rss
 from app.source_text import source_text
-from app.normalize import normalize_url
 
 OUTPUT = Path("public/news-data.json")
 MOBILE_REVIEWED = Path("public/mobile-reviewed.json")

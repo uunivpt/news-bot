@@ -60,7 +60,6 @@ def module_file(module: str):
     return None
 
 def dependencies(module: str, source: str):
-    package = module.rpartition(".")[0]
     for node in ast.walk(ast.parse(source, filename=module)):
         if isinstance(node, ast.Import):
             for alias in node.names:

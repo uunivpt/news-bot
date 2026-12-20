@@ -1,14 +1,11 @@
 """Authenticated editorial events, Marathi studio, claim evidence and updates."""
 from contextlib import contextmanager
-import json
-import re
 import secrets
-from datetime import datetime,timezone
-from urllib.parse import urlsplit
+from datetime import datetime
 from flask import request,session,jsonify,g
 from .editorial_store import ensure_editorial_schema,ph,now,insert_id,preserve_source
-from .editorial_access import allowed_story,assign_story,scope_sql,table_exists,PRIMARY_OWNER
-from .editorial_studio import source_rows,candidate_groups,source_pack,source_draft,model_draft,claims_for,FIELDS,preserved_rows,words
+from .editorial_access import allowed_story,assign_story,scope_sql,table_exists
+from .editorial_studio import source_rows,candidate_groups,source_pack,source_draft,claims_for,FIELDS,preserved_rows,words
 from .monetization import review_fingerprint
 from .admin_workspace import editorial_revision
 from .source_http import public_http_url

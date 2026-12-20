@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from app.database import NewsDatabase
@@ -22,6 +23,17 @@ def story(i, *, source_type="newsdata", url=None, public=True):
 
 
 class RecoverySnapshotTests(unittest.TestCase):
+    def test_apply_cannot_fall_back_to_legacy_database(self):
+        from scripts import restore_public_snapshot as command
+
+        with patch.dict("os.environ", {"DATABASE_3URL": "", "DATABASE_URL": "postgres://legacy/db"}), \
+             patch("sys.argv", ["restore_public_snapshot.py", "--apply"]), \
+             patch.object(command, "load_snapshot", return_value=[]), \
+             patch.object(command, "NewsDatabase") as database:
+            with self.assertRaisesRegex(SystemExit, "DATABASE_3URL"):
+                command.main()
+            database.assert_not_called()
+
     def test_filters_unverified_or_repeated_content(self):
         rows = select_stories([
             story(100),
