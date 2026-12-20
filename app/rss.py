@@ -1,13 +1,35 @@
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from heapq import nlargest
 from typing import Any
+from urllib.parse import urlsplit
 
 import feedparser
 from .models import NewsItem
 from .source_http import fetch_source, public_http_url
 from .source_text import source_text
-from urllib.parse import urlsplit
 
 
 HEADERS = {"User-Agent": "PoliticsHubNewsBot/1.0 (+public-source-collector)"}
+
+
+def parse_date(value: Any) -> datetime | None:
+    if not value:
+        return None
+    raw = str(value).strip()
+    try:
+        stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        try:
+            stamp = parsedate_to_datetime(raw)
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    try:
+        return stamp.astimezone(timezone.utc)
+    except OverflowError:
+        return None
 
 
 def _image(entry: Any) -> str | None:
@@ -22,7 +44,20 @@ def _image(entry: Any) -> str | None:
     return None
 
 
+def rss_limit(source: dict[str, Any]) -> int:
+    return min(max(int(source.get("max_items", 50)), 1), 200)
+
+
 def collect_rss(source: dict[str, Any]) -> list[NewsItem]:
+    return _read_rss(source, rss_limit(source))
+
+
+def collect_rss_candidates(source: dict[str, Any], now: datetime) -> list[NewsItem]:
+    """Read one bounded pool for publication filtering before the source quota."""
+    return _read_rss(source, 200, now)
+
+
+def _read_rss(source, limit, now=None):
     url = str(source.get("url") or "").strip()
     if not url:
         return []
@@ -35,8 +70,19 @@ def collect_rss(source: dict[str, Any]) -> list[NewsItem]:
         raise ValueError("Source did not return a valid RSS or Atom feed")
 
     items: list[NewsItem] = []
-    max_items = min(max(int(source.get("max_items", 50)), 1), 200)
-    for entry in feed.entries[:max_items]:
+    # Feed order is publisher-specific. Rank metadata before cleaning excerpts.
+    # Keep the database collector's original ordering and undated items.
+    if now is None:
+        entries = feed.entries[:limit]
+    else:
+        latest = now + timedelta(minutes=30)
+
+        def rank(entry):
+            stamp = parse_date(entry.get("published") or entry.get("updated"))
+            return stamp if stamp and stamp <= latest else datetime.min.replace(tzinfo=timezone.utc)
+
+        entries = nlargest(limit, feed.entries, key=rank)
+    for entry in entries:
         title = source_text(entry.get("title"))
         item_url = str(entry.get("link") or "").strip()
         if not title or not public_http_url(item_url):
@@ -55,7 +101,7 @@ def collect_rss(source: dict[str, Any]) -> list[NewsItem]:
                 external_id=str(external_id),
                 category=source.get("category", "general"),
                 image_url=_image(entry),
-                public_source=bool(source.get("public_source", False)),
+                public_source=source.get("public_source") is True,
             )
         )
     return items

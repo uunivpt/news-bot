@@ -105,6 +105,33 @@ class OfflineNewsFallbackTests(unittest.TestCase):
         self.assertIn("&lt;p", story["summary"])
 
 
+    def test_newer_rss_correction_keeps_identity_credit_and_is_idempotent(self):
+        original = replace(item(), source_type="rss")
+        previous = public_story(original, NOW)
+        previous.update(image_url="https://example.org/photo", image_credit="Photo desk")
+        revised = replace(original, title="Officials released a revised timetable this afternoon",
+                          published_at=NOW.isoformat())
+        rows, changes = build([previous], [revised], NOW)
+        self.assertEqual(changes, 1)
+        self.assertEqual(rows[0]["title"], revised.title)
+        self.assertEqual(rows[0]["published_at"], NOW.isoformat())
+        for field in ("id", "url", "image_url", "image_credit"):
+            self.assertEqual(rows[0][field], previous[field])
+        self.assertEqual(build(rows, [revised], NOW), (rows, 0))
+        self.assertEqual(build(rows, [original], NOW), (rows, 0))
+        self.assertEqual(previous["title"], original.title)
+
+    def test_rss_does_not_replace_reviewed_copy_or_bump_dates_without_edits(self):
+        original = replace(item(), source_type="rss")
+        previous = public_story(original, NOW)
+        newer = replace(original, published_at=NOW.isoformat())
+        self.assertEqual(build([previous], [newer], NOW), ([previous], 0))
+        for fields in ({"status": "published"}, {"bot_article": "Reviewed manuscript"},
+                       {"editorial_featured": True}, {"bot_summary": "Edited summary"}):
+            reviewed = dict(previous, **fields)
+            revised = replace(newer, title="A newer headline that should not replace reviewed copy")
+            self.assertEqual(build([reviewed], [revised], NOW), ([reviewed], 0))
+
     def test_mobile_feed_rejects_unapproved_or_pending(self):
         row = self._mobile_row()
         row["approved_at"] = None

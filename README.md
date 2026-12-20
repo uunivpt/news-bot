@@ -78,7 +78,7 @@ require an account.
 The source directory supports keyword and source-type filters. BBC World adds
 attributed international headline metadata to the existing RSS sources. Run
 `PYTHONPATH=. python scripts/check_sources.py --output artifacts/sources.json`
-for a read-only feed freshness report. Source HTTP reads share redirect, public
+for a [read-only feed freshness report](docs/RSS_FRESHNESS.md). Source HTTP reads share redirect, public
 destination and streaming size checks; see
 [the source hardening notes](docs/SOURCE_SAFETY_2026-10-31.md) for exact scope.
 

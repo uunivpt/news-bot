@@ -70,9 +70,9 @@ class HindiFeedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, \
              patch('scripts.build_hindi_feed.OUT', Path(temp) / 'hindi.json') as output, \
              patch('scripts.build_hindi_feed.load_sources', return_value={"hindi_rss": sources}), \
-             patch('scripts.build_hindi_feed.collect_rss', return_value=[item]) as collect:
+             patch('scripts.build_hindi_feed.collect_rss_candidates', return_value=[item]) as collect:
             main()
-            collect.assert_called_once_with(public)
+            collect.assert_called_once_with(public, unittest.mock.ANY)
             rows = json.loads(output.read_text())
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]['url'], item.url)
@@ -83,7 +83,7 @@ class HindiFeedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, \
              patch('scripts.build_hindi_feed.OUT', Path(temp) / 'hindi.json') as output, \
              patch('scripts.build_hindi_feed.load_sources', return_value={"hindi_rss": [{"name": "Private", "public_source": False}]}), \
-             patch('scripts.build_hindi_feed.collect_rss', return_value=[]) as collect:
+             patch('scripts.build_hindi_feed.collect_rss_candidates', return_value=[]) as collect:
             with self.assertRaisesRegex(SystemExit, 'No Hindi sources responded'):
                 main()
             collect.assert_not_called()

@@ -13,8 +13,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from app.collector import load_sources
-from app.rss import collect_rss
-from scripts.offline_snapshot import clean_text, parse_date, valid_url
+from app.normalize import normalize_url
+from app.rss import collect_rss_candidates, rss_limit
+from scripts.offline_snapshot import clean_text, parse_date, select_stories, valid_url
 
 OUT = Path("public/hindi-news.json")
 AGE = timedelta(hours=72)
@@ -71,34 +72,44 @@ def main():
         if not isinstance(record, dict) or record.get("category") != "hindi":
             continue
         stamp = parse_date(record.get("published_at"))
-        if stamp and now - AGE <= stamp <= now + timedelta(minutes=30) and valid_url(record.get("url")):
-            by_url[record["url"]] = record
+        if record.get("id") and stamp and now - AGE <= stamp <= now + timedelta(minutes=30) and valid_url(record.get("url")):
+            by_url.setdefault(normalize_url(record["url"]), record)
     successful = 0
+    productive = 0
     for source in load_sources().get("hindi_rss", []):
         if not source.get("enabled", True) or source.get("public_source") is not True:
             continue
         try:
-            for item in collect_rss(source):
-                story = story_from_rss(item, now)
-                if story:
-                    by_url[story["url"]] = story
+            items = collect_rss_candidates(source, now)
+            stories = select_stories(items, now, story_from_rss, rss_limit(source))
+            for story in stories:
+                key = normalize_url(story["url"])
+                previous = by_url.get(key)
+                if previous:
+                    if parse_date(previous["published_at"]) > parse_date(story["published_at"]):
+                        continue
+                    # Keep existing public links and their URL-derived IDs together.
+                    story.update(url=previous["url"], id=previous["id"])
+                by_url[key] = story
+            productive += bool(stories)
+            log.info("%s: candidates=%s eligible=%s", source.get("name"), len(items), len(stories))
             successful += 1
         except Exception as exc:
             log.warning("Hindi source %s unavailable: %s", source.get("name"), type(exc).__name__)
-    if successful == 0:
+    if not successful:
         if by_url:
             log.warning("No Hindi source responded; preserving recent existing stories")
             return
         raise SystemExit("No Hindi sources responded, cannot produce feed")
-    rows = sorted(by_url.values(), key=lambda x: x["published_at"], reverse=True)[:MAX_ROWS]
-    if not rows:
-        log.warning("No current Hindi stories found; preserving existing feed")
+    if not productive:
+        log.warning("No eligible Hindi source stories; preserving existing feed")
         return
+    rows = sorted(by_url.values(), key=lambda x: parse_date(x["published_at"]), reverse=True)[:MAX_ROWS]
     content = json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
     if not OUT.exists() or OUT.read_text(encoding="utf-8") != content:
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(content, encoding="utf-8")
-    log.info("Hindi source checks successful=%s; stories=%s", successful, len(rows))
+    log.info("Hindi source checks responded=%s; with_eligible=%s; stories=%s", successful, productive, len(rows))
 
 
 if __name__ == "__main__":
