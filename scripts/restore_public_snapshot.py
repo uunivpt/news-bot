@@ -15,7 +15,6 @@ import argparse
 import json
 import os
 import re
-from contextlib import nullcontext
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -135,9 +134,10 @@ def main():
     if not args.apply:
         print("DRY RUN ONLY. No database was contacted or changed.")
         return
-    if not (database_url_from_environment() or "").startswith(("postgresql://", "postgres://")):
+    target = os.getenv("DATABASE_3URL", "").strip()
+    if not target.startswith(("postgresql://", "postgres://")):
         raise SystemExit("DATABASE_3URL must be set to a NEW PostgreSQL project (never the old project)")
-    database = NewsDatabase()
+    database = NewsDatabase(database_url=target)
     try:
         count = restore(database, stories, resume=args.resume)
         print(f"Restored {count} public news stories into the NEW database.")

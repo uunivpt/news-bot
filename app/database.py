@@ -110,7 +110,6 @@ class NewsDatabase:
    from psycopg.rows import dict_row
    # Mobile DNS/Wi-Fi can briefly lose the database hostname. Retry the initial
    # connection here so a transient network drop does not kill the whole worker.
-   last_error = None
    delays=(0,1,2)[:max(1,min(int(connect_attempts),3))]
    for attempt, delay in enumerate(delays, start=1):
     if delay:
@@ -129,7 +128,6 @@ class NewsDatabase:
       self.conn=psycopg.connect(self.database_url,row_factory=dict_row,connect_timeout=connect_timeout,**options)
      break
     except psycopg.OperationalError as exc:
-     last_error = exc
      detail=str(exc).lower()
      if "exceeded the quota" in detail or "quota exceeded" in detail:
       raise DatabaseUnavailable("Database quota exhausted; restore capacity in the database provider console.") from None

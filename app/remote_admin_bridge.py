@@ -8,7 +8,6 @@ or password verifier is moved into Vercel.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from http.cookies import SimpleCookie
 import hashlib
 import hmac

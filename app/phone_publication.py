@@ -9,7 +9,6 @@ import json
 import os
 from pathlib import Path
 import threading
-import time
 from datetime import datetime, timezone
 
 from app.monetization import review_fingerprint

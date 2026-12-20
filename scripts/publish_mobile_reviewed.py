@@ -45,7 +45,6 @@ def publish(root: Path = Path("."), now: datetime | None = None) -> dict:
     # Reject the whole feed on any unapproved item rather than skipping a
     # malicious or partial record and claiming the export was verified.
     validated(incoming)
-    from app.normalize import normalize_url
     from app.live_publication import publication_key
     existing_ids = {}
     if archive_path.is_file():

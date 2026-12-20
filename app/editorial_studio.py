@@ -6,7 +6,6 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
 from .monetization import review_fingerprint
 from .source_text import source_text
-from .source_http import public_http_url
 from .editorial_access import scope_sql,table_exists
 
 FIELDS='id,title,url,source_name,source_type,category,status,published_at,collected_at,summary,bot_summary'
