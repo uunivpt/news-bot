@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const source = fs.readFileSync('public/assets/site.js', 'utf8');
-const feedNotice = source.slice(source.indexOf('function updateFeedStatus(){'), source.indexOf("\ndocument.addEventListener('error'", source.indexOf('function updateFeedStatus(){')));
+const feedNotice = source.match(/^function updateFeedStatus\(\)\{[\s\S]*?^\}/m)?.[0];
+assert.ok(feedNotice, 'Missing public feed notice renderer');
 
 function noticeHarness(mode, existing = false) {
   const nodes = new Map();

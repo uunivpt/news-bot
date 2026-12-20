@@ -35,3 +35,37 @@ class EditionPhotos(unittest.TestCase):
             empty = dict(row, title="Committee reviews new local proposal")
             self.assertFalse(index._publicize(empty)["image_url"])
             self.assertNotIn("class='ahero'", index._article_html(empty))
+
+    def test_projected_licensed_photo_survives_article_rendering(self):
+        row = dict(id=55, status="published", title="Pune prepares a new municipal budget", category="india",
+                   source_name="Publisher", source_type="manual", url="https://example.org/report",
+                   image_url="https://example.org/photo.jpg", image_source="article-source",
+                   image_credit="Original photographer", image_license="licensed")
+        with index.app.test_request_context("/"):
+            item = index._publicize(row)
+            self.assertEqual(item["image_url"], "/api/image/55")
+            with patch.object(photos, "article_photo", side_effect=AssertionError("Unexpected substitution")):
+                doc = BeautifulSoup(index._article_html(item), "html.parser")
+            self.assertEqual(doc.select_one("figure.ahero img")["src"], "/api/image/55")
+            self.assertIn("Original photographer", doc.select_one("figure.ahero figcaption").text)
+            self.assertFalse(index._projected_photo_path(dict(item, id=56)))
+            self.assertFalse(index._projected_photo_path(dict(item, status="draft")))
+
+    def test_inflected_names_indian_courts_and_conflicting_subjects(self):
+        for title, expected in (
+            ("अजित पवारांकडून सूचना", "Ajit Pawar"),
+            ("शरद पवारांमुळेच बदल", "Sharad Pawar"),
+            ("राहुल गांधींनी मांडला प्रस्ताव", "Rahul Gandhi"),
+            ("एकनाथ शिंदेंच्या भेटीनंतर नितीन गडकरींची प्रतिक्रिया", None),
+            ("शरद पवारांशी रोहित पवारांची भेट", None),
+            ("पवारांची नवी योजना", None),
+            ("U.S. Supreme Court hears appeal", None),
+            ("Madras   HC considers request", "Madras High Court"),
+            ("High Court of Kerala issues directions", "Kerala High Court"),
+            ("केरल हाईकोर्ट का आदेश", "Kerala High Court"),
+            ("Kerala HC and Madras HC discuss filing", None),
+            ("सुप्रीम कोर्टाने दिला निर्णय", "Supreme Court of India"),
+            ("अमित शाहीर यांचे भाषण", None),
+        ):
+            with self.subTest(title=title):
+                self.assertEqual(photos.topic_for(title, "india"), expected)

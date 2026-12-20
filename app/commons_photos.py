@@ -12,6 +12,7 @@ from functools import lru_cache
 import json
 from pathlib import Path
 import re
+import unicodedata
 from urllib.parse import urlencode, urlsplit, urlunsplit
 
 from app.source_http import fetch_source, public_http_url
@@ -212,28 +213,85 @@ LICENSES = {
 }
 
 
-# Compile once. Do not fetch from Wikipedia while serving a reader request.
-_PATTERNS = tuple((term, subject, re.compile(r"(?<!\w)" + re.escape(term) + r"(?!\w)", re.I))
-                  for term, subject in TOPICS)
+# Match full names and unambiguous titles, including inflected Marathi forms.
+# A surname alone (Pawar, Gandhi, Trump, etc.) is not a reliable identity.
+_ALIASES = {
+    "Bank of Maharashtra": ('बँक ऑफ महाराष्ट्राला', 'बँक ऑफ महाराष्ट्रावर', 'बँक ऑफ महाराष्ट्राच्या', 'बँक ऑफ महाराष्ट्रात', 'बँक ऑफ महाराष्ट्राची', 'बँक ऑफ महाराष्ट्राचे', 'बँक ऑफ महाराष्ट्रातून'),
+    "Benjamin Netanyahu": ('Israeli PM Netanyahu', 'PM Netanyahu', 'बेंजामिन नेतन्याहू'),
+    "Devendra Fadnavis": ('CM Fadnavis', 'Chief Minister Fadnavis', 'CM देवेंद्र फडणवीस', 'मुख्यमंत्री फडणवीस'),
+    "Donald Trump": ('Trump administration', 'US President Trump', 'अमेरिकी राष्ट्रपति ट्रंप', 'राष्ट्राध्यक्ष ट्रम्प', 'ट्रंप प्रशासन'),
+    "Election Commission of India": ('Election Commission of India', 'भारत निर्वाचन आयोग', 'भारतीय निवडणूक आयोग', 'भारतीय चुनाव आयोग'),
+    "Gold bar": ('gold bullion', 'gold bars', 'gold bar', 'सोने की सिल्लियां', 'सोन्याची बिस्किटे'),
+    "Karnataka High Court": ('High Court of Karnataka', 'कर्नाटक उच्च न्यायालय'),
+    "Kerala High Court": ('Kerala High Court', 'Keralam High Court', 'Kerala HC', 'Keralam HC', 'High Court of Kerala', 'केरल हाईकोर्ट', 'केरल उच्च न्यायालय'),
+    "Lok Sabha": ('लोकसभेत', 'लोकसभेच्या', 'लोकसभेतील', 'लोकसभेचे'),
+    "Madras High Court": ('Madras High Court', 'Madras HC', 'High Court of Madras', 'मद्रास हाईकोर्ट', 'मद्रास उच्च न्यायालय'),
+    "Mallikarjun Kharge": ('Congress president Kharge', 'Congress chief Kharge', 'मल्लिकार्जुन खरगे', 'कांग्रेस अध्यक्ष खरगे', 'काँग्रेस अध्यक्ष खरगे'),
+    "Mumbai airport": ('मुंबई एयरपोर्ट', 'मुंबई विमानतळावर', 'Chhatrapati Shivaji Maharaj International Airport'),
+    "Mumbai local train": ('मुंबई लोकलची', 'मुंबई लोकलमध्ये', 'मुंबई लोकल ट्रेन'),
+    "Narendra Modi": ('PM Narendra Modi', 'India’s Prime Minister Modi', 'Indian PM Modi', 'Prime Minister Modi', 'Modi government', 'Modi govt', 'मोदी सरकार', 'मोदी सरकारने', 'पंतप्रधान नरेंद्र मोदी', 'पंतप्रधान मोदींनी', 'पंतप्रधान मोदींच्या', 'पंतप्रधान मोदींना', 'पंतप्रधान मोदींचे'),
+    "National Highway 48 (India)": ('Mumbai-Bengaluru highway', 'Mumbai-Bengaluru NH 48'),
+    "New Delhi railway station": ('New Delhi railway station', 'नई दिल्ली रेलवे स्टेशन', 'नवी दिल्ली रेल्वे स्थानक'),
+    "Reserve Bank of India": ('भारतीय रिज़र्व बैंक', 'रिझर्व्ह बँक ऑफ इंडिया'),
+    "S. Jaishankar": ('EAM Jaishankar', 'S Jaishankar', 'External Affairs Minister Jaishankar', 'एस जयशंकर', 'एस. जयशंकर', 'विदेश मंत्री जयशंकर'),
+    "Supreme Court of India": ('भारत का सर्वोच्च न्यायालय', 'भारताचे सर्वोच्च न्यायालय', 'भारत के सुप्रीम कोर्ट', 'सर्वोच्च न्यायालयाने', 'सर्वोच्च न्यायालयात', 'सर्वोच्च न्यायालयाच्या', 'सुप्रीम कोर्टात', 'सुप्रीम कोर्टाने'),
+    "Virat Kohli": ('विराट कोहलीच्या', 'विराट कोहलीने', 'विराट कोहलीला'),
+    "Vladimir Putin": ('President Putin', 'Russian leader Putin', 'राष्ट्रपति पुतिन', 'रशियाचे राष्ट्राध्यक्ष पुतिन'),
+    "Volodymyr Zelenskyy": ('Volodymyr Zelensky', 'President Zelensky', 'President Zelenskyy'),
+}
 
+# Attach case endings to the full name only. This avoids interpreting a
+# surname alone or a longer, unrelated word as a match.
+_MARATHI_NAMES = (
+    "शरद पवार", "अजित पवार", "रोहित पवार", "सुनेत्रा पवार", "देवेंद्र फडणवीस",
+    "मुख्यमंत्री फडणवीस", "अमित शाह", "अमित शहा", "उद्धव ठाकरे", "एकनाथ शिंदे",
+    "नरेंद्र मोदी", "नितीन गडकरी", "राहुल गांधी", "सोनिया गांधी",
+)
+_ENDING = r"(?:कडून|कडे|नंतर|मुळे|बद्दल|सोबत|साठी|सह|शी|नी|ना|वर|च्या|चा|ची|चे|चं)(?:ही|च)?"
+
+
+def _normalize(text):
+    return " ".join(unicodedata.normalize("NFC", text).casefold().split())
+
+
+# A single compiled lookup avoids scanning each headline once per alias.
+# Python's \w does not include vowel signs or the virama in Devanagari.
+_WORD = r"\w\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962\u0963"
+_SUBJECTS = {_normalize(term): subject for term, subject in TOPICS}
+_SUBJECTS.update({_normalize(alias): name for name, aliases in _ALIASES.items() for alias in aliases})
+_INFLECTED = re.compile(
+    rf"(?<![{_WORD}])(" + "|".join(re.escape(name) for name in _MARATHI_NAMES)
+    + rf")ा?ं{_ENDING}(?![{_WORD}])"
+)
+_TERMS = re.compile(
+    rf"(?<![{_WORD}])(?:"
+    + "|".join(re.escape(name) for name in sorted(_SUBJECTS, key=len, reverse=True))
+    + rf")(?![{_WORD}])"
+)
 
 # Only a named city skyline, never a generic state/country or a desk default.
-_CITY_VIEWS = {'Nashik': ['नाशिक', 'नाशिकमध्ये'], 'Pune': ['पुणे', 'पुण्यात', 'पुण्यातील'], 'Mumbai': ['मुंबई', 'मुंबईत', 'मुंबईतील'], 'Bengaluru': ['Bangalore', 'बेंगलुरु'], 'Hyderabad': ['हैदराबाद'], 'Visakhapatnam': ['Vizag'], 'Tehran': ['तेहरान']}
-_CITY_PATTERNS = {city: re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, [city, *aliases])) + r")(?!\w)", re.I)
+_CITY_VIEWS = {'Nashik': ['नाशिक', 'नाशिकमध्ये'], 'Pune': ['पुणे', 'पुण्यात', 'पुण्यातील', 'पुण्याच्या', 'पुण्यातून', 'पुण्यातल्या'], 'Mumbai': ['मुंबई', 'मुंबईत', 'मुंबईतील', 'मुंबईच्या', 'मुंबईतून', 'मुंबईला', 'मुंबईतल्या', 'मुंबईतच'], 'Bengaluru': ['Bangalore', 'बेंगलुरु'], 'Hyderabad': ['हैदराबाद'], 'Visakhapatnam': ['Vizag'], 'Tehran': ['तेहरान']}
+_CITY_PATTERNS = {city: re.compile(rf"(?<![{_WORD}])(?:" + "|".join(re.escape(_normalize(a)) for a in [city, *aliases]) + rf")(?![{_WORD}])")
                   for city, aliases in _CITY_VIEWS.items()}
 
 
+_FOREIGN_COURT = re.compile(
+    r"\b(?:us|usa|uk|pakistan|nepal|israel|bangladesh|american|united states|canada|australia)\b"
+    r"|\bu\.s\.|अमेरिका|पाकिस्तान|नेपाल|बांग्लादेश|ब्रिटेन|कनाडा"
+)
+
+
 def topic_for(title, category=None):
-    text = str(title or "")
-    matched = set()
-    for term, subject, pattern in _PATTERNS:
-        if term in {"Supreme Court", "सुप्रीम कोर्ट", "सर्वोच्च न्यायालय"} and (
-            str(category or "").lower() not in {"india", "maharashtra", "hindi", "politics"}
-            or re.search(r"\b(?:US|USA|UK|Pakistan|Nepal|Israel|Bangladesh|American|U\.S\.)\b|अमेरिका|पाकिस्तान|नेपाल", text, re.I)
-        ):
-            continue
-        if pattern.search(text):
-            matched.add(subject)
+    text = _normalize(str(title or ""))
+    matched = {_SUBJECTS[m.group(1)] for m in _INFLECTED.finditer(text)}
+    for match in _TERMS.finditer(text):
+        subject = _SUBJECTS[match.group()]
+        if subject == "Supreme Court of India" and match.group() != "supreme court of india":
+            if str(category or "").lower() not in {"india", "maharashtra", "hindi", "politics"} or _FOREIGN_COURT.search(text):
+                continue
+        matched.add(subject)
+        if len(matched) > 1:
+            return None
     if not matched:
         matched = {city for city, pattern in _CITY_PATTERNS.items() if pattern.search(text)}
     return next(iter(matched)) if len(matched) == 1 else None

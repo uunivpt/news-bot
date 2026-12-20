@@ -184,14 +184,20 @@ function img(item){
  return '<img data-news-photo src="'+esc(src)+'" alt="Licensed article image" loading="lazy" decoding="async">';
 }
 function card(item){
- const k=ck(item),title=String(item?.title||'Untitled'),summary=String(item?.summary||'').trim();
- return '<a class="card '+(img(item)?'im':'tx')+' rv" data-k="'+k+'" href="'+esc(articleHref(item))+'" aria-label="'+esc(title)+'">'+
- (item?.image?img(item):'')+
- '<span class="chip stk">'+esc(item?.category||k)+'</span>'+
- '<span class="go" aria-hidden="true">↗</span>'+
- '<h3>'+esc(title)+'</h3>'+
- (summary?'<p>'+esc(summary)+'</p>':'')+
- '<span class="m">'+esc(item?.source||'PoliticsHub')+' · '+esc(ago(item?.date))+'</span></a>';
+ const title=String(item.title||'Untitled');
+ const photo=img(item);
+ const credit=item.image_source==='wikimedia-commons'?'Archive photo':'Source photo';
+ const media=photo?'<figure class="related-photo">'+photo+
+  '<figcaption>'+credit+' · '+esc(item.image_credit||item.source||'Public domain')+
+  (item.image_license?' · '+esc(item.image_license):'')+'</figcaption></figure>':'';
+ return '<a class="related-story" href="'+esc(articleHref(item))+'">'+media+
+  '<div><small>'+esc(item.category||'News')+'</small><h3>'+esc(title)+'</h3>'+
+  '<span>'+esc(item.source||'PoliticsHub')+' · '+esc(ago(item.date)||fmt(item.date))+'</span></div></a>';
+}
+function relatedStories(items){
+ if(!items.length)return '';
+ return '<section class="edition-related" aria-labelledby="related-title"><h2 id="related-title">Related stories</h2>'+
+  '<div>'+items.map(card).join('')+'</div></section>';
 }
 function setActive(cat){
  const key=cat||'all';
@@ -277,7 +283,7 @@ async function article(id){setActive('');
  const commonsPhoto=it.image&&it.image_source==='wikimedia-commons';
  const photoCredit=commonsPhoto ? '<div class="ph-photo-credit">Illustrative archive photo — not a photo of the reported event · '+esc(it.image_credit||'Wikimedia Commons')+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(safeSourceUrl(it.image_source_url))+'">File source</a> · <a target="_blank" rel="noopener noreferrer" href="'+esc(safeSourceUrl(it.image_license_url))+'">License</a></div>' : (it.image&&it.image_credit ? '<div class="ph-photo-credit">Photo: '+esc(it.image_credit)+' · '+esc(it.image_license||'Licensed')+'</div>' : '');
  const rel=S.items.filter(i=>i.id!==it.id&&i.category===it.category).concat(S.items.filter(i=>i.id!==it.id&&i.category!==it.category)).slice(0,3);
- $('#app').innerHTML=`<article class="art" data-k="${ck(it)}"><div class="ah"><a class="chip" href="${hl(CATS.find(c=>it.category.toLowerCase().includes(c[0]))?.[0]||'all')}">${esc(it.category)}</a><h1>${esc(it.title)}</h1>${it.summary&&it.body&&it.summary.replace(/\s+/g," ").trim()!==it.body.replace(/\s+/g," ").trim()?`<p class="dek">${articleInline(it.summary)}</p>`:''}<div class="by"><span>Compiled by <a href="/author/politicshub-news-desk">PoliticsHub Editorial Desk</a></span>${articleDateHtml}<span>${esc(it.source)}</span></div></div>${articleImage?`<div class="ahero"><div class="im">${articleImage}</div>${photoCredit}</div>`:''}<div class="body">${paras}</div><div class="src"><strong>Story format:</strong> ${it.source_type==='manual'?'Editorially prepared PoliticsHub copy. Review the cited sources and corrections for context.':'Source-linked brief based on reporting from the named publisher. It is not independently reported by PoliticsHub.'}</div>${it.url?`<div class="src">Source: ${esc(it.source||'original report')}. <a href="${esc(safeSourceUrl(it.url))}" target="_blank" rel="noopener noreferrer">Read the original report</a></div>`:''}<button class="article-share" type="button" data-share-title="${esc(it.title)}" aria-haspopup="dialog" aria-label="Share this story"><span aria-hidden="true">↗</span><b>Share</b></button></article><section class="rel"><div class="sh"><h2>Related stories</h2></div><div class="grid">${rel.map(card).join('')}</div></section>`;
+ $('#app').innerHTML=`<article class="art" data-k="${ck(it)}"><div class="ah"><a class="chip" href="${hl(CATS.find(c=>it.category.toLowerCase().includes(c[0]))?.[0]||'all')}">${esc(it.category)}</a><h1>${esc(it.title)}</h1>${it.summary&&it.body&&it.summary.replace(/\s+/g," ").trim()!==it.body.replace(/\s+/g," ").trim()?`<p class="dek">${articleInline(it.summary)}</p>`:''}<div class="by"><span>Compiled by <a href="/author/politicshub-news-desk">PoliticsHub Editorial Desk</a></span>${articleDateHtml}<span>${esc(it.source)}</span></div></div>${articleImage?`<div class="ahero"><div class="im">${articleImage}</div>${photoCredit}</div>`:''}<div class="body">${paras}</div><div class="src"><strong>Story format:</strong> ${it.source_type==='manual'?'Editorially prepared PoliticsHub copy. Review the cited sources and corrections for context.':'Source-linked brief based on reporting from the named publisher. It is not independently reported by PoliticsHub.'}</div>${it.url?`<div class="src">Source: ${esc(it.source||'original report')}. <a href="${esc(safeSourceUrl(it.url))}" target="_blank" rel="noopener noreferrer">Read the original report</a></div>`:''}<button class="article-share" type="button" data-share-title="${esc(it.title)}" aria-haspopup="dialog" aria-label="Share this story"><span aria-hidden="true">↗</span><b>Share</b></button></article>${relatedStories(rel)}`;
  const visualRoot=$('#app .art');
  import('/assets/article-data.js?v=4').then(module=>module.mount(visualRoot,it.id)).catch(()=>{});
  return it.id}
@@ -295,23 +301,11 @@ function render(background=false){
  const path=location.pathname.split('/').filter(Boolean); const hash=location.hash.slice(1).split('/').filter(Boolean); const p=path.length>=2&&/^\d+-/.test(path[1])?['article',path[1].split('-')[0]]:(path.length===1&&CATS.some(x=>x[0]===path[0])?['c',path[0]]:hash); if(!background){closeAll();window.scrollTo(0,0)}
  const m=$('#app');
  const tape=$('#tick');if(tape&&m.contains(tape)){tape.hidden=true;m.after(tape)}
-m.style.animation='';
+ m.style.animation='';
  if(p[0]==='article'){let id=p[1]||'';try{id=decodeURIComponent(id)}catch(_){}article(id)}else if(p[0]==='settings')settings(p[1]);
  else{const c=p[0]==='c'&&CATS.some(x=>x[0]===p[1])?p[1]:'all';if(home)home(c);if(p[0]==='search')openS()}
- prog()}
-let rt;function route(){clearTimeout(rt);closeAll();window.__r=1;render()}
-let tk=0;
-function prog(){
- if(tk)return;
- tk=requestAnimationFrame(()=>{
-  tk=0;
-  const distance=document.documentElement.scrollHeight-innerHeight;
-  $('#prog').style.transform='scaleX('+($('.art')&&distance>0?Math.min(scrollY/distance,1):0)+')';
- });
 }
-
-addEventListener('scroll',prog,{passive:true});
-
+let rt;function route(){clearTimeout(rt);closeAll();window.__r=1;render()}
 /* drawer, search */
 const dr=$('#dr');let last,searchLast;
 function openD(){closeS();last=document.activeElement;document.body.classList.add('dro');dr.setAttribute('aria-hidden','false');$('#bg').setAttribute('aria-expanded','true');$('#dx').focus()}
@@ -340,11 +334,6 @@ theme(preferencesAllowed()&&ls.get('ph-theme')==='dark'?'dark':'light');
 document.addEventListener('click',e=>{const t=e.target.closest('[data-th]');if(t){theme(t.dataset.th,1);$$('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b===t))}
  const s=e.target.closest('.sw');if(s){const on=s.getAttribute('aria-checked')!=='true';s.setAttribute('aria-checked',on);ls.set(s.dataset.k,on?'1':'0');if(s.dataset.k==='ph-ls'&&!on)ls.del('ph-theme')}
  if(e.target.closest('#rst')){clearOptionalStorage();ls.del(CONSENT_KEY);theme('light');settings();showConsentBanner(true)}});
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
-addEventListener('pointerdown',e=>{const s=document.documentElement.style;s.setProperty('--cx',e.clientX+'px');s.setProperty('--cy',e.clientY+'px')});
-if(fine){const cr=document.createElement('div');cr.id='cr';cr.innerHTML='<span>Read</span>';document.body.append(cr);let mx=0,my=0,cx=0,cy=0,on=0;
- const tick=()=>{cx+=(mx-cx)*.22;cy+=(my-cy)*.22;cr.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;const b=document.body.style;b.setProperty('--mx',mx+'px');b.setProperty('--my',my+'px');on=Math.abs(mx-cx)+Math.abs(my-cy)>.5?requestAnimationFrame(tick):0};
- addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cr.style.opacity=1;const t=e.target;cr.className=t.closest('.card,.cv')?'r':t.closest('a,button')?'h':'';if(!on)on=requestAnimationFrame(tick)})}
 let liveRefreshBusy=true,lastRefreshAt=0;
 function onStoryListRoute(){
  const path=location.pathname.split('/').filter(Boolean),hash=location.hash.slice(1);
@@ -502,12 +491,6 @@ function updateFeedStatus(){
  if(mode==='loading')return;
  const retry=document.createElement('button');retry.type='button';retry.className='btn secondary';retry.textContent='Refresh news';retry.onclick=async()=>{retry.disabled=true;retry.textContent='Refreshing…';try{await refreshLatest(true)}finally{retry.disabled=false;retry.textContent='Refresh news'}};box.append(retry);
 }
-document.addEventListener('error',event=>{
- const image=event.target;if(!(image instanceof HTMLImageElement))return;
- const card=image.closest('.card');if(card){card.classList.remove('im');card.classList.add('tx')}
- const wrapper=image.closest('.ahero,.edition-cover,.ph14-media,.ph14-thumb,.edition-story figure');if(wrapper)wrapper.remove();else image.remove();
-},true);
-
  document.addEventListener('keydown',event=>{
   if(event.key!=='Tab')return;
   const root=document.querySelector('#sp.open')||(document.body.classList.contains('dro')?document.querySelector('#dr'):null);

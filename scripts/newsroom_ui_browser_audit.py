@@ -129,6 +129,35 @@ def run(base: str, output: Path) -> None:
             home()
         check('edition navigation and photo failures preserve readable stories', edition)
 
+        def related_stories():
+            page.set_viewport_size({'width': 390, 'height': 844})
+            page.route('**/api/image/880003', lambda route: route.fulfill(
+                path=Path('public/assets/edition/court.jpg').resolve(), content_type='image/jpeg'))
+            page.evaluate('''() => {
+                const lead = S.items.find(item => item.id === '880000');
+                lead.body = 'Reader fixture';
+                Object.assign(S.items.find(item => item.id === '880003'),
+                    {image:'/api/image/880003',image_credit:'Fixture author', image_license:'licensed'});
+                location.hash = '/article/880000';
+            }''')
+            photos = page.locator('.edition-related .related-photo')
+            page.wait_for_function("() => document.querySelector('.related-photo img')?.naturalWidth > 0")
+            require(photos.count() == 1 and 'Fixture author' in photos.inner_text(), 'Lost image or credit')
+            require(page.locator('#prog,#cr,.card,.edition-related [src*="/api/poster/"]').count() == 0, 'Legacy UI remains')
+            page.eval_on_selector('.related-photo img', "img => img.src='/missing-related-photo.jpg'")
+            photos.wait_for(state='detached')
+            links = page.locator('.edition-related a.related-story[href]')
+            require(links.count() == 3, 'Removing an image removed its article link')
+            for width in (320, 390, 1440):
+                page.set_viewport_size({'width': width, 'height': 900})
+                require(links.evaluate_all('''nodes => nodes.every(node =>
+                    node.offsetHeight < node.firstElementChild.offsetHeight + 36 &&
+                    getComputedStyle(node).minHeight !== '340px')'''), 'Text-only story retained an empty media slot')
+                require(page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Article overflow')
+            page.unroute('**/api/image/880003')
+            home()
+        check('related story photos keep credits and collapse without removing links', related_stories)
+
         def delivery_paths():
             for path in ('/india/', '/__newsroom_static_fixture'):
                 response = page.goto(base + path, wait_until='networkidle')
