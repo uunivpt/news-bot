@@ -1,10 +1,10 @@
-const CACHE="politicshub-shell-v33";
+const CACHE="politicshub-shell-v34";
 const MAX_ENTRIES=80;
 const SHELL=[
  "/","/offline.html","/saved.html","/manifest.webmanifest","/favicon.svg",
- "/assets/site.css?v=edition4","/assets/site.js?v=edition4","/assets/home-critical.css?v=edition4",
+ "/assets/site.css?v=edition4","/assets/site.js?v=reader4","/assets/home-critical.css?v=reader4",
  "/assets/newsroom-ui.css?v=edition4","/assets/newsroom-ui.js?v=edition4","/assets/editorial-home.js?v=edition3",
- "/assets/editorial.css?v=edition4","/assets/polish.css?v=edition4","/assets/ui.js?v=edition4",
+ "/assets/editorial.css?v=edition4","/assets/polish.css?v=reader4","/assets/ui.js?v=reader4",
  "/assets/reading-list.js?v=edition3","/assets/reader.js?v=edition3",
  "/assets/article-data.js?v=4","/assets/article-data.css?v=4"
 ];
