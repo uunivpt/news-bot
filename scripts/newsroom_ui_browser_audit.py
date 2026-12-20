@@ -81,6 +81,8 @@ def run(base: str, output: Path) -> None:
             route.fulfill(json=feed, headers={'X-News-Mode': 'live'})
         elif url.path in {'/api/hindi-feed', '/hindi-news.json', '/api/trending'}:
             route.fulfill(json=[])
+        elif url.path == '/api/maharashtra':
+            route.fulfill(json={'items': [], 'sources': []})
         elif url.path == '/api/news/version':
             route.fulfill(json={'version': 'newsroom-ui-fixture-v1'})
         elif url.path == '/api/newsletter':
@@ -278,6 +280,37 @@ def run(base: str, output: Path) -> None:
             finally:
                 reduced.close()
         check('reduced motion keeps all story content visible', reduced_motion)
+
+        def reader_pages():
+            home()
+            links = "#hd .top nav a"
+            read_links = "nodes => nodes.map(a => [a.pathname, a.textContent.trim()])"
+            expected = page.locator(links).evaluate_all(read_links)
+            require(len(expected) == 8, 'Edition navigation is incomplete')
+            page.set_viewport_size({'width': 375, 'height': 812})
+            page.evaluate("""() => {
+                localStorage.setItem('ph-consent-v1', 'preferences');
+                localStorage.setItem('ph-theme', 'dark');
+            }""")
+            for path in ('/archive/', '/topics/', '/briefing/', '/saved.html', '/maharashtra/',
+                         '/guides/election-results.html', '/library/', '/exams/', '/about.html'):
+                response = page.goto(base + path, wait_until='domcontentloaded')
+                require(response.status == 200, f'{path} failed to load')
+                page.evaluate('document.fonts.ready')
+                require(page.locator(links).evaluate_all(read_links) == expected, f'{path} has a different masthead')
+                require(page.locator('html').get_attribute('data-theme') == 'dark', f'{path} lost theme')
+                require(page.locator('body > footer [data-open-consent]').count() == 1, f'{path} missing preferences')
+                require(page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'{path} overflows')
+                require(page.locator('#hd #sbtn').get_attribute('href') == '/#/search', f'{path} search missing')
+                page.locator('#bg').click()
+                require(page.locator('#section-menu a[href="/saved.html"]').is_visible(), f'{path} menu missing')
+                page.keyboard.press('Escape')
+                page.locator('#section-menu').wait_for(state='hidden')
+                if path == '/maharashtra/':
+                    page.locator('#mhEnglish').click()
+                    require(page.locator('html').get_attribute('lang') == 'en', 'Language switch broken')
+            page.evaluate("localStorage.removeItem('ph-theme')")
+        check('reader pages share the edition navigation, footer and mobile theme', reader_pages)
 
         require(not errors, 'Browser errors: ' + '; '.join(errors))
         context.close()

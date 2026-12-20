@@ -208,7 +208,7 @@ function setActive(cat){
 function build(){
  const nav=$('nav.main'),drawer=$('#dl');
  if(nav)nav.innerHTML=NAV_CATS.map(([k,l])=>'<a href="'+sectionLink(k)+'" data-k="'+k+'">'+l+'</a>').join('');
- if(drawer)drawer.innerHTML=NAV_CATS.map(([k,l])=>'<a class="l" href="'+sectionLink(k)+'" data-k="'+k+'">'+l+'</a>').join('')+'<a class="l" href="/briefing/">Quick Briefing</a><a class="l" href="/sources.html">Sources & references</a><a class="l" href="/saved.html">Saved stories</a><a class="l" href="/exams/">India Exams</a><a class="l" href="/library/">Library</a><a class="l" href="/#/settings">Settings</a><a class="l" href="/newsletter.html">Newsletter</a>';
+ if(drawer)drawer.innerHTML=NAV_CATS.map(([k,l])=>'<a class="l" href="'+sectionLink(k)+'" data-k="'+k+'">'+l+'</a>').join('')+'<a class="l" href="/briefing/">Quick Briefing</a><a class="l" href="/sources.html">Sources & references</a><a class="l" href="/saved.html">Saved stories</a><a class="l" href="/exams/">India Exams</a><a class="l" href="/library/">Library</a><a class="l" href="/topics/">Topics &amp; live coverage</a><a class="l" href="/#/settings">Settings</a><a class="l" href="/newsletter.html">Newsletter</a>';
  const y=$('#yr');if(y)y.textContent=new Date().getFullYear();
 }
 function ticker(){
