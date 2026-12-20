@@ -65,6 +65,13 @@ def _official_document(url):
     return public_http_url(url, _exam_hosts())
 
 
+def _article_text(row):
+    title = re.sub(r"\s+", " ", str(row.get("title") or "")).strip()
+    lead = re.sub(r"\s+", " ", str(row.get("bot_summary") or row.get("summary") or "")).strip()
+    article = str(row.get("bot_article") or row.get("article") or "").strip()
+    return title, lead, article
+
+
 def is_indexable(row, now=None):
     """Require genuine original-source context; exclusion is NOT a fact-check."""
     if not isinstance(row, dict) or row.get("status", "published") != "published":
@@ -83,9 +90,7 @@ def is_indexable(row, now=None):
             return False
     except ValueError:
         return False
-    title = re.sub(r"\s+", " ", str(row.get("title") or "")).strip()
-    lead = re.sub(r"\s+", " ", str(row.get("bot_summary") or row.get("summary") or "")).strip()
-    article = str(row.get("bot_article") or row.get("article") or "").strip()
+    title, lead, article = _article_text(row)
     if not title or not (article or lead):
         return False
     published = _date(row.get("published_at_site") or row.get("published_at_iso") or row.get("published_at"))
@@ -115,9 +120,7 @@ def is_report_eligible(row, now=None):
         or row.get("ads_eligible") is True
     ):
         return False
-    title = re.sub(r"\s+", " ", str(row.get("title") or "")).strip()
-    lead = re.sub(r"\s+", " ", str(row.get("bot_summary") or row.get("summary") or "")).strip()
-    article = str(row.get("bot_article") or row.get("article") or "").strip()
+    title, lead, article = _article_text(row)
     if not 5 <= len(title.split()) <= 28 or len(title) > 210:
         return False
     if "..." in title or "…" in title or lead.endswith(("...", "…", "read more")):

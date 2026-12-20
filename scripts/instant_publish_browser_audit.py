@@ -4,9 +4,7 @@ Two isolated processes, synthetic credentials/data, no GitHub SSH or production
 writes. HTTPS certificate checks are bypassed ONLY inside this test fixture.
 """
 import argparse
-import contextlib
 import json
-import os
 from pathlib import Path
 import socket
 import subprocess

@@ -45,7 +45,7 @@ class AdminDeliveryTests(unittest.TestCase):
             session['admin_user']='fixture_owner'
         try:
             with patch.object(api,'db',return_value=self.database),patch.object(self.database,'close'), \
-                 patch.object(api,'cluster_stories',side_effect=AssertionError('Dashboard must not rerun collection work')):
+                 patch('app.phase_system.cluster_stories',side_effect=AssertionError('Dashboard must not rerun collection work')):
                 first=client.get('/api/admin/operations')
                 second=client.get('/api/admin/operations')
             self.assertEqual(first.status_code,200)

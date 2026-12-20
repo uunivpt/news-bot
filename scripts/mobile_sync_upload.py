@@ -41,7 +41,6 @@ def sync_public_rows(rows, checkout, remote, *, env=None, now=None):
     from scripts.publish_mobile_reviewed import publish
     from scripts.offline_snapshot import mobile_reviewed_story
     from app.seo_indexing import SITE_ORIGIN, canonical_path
-    from app.normalize import normalize_url
     from app.live_publication import publication_key
     from datetime import datetime, timezone
     from app.phone_publication import public_export

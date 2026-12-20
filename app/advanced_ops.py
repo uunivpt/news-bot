@@ -3,8 +3,7 @@ from app.schema_cache import schema_once
 
 import json
 import re
-from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
+from datetime import datetime, timezone
 
 def _now():
     return datetime.now(timezone.utc).isoformat()
@@ -143,9 +142,6 @@ def live_dashboard(db):
         total=db.count()
         published=db.count_status("published")
         review_needed=db.count_status("published","needs_review")
-        india_today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
-        start = datetime.combine(india_today, datetime.min.time(), tzinfo=ZoneInfo("Asia/Kolkata")).astimezone(timezone.utc).isoformat()
-        end = (datetime.combine(india_today, datetime.min.time(), tzinfo=ZoneInfo("Asia/Kolkata")) + timedelta(days=1)).astimezone(timezone.utc).isoformat()
         stats={"total":total,"published":published,"review_needed":review_needed}
     except Exception:
         stats={"total":0,"published":0,"review_needed":0}
@@ -157,7 +153,6 @@ def detailed_report(db, days=7):
     ensure_advanced_schema(db)
     from app.phase_system import analytics
     payload=analytics(db,days)
-    p=_ph(db)
     q=db.conn.execute("SELECT classification,COUNT(*) AS count FROM ph_verification GROUP BY classification").fetchall()
     payload["verification_breakdown"]={str(x["classification"]):int(x["count"]) for x in q}
     q=db.conn.execute("SELECT state,COUNT(*) AS count FROM ph_story_state GROUP BY state").fetchall()

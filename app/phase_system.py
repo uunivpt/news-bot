@@ -193,7 +193,6 @@ def cluster_stories(db, limit=250):
             cluster_id="c-"+hashlib.sha1(" ".join(sorted(words)).encode()).hexdigest()[:16]
         row["_cluster_id"]=cluster_id
         now=datetime.now(timezone.utc).isoformat()
-        ph="%s" if db._postgres else "?"
         q="INSERT INTO ph_clusters(cluster_id,canonical_title,created_at,updated_at) VALUES (%s,%s,%s,%s) ON CONFLICT(cluster_id) DO UPDATE SET updated_at=EXCLUDED.updated_at" if db._postgres else "INSERT OR IGNORE INTO ph_clusters(cluster_id,canonical_title,created_at,updated_at) VALUES (?,?,?,?)"
         _exec(db,q,(cluster_id,title,now,now))
         q="INSERT INTO ph_cluster_items(cluster_id,news_item_id,source_name,source_url,created_at) VALUES (%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING" if db._postgres else "INSERT OR IGNORE INTO ph_cluster_items(cluster_id,news_item_id,source_name,source_url,created_at) VALUES (?,?,?,?,?)"

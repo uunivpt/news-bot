@@ -2,13 +2,13 @@
 # Controlled production release: public quality, attribution and image-safety gates enabled.
 from __future__ import annotations
 
-import json, os, re, secrets, time, html, io, threading
+import json, os, re, secrets, time, html, threading
 from ipaddress import ip_address
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from email.utils import parsedate_to_datetime
-from urllib.parse import quote, urlsplit
+from urllib.parse import urlsplit
 from flask import Flask, jsonify, request, session, g, send_from_directory, redirect, Response, render_template
 from app.admin_roles import effective_role, permissions as role_permissions, required_permission, verifier_tag
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -28,21 +28,34 @@ from app.source_inventory import source_inventory
 from app.newsroom_operations import source_triage, publication_operations
 from app.newsroom_alerts import newsroom_alerts
 from app.category_routing import normalize_category, is_political_headline
-from app.seo_indexing import is_indexable, is_report_eligible, eligible_articles, news_sitemap_xml, google_news_sitemap_xml, standalone_sitemap_url_xml, STANDALONE_NEWS, SITE_ORIGIN as CANONICAL_ORIGIN
+from app.seo_indexing import (
+    CATEGORIES as CATEGORY_SLUGS,
+    SITE_ORIGIN as CANONICAL_ORIGIN,
+    STANDALONE_NEWS,
+    canonical_path as article_path,
+    eligible_articles,
+    google_news_sitemap_xml,
+    is_indexable,
+    is_report_eligible,
+    selected_sitemap_xml,
+    sitemap_index_xml,
+    standalone_sitemap_url_xml,
+    static_sitemap_xml,
+)
 from app.models import NewsItem
 from app import public_archive
 from app.news_numbers import news_number
 from app.news_search import matching as matching_news, relevance as search_relevance
 from app.factcheck import run_cross_source_check
 from app.newsroom import process_news, story_score, is_breaking, dedupe_story_rows, quality_headline, is_telegram_image
-from app.phase_system import AGENTS, phase_analytics, cluster_stories, cluster_summary, train as train_agent
+from app.phase_system import AGENTS, phase_analytics, cluster_summary, train as train_agent
 from app.reporting import operations_pdf
 from app.advanced_ops import ensure_advanced_schema, live_dashboard, detailed_report, record_verification, audit_stage
 from app.advanced_system import admin_snapshot, historical_analytics, event_timeline, ensure_schema as ensure_upgrade_schema
 from app.newsletter import (
-    OWNER as NEWSLETTER_OWNER, GENERIC_SIGNUP, mail_configured, valid_email,
+    GENERIC_SIGNUP, mail_configured, valid_email,
     request_optin, confirmation_link, send_mail, confirm_optin, send_welcome,
-    send_owner_alert, verified_story, lookup_unsubscribe, unsubscribe as unsubscribe_token,
+    send_owner_alert, verified_story, unsubscribe as unsubscribe_token,
     email_unsubscribe_link, ensure_tables as ensure_newsletter_tables, send_daily, iso,
 )
 
@@ -801,17 +814,6 @@ def public_story_image(item_id):
 SITE_ORIGIN=CANONICAL_ORIGIN
 EDITORIAL_DESK="PoliticsHub Editorial Desk"
 EDITORIAL_EMAIL="politicshub.in@gmail.com"
-CATEGORY_SLUGS={"general":"india","india":"india","world":"world","politics":"politics","business":"business","technology":"technology","sports":"sports","entertainment":"entertainment","science":"science","health":"health","hindi":"hindi"}
-
-def _slugify(value):
- from app.seo_indexing import slugify
- return slugify(value)
-
-def article_path(row):
- category=normalize_category(row.get("category"),row.get("title"),row.get("bot_summary") or row.get("summary") or "")
- category=CATEGORY_SLUGS.get(category,"india")
- return f"/{category}/{news_number(row)}"
-
 _archive_discovery_cache=(None,())
 _archive_discovery_until=0.0
 
@@ -1422,7 +1424,7 @@ def seo_section(category):
   return redirect("/", code=301)
  if category=="maharashtra":
   return send_from_directory(app.static_folder,"maharashtra/index.html")
- if category not in set(CATEGORY_SLUGS.values()):
+ if category not in CATEGORY_SLUGS.values():
   if request.path.startswith("/api/"):return jsonify({"error":"not found"}),404
   return send_from_directory(app.static_folder,category)
  return Response(_enhance_section_seo(_section_html(category), category),mimetype="text/html",headers={"Cache-Control":"public,max-age=60,s-maxage=180"})
@@ -1462,7 +1464,7 @@ def seo_article(category,item_id,slug=None):
  if re.fullmatch(r'[0-9a-f]{40}',revision) and not _public_rate_allowed(60,60):
   return Response('Please retry shortly',status=429,headers={'Retry-After':'60','Cache-Control':'no-store'})
  category=category.lower()
- if category not in set(CATEGORY_SLUGS.values()):
+ if category not in CATEGORY_SLUGS.values():
   return jsonify({"error":"not found"}),404
  item_id=_resolve_news_id(item_id)
  row=_public_row_by_id(item_id)
@@ -2078,7 +2080,6 @@ def admin_operations():
   ops=phase_analytics(database,7)
   recent_errors=[dict(r) for r in database.conn.execute("SELECT agent_id,operation,error,started_at FROM ph_agent_runs WHERE status='failed' ORDER BY id DESC LIMIT 20").fetchall() if r["agent_id"] in AGENTS]
   clusters=cluster_summary(database)
-  total=database.count()
   coverage=database.published_coverage()
   published=coverage["published"]
   with_article=coverage["with_article"]
@@ -2583,16 +2584,6 @@ def fact_check():
  finally:database.close()
 
 
-def _xml_escape(value):
- return html.escape(str(value or ""),quote=True)
-
-
-def _sitemap_static_xml():
- urls=["/","/about.html","/contact.html","/editorial-policy.html","/corrections.html","/privacy.html","/cookies.html","/terms.html","/disclaimer.html","/newsletter.html","/data-rights.html","/licenses.html"]
- body="".join("<url><loc>"+_xml_escape(SITE_ORIGIN+p)+"</loc></url>" for p in urls)
- return "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"+body+"</urlset>"
-
-
 def _discovery_feed():
  # IDs retired by archive consolidation resolve to a newer canonical article.
  from app.live_publication import source_withheld
@@ -2720,7 +2711,6 @@ def _sitemap_articles():
 @app.get("/api/seo-sitemap-index")
 @app.get("/sitemap.xml")
 def sitemap_index():
- from app.seo_indexing import sitemap_index_xml
  selected=_sitemap_articles()
  if selected is None:
   return Response("Sitemap temporarily unavailable",status=503,headers={"Retry-After":"300"})
@@ -2729,7 +2719,6 @@ def sitemap_index():
 
 @app.get("/static-sitemap.xml")
 def static_sitemap():
- from app.seo_indexing import static_sitemap_xml
  return Response(static_sitemap_xml(),mimetype="application/xml",headers={"Cache-Control":"public,max-age=3600"})
 
 @app.get("/api/seo-news-sitemap")
@@ -2758,7 +2747,6 @@ def _news_sitemap_page(page):
  chunk=SITEMAP_PAGE_SIZE
  if (page-1)*chunk >= len(selected) and page!=1:
   return Response("Not found",status=404)
- from app.seo_indexing import selected_sitemap_xml
  xml=selected_sitemap_xml(selected[(page-1)*chunk:page*chunk])
  if page==1:
   xml=xml.replace("</urlset>",standalone_sitemap_url_xml()+"</urlset>")
@@ -2770,7 +2758,7 @@ def seo_home():
  category=request.args.get("category","").lower().strip()
  if category:
   category=CATEGORY_SLUGS.get(category,category)
-  if category in set(CATEGORY_SLUGS.values()): return redirect("/"+category+"/",code=301)
+  if category in CATEGORY_SLUGS.values(): return redirect("/"+category+"/",code=301)
  return Response(_enhance_section_seo(_section_html("all"), "all"),mimetype="text/html",headers={"Cache-Control":"public,max-age=60,s-maxage=180"})
 
 @app.get("/article.html")

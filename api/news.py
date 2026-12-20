@@ -1,13 +1,9 @@
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
-from flask import jsonify, request
+from flask import jsonify
 
-# Public /api/news compatibility endpoint.
-# It prefers the live newsroom database and falls back to the published snapshot
-# so a database outage never turns the public news feed into HTTP 500.
 def handler(request):
     category = str(request.args.get("category", "all") or "all").strip().lower()
     try:

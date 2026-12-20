@@ -7,7 +7,7 @@ if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from app.article_fetcher import enrich_source_text
 from app.database import NewsDatabase
 from app.news_text import clean_news_text
-from app.newsroom import process_news, validate_news_copy, longform_quality_gate
+from app.newsroom import process_news, validate_news_copy
 from app.publish_policy import risk_flags
 from app.phase_system import ensure_schema, run as agent_run, quality_gate, manager_route
 from app.advanced_ops import audit_stage, state_transition, record_verification, find_duplicate_story
