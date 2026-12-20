@@ -402,9 +402,9 @@ def _section_html(category="all"):
    image=str(row.get("image_url") or "").strip()
    media=""
    if image.startswith(("http://","https://","/")):
-    media='<img src="'+html.escape(image,quote=True)+'" alt="" loading="lazy" decoding="async">'
-   card_class="card im" if media else "card tx"
-   cards.append('<a class="'+card_class+' rv" href="'+html.escape(href,quote=True)+'">'+media+'<span class="chip stk">'+html.escape(str(row.get("category") or category or "News"))+'</span><span class="go" aria-hidden="true">↗</span><h3>'+title+'</h3><p>'+summary+'</p><span class="m">'+source+" · "+date+"</span></a>")
+    media='<img data-news-photo src="'+html.escape(image,quote=True)+'" alt="" loading="lazy" decoding="async">'
+   card_class="edition-story"
+   cards.append('<a class="'+card_class+'" href="'+html.escape(href,quote=True)+'">'+media+'<span class="chip stk">'+html.escape(str(row.get("category") or category or "News"))+'</span><span class="go" aria-hidden="true">↗</span><h3>'+title+'</h3><p>'+summary+'</p><span class="m">'+source+" · "+date+"</span></a>")
    original=_safe_source_url(row.get("url"))
    links = ""
    if original:
@@ -416,16 +416,6 @@ def _section_html(category="all"):
    cards[-1]='<div>'+cards[-1]+'<small>'+row["report_type"]+' · '+links+'</small></div>'
   except Exception:
    pass
- first=_publicize(rows[0]) if rows else {}
- first_title=html.escape(str(first.get("title") or "Latest news"))
- first_summary=html.escape(str(first.get("bot_summary") or first.get("summary") or "")[:420])
- first_category=html.escape(str(first.get("category") or category or "News"))
- first_source=html.escape(str(first.get("source_name") or "PoliticsHub"))
- first_href=html.escape(article_path(first),quote=True) if first.get("id") else "#"
- first_image=str(first.get("image_url") or "").strip()
- first_media=""
- if first_image.startswith(("http://","https://","/")):
-  first_media='<img src="'+html.escape(first_image,quote=True)+'" alt="" loading="eager" decoding="async">'
  jump=[]
  for cat in ("maharashtra","india","politics","world","hindi"):
   # Maharashtra and Hindi are separate feeds. Do not falsely show zero from
@@ -434,23 +424,11 @@ def _section_html(category="all"):
   elif cat=="hindi":count=str(len(_hindi_rows())) if category=="hindi" else "—"
   else:count=str(sum(1 for r in navigation_rows if _matches_public_desk(r,cat)))
   jump.append('<a href="/'+cat+'/">'+cat.title()+'<small>'+count+'</small></a>')
- just_in=[]
- for row in rows[1:4]:
-  try:
-   just_in.append('<a class="li" href="'+html.escape(article_path(row),quote=True)+'"><span>'+html.escape(str(row.get("title") or "Untitled"))+'</span><small>'+html.escape(str(row.get("published_at_site") or row.get("published_at") or ""))+'</small></a>')
-  except Exception:
-   pass
- body='<section class="bento">'
- body+='<div class="tile hl"><span class="burst" aria-hidden="true">✺</span><span class="lbl"><i class="dot"></i>What matters, clearly.</span><h1>'+first_title+'</h1><p>'+first_summary+'</p><a class="btn" href="'+first_href+'">Read latest story <span aria-hidden="true">↗</span></a></div>'
- if first_media:
-  body+='<a class="tile cv im" href="'+first_href+'" aria-label="'+first_title+'">'+first_media+'<span class="chip stk">'+first_category+'</span><span class="cap">'+first_source+'</span></a>'
- body+='<div class="tile ct"><span class="lbl">Today on PoliticsHub.in</span><b class="num" data-n="'+str(len(rows))+'">'+str(len(rows))+'</b><span>stories in '+html.escape(label)+'</span></div>'
- body+='<div class="tile sc"><span class="lbl">Jump to a desk</span><div class="pills">'+"".join(jump)+'</div></div>'
- body+='<div class="tile lt"><span class="lbl">Just in</span>'+"".join(just_in)+'</div></section>'
+ body='<section class="edition-index"><h1>'+html.escape(label)+'</h1><nav class="pills" aria-label="News desks">'+"".join(jump)+'</nav></section>'
  if category in ("india","all"):
-  body+='<section aria-label="Editorial guides" style="margin:20px 0"><h2>Understand the news</h2><p><a href="/guides/election-results.html">How to verify election results</a></p></section>'
- body+='<div class="sh"><h2>Latest stories</h2><span class="lbl">'+str(len(rows))+' stories</span></div><div class="grid">'+"".join(cards)+'</div>'
- return '<!doctype html><html lang="'+language+'" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(label)+' — PoliticsHub.in</title><meta name="description" content="'+html.escape(label)+' from PoliticsHub.in."><link rel="canonical" href="'+canonical+'"><meta name="google-adsense-account" content="ca-pub-1752666987448533"><meta property="og:type" content="website"><meta property="og:title" content="'+html.escape(label)+' — PoliticsHub.in"><meta property="og:image" content="'+SITE_ORIGIN+'/api/og-home?v=20261022"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+html.escape(label)+' — PoliticsHub.in"><meta name="twitter:image" content="'+SITE_ORIGIN+'/api/og-home?v=20261022"><link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/site.css?v=phui23"><link rel="stylesheet" href="/assets/editorial.css?v=phui19"><link rel="stylesheet" href="/assets/polish.css?v=phui30"><link rel="stylesheet" href="/assets/newsroom-ui.css?v=fullimages2"><script src="/assets/ui.js?v=phui30" defer></script></head><body><div id="prog"></div><header id="hd"><div class="top"><button class="ib burger" id="bg" aria-label="Open menu">☰</button><a class="logo" href="/"><img id="lg" src="/favicon.svg" alt="PoliticsHub.in"></a><nav class="main" id="nav" aria-label="Sections"><span id="ind" aria-hidden="true"></span></nav><div class="acts"><button class="ib" id="sbtn" aria-label="Search">⌕</button><a class="ib" href="/about.html" aria-label="About">i</a></div></div><div class="tick" id="tick" hidden><span class="tag">LIVE <i class="dot"></i></span><div class="tk" id="tk"></div><button class="ib" id="pz" aria-label="Pause ticker" aria-pressed="false">Ⅱ</button></div></header><div id="bd"></div><aside id="dr" aria-hidden="true"><button class="ib" id="dx" aria-label="Close menu">×</button><nav id="dl"></nav><div class="ft">PoliticsHub.in<br><span>What matters, clearly.</span></div></aside><div id="cv"></div><section id="sp" aria-hidden="true"><div class="sb"><form id="sf"><input id="si" type="search" autocomplete="off" placeholder="Search the full archive" aria-label="Search the full archive"><button class="ib" id="sx" type="button" aria-label="Close search">×</button></form><p id="sc" class="lbl" style="margin:18px 6px"></p><div id="sres"></div></div></section><main class="wrap"><div id="app">'+body+'</div></main><footer><div class="wrap"><div><img src="/favicon.svg" alt="PoliticsHub.in"><div class="ser">What matters,<br>clearly.</div></div><div><h4>EXPLORE</h4><p><a href="/">Home</a></p><p><a href="/about.html">About</a></p><p><a href="/archive/">All News Archive</a></p><p><a href="/guides/maharashtra-mlc.html">Maharashtra Council explainer</a></p><p><a href="/search.html">Search</a></p></div><div><h4>INFORMATION</h4><p><a href="/privacy.html">Privacy</a></p><p><a href="/cookies.html">Cookies</a></p><p><a href="/terms.html">Terms</a></p><p><a href="/settings.html">Settings</a></p><p><a href="/contact.html">Contact</a></p><p><small>© <span id="yr"></span> PoliticsHub.in</small></p></div></div></footer><script src="/assets/site.js?v=chartexport1"></script><script src="/assets/newsroom-ui.js?v=watermelon1"></script><script src="/assets/editorial-home.js?v=photoonly3"></script></body></html>'
+  body+='<section aria-label="Editorial guides" style="margin:20px 0"><h2>Understand the news</h2><p><a href="/explainers.html">Parliament, polls, rights and cities</a> · <a href="/guides/election-results.html">How to verify election results</a></p></section>'
+ body+='<div class="sh"><h2>Latest stories</h2><span class="lbl">'+str(len(rows))+' stories</span></div><div class="edition-cards">'+"".join(cards)+'</div>'
+ return '<!doctype html><html lang="'+language+'" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(label)+' — PoliticsHub.in</title><meta name="description" content="'+html.escape(label)+' from PoliticsHub.in."><link rel="canonical" href="'+canonical+'"><meta name="google-adsense-account" content="ca-pub-1752666987448533"><meta property="og:type" content="website"><meta property="og:title" content="'+html.escape(label)+' — PoliticsHub.in"><meta property="og:image" content="'+SITE_ORIGIN+'/api/og-home?v=20261022"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+html.escape(label)+' — PoliticsHub.in"><meta name="twitter:image" content="'+SITE_ORIGIN+'/api/og-home?v=20261022"><link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/site.css?v=edition3"><link rel="stylesheet" href="/assets/editorial.css?v=edition3"><link rel="stylesheet" href="/assets/polish.css?v=edition3"><link rel="stylesheet" href="/assets/newsroom-ui.css?v=edition3"><script src="/assets/ui.js?v=edition3" defer></script></head><body><div id="prog"></div><header id="hd"><div class="top"><button class="ib burger" id="bg" aria-label="Open menu">☰</button><a class="logo" href="/" aria-label="PoliticsHub.in — home"><img id="lg" src="/favicon.svg" alt=""><span>Politics<span>Hub</span><small>.in</small></span></a><nav class="main" id="nav" aria-label="Sections"><a href="/">Home</a><a href="/archive/">Latest</a><a href="/india/">India</a><a href="/politics/">Politics</a><a href="/world/">World</a><a href="/explainers.html">Explainers</a><a href="/maharashtra/">मराठी</a><a href="/hindi/">हिंदी</a></nav><div class="acts"><button class="ib" id="sbtn" aria-label="Search">⌕</button></div></div><div class="tick" id="tick" hidden><span class="tag">LIVE <i class="dot"></i></span><div class="tk" id="tk"></div><button class="ib" id="pz" aria-label="Pause ticker" aria-pressed="false">Ⅱ</button></div></header><div id="bd"></div><aside id="dr" aria-hidden="true"><button class="ib" id="dx" aria-label="Close menu">×</button><nav id="dl"></nav><div class="ft">PoliticsHub.in<br><span>What matters, clearly.</span></div></aside><div id="cv"></div><section id="sp" aria-hidden="true"><div class="sb"><form id="sf"><input id="si" type="search" autocomplete="off" placeholder="Search the full archive" aria-label="Search the full archive"><button class="ib" id="sx" type="button" aria-label="Close search">×</button></form><p id="sc" class="lbl" style="margin:18px 6px"></p><div id="sres"></div></div></section><main class="wrap"><div id="app">'+body+'</div></main><footer><div class="wrap"><div><img src="/favicon.svg" alt="PoliticsHub.in"><div class="ser">What matters,<br>clearly.</div></div><div><h4>EXPLORE</h4><p><a href="/">Home</a></p><p><a href="/about.html">About</a></p><p><a href="/archive/">All News Archive</a></p><p><a href="/guides/maharashtra-mlc.html">Maharashtra Council explainer</a></p><p><a href="/search.html">Search</a></p></div><div><h4>INFORMATION</h4><p><a href="/privacy.html">Privacy</a></p><p><a href="/cookies.html">Cookies</a></p><p><a href="/terms.html">Terms</a></p><p><a href="/settings.html">Settings</a></p><p><a href="/contact.html">Contact</a></p><p><small>© <span id="yr"></span> PoliticsHub.in</small></p></div></div></footer><script src="/assets/site.js?v=edition3"></script><script src="/assets/newsroom-ui.js?v=edition3"></script><script src="/assets/editorial-home.js?v=edition3"></script></body></html>'
 
 
 def _enhance_section_seo(document, category):
@@ -638,12 +616,17 @@ def _public_title(title,source_text=""):
  # outcome or final qualifier and turn a correct title into a false fragment.
  return raw or quality_headline(title,source_text)
 
-def _publicize(row):
+def _with_article_photo(row):
+ from app.commons_photos import article_photo, valid_photo
  row=dict(row)
- from app.commons_photos import snapshot_photo_for_url, valid_photo
  if not _is_source_supplied_image(row) and not valid_photo(row):
-  illustrative=snapshot_photo_for_url(row.get('url'))
+  illustrative=article_photo(row)
   if illustrative:row.update(illustrative)
+ return row
+
+
+def _publicize(row):
+ row=_with_article_photo(row)
  from app.monetization import is_monetizable
  ads_eligible=is_monetizable(dict(row))
  # Public news documents use a positive projection. Unknown fields from old
@@ -729,13 +712,11 @@ def _public_image_path(row):
  try:item_id=int(row.get("id"))
  except (TypeError,ValueError,OverflowError):return ""
  if item_id<=0:return ""
- if row.get("source_type")=="x" and row.get("status")=="published":
-  return f"/api/x-card/{item_id}"
  if valid_photo(row):return row["image_url"]
  if _is_source_supplied_image(row):return f"/api/image/{item_id}"
  # A public projection may already contain the validated local proxy path.
  if row.get("image_url")==f"/api/image/{item_id}":return row["image_url"]
- return f"/api/poster/{item_id}" if row.get("status")=="published" else ""
+ return ""
 
 
 def _safe_public_image_origin(url):
@@ -950,11 +931,8 @@ def _article_publication_datetime(row):
 
 
 def _article_html(row):
- row=dict(row)
- from app.commons_photos import snapshot_photo_for_url, valid_photo
- if not _is_source_supplied_image(row) and not valid_photo(row):
-  illustration=snapshot_photo_for_url(row.get("url"))
-  if illustration:row.update(illustration)
+ from app.commons_photos import valid_photo
+ row=_with_article_photo(row)
  from app.article_visuals import for_article,render as render_visual
  from app.story_visuals import render as render_story_visuals
  visual_html=render_visual(for_article(row.get('id'))) or render_story_visuals(row)
@@ -985,7 +963,9 @@ def _article_html(row):
  source=str(row.get("source_name") or "PoliticsHub.in")
  source_url=_safe_source_url(row.get("url"))
  topic_key="world" if category.lower()=="world" else "maharashtra" if re.search(r"maharashtra|mumbai|pune|nagpur|marathi|महाराष्ट्र|मुंबई|पुणे",title,re.I) else "elections" if re.search(r"election|polling|vote|निवडणूक|चुनाव",title,re.I) else "parliament" if re.search(r"parliament|lok sabha|rajya sabha|policy|संसद",title,re.I) else "all"
- image=SITE_ORIGIN+"/api/og/"+str(row.get("id"))+"?v=20261031-deva"
+ photo_url=_public_image_path(row)
+ image=(SITE_ORIGIN+photo_url if photo_url.startswith("/") else photo_url) or SITE_ORIGIN+"/api/og/"+str(row.get("id"))+"?v=20261031-deva"
+ image_size='' if photo_url else '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
  data={
   "@context":"https://schema.org","@type":"NewsArticle","headline":title,"inLanguage":language,
   "description":summary,"image":[image],
@@ -1004,11 +984,10 @@ def _article_html(row):
  repeated_lead=re.sub(r"\s+"," ",body).strip()==re.sub(r"\s+"," ",summary).strip()
  lead_html="" if repeated_lead else '<p class="dek">'+render_inline_markdown(summary)+'</p>'
  paras="".join(f"<p>{render_inline_markdown(p.strip())}</p>" for p in re.split(r"\n+",body) if p.strip())
- photo_url=_public_image_path(row)
  photo_html=""
  if photo_url:
-  caption="PoliticsHub editorial poster · News source: "+html.escape(str(row.get("source_name") or "PoliticsHub"))
-  alt="PoliticsHub editorial poster: "
+  caption=""
+  alt="Photo: "
   if valid_photo(row) and photo_url==row["image_url"]:
    alt="Illustrative archive photo: "
    caption=alt+html.escape(str(row.get("image_credit") or "Wikimedia Commons"))
@@ -1029,14 +1008,14 @@ def _article_html(row):
 <link rel="canonical" href="{html.escape(canonical)}">
 {article_ad_code}<meta property="og:type" content="article"><meta property="og:site_name" content="PoliticsHub.in">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(summary[:200])}">
-<meta property="og:url" content="{html.escape(canonical)}"><meta property="og:image" content="{html.escape(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="{html.escape(canonical)}"><meta property="og:image" content="{html.escape(image)}">{image_size}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(summary[:200])}"><meta name="twitter:image" content="{html.escape(image)}">
 <meta property="article:section" content="{html.escape(category)}">{og_published_meta}{og_modified_meta}
-<link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/site.css?v=phui23"><link rel="stylesheet" href="/assets/share.css?v=phshare2">
+<link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/site.css?v=edition3"><link rel="stylesheet" href="/assets/share.css?v=phshare2">
 <script type="application/ld+json">{json_ld}</script>
 {'<link rel="stylesheet" data-article-data-style href="/assets/article-data.css?v=4"><script type="module" src="/assets/article-data.js?v=4"></script>' if visual_html else ""}
-<link rel="stylesheet" href="/assets/polish.css?v=phui30"><script src="/assets/ui.js?v=bookmarkexport1" defer></script><script src="/assets/share.js?v=phshare2" defer></script></head><body>
-<header id="hd"><div class="top"><button class="ib burger" id="bg" aria-label="Open menu">☰</button><a class="logo" href="/"><img id="lg" src="/favicon.svg" alt="PoliticsHub.in"></a><div class="acts"><a class="ib" href="/" aria-label="Home">⌂</a><a class="ib" href="/about.html" aria-label="About">i</a></div></div></header>
+<link rel="stylesheet" href="/assets/polish.css?v=edition3"><script src="/assets/ui.js?v=edition3" defer></script><script src="/assets/share.js?v=phshare2" defer></script></head><body>
+<header id="hd"><div class="top"><button class="ib burger" id="bg" aria-label="Open menu">☰</button><a class="logo" href="/" aria-label="PoliticsHub.in — home"><img id="lg" src="/favicon.svg" alt=""><span>Politics<span>Hub</span><small>.in</small></span></a></div></header>
 <main class="wrap"><article class="art" data-k="{html.escape(category.lower())}">
 <div class="ah"><span class="chip">{html.escape(category)}</span><h1>{html.escape(title)}</h1>{lead_html}
 <div class="by"><small>News No. {html.escape(news_number(row))}</small><span>{"Reviewed by" if ads_eligible else "Compiled by"} <a href="/author/politicshub-news-desk">{EDITORIAL_DESK}</a></span>{date_html}<span>{html.escape(source)}</span></div></div>
@@ -1066,7 +1045,7 @@ def _editorial_page(title,lead,kind="page"):
  nav="<ul>"+"".join("<li><a href=\""+hrefs[x]+"\">"+html.escape(x)+"</a></li>" for x in links)+"</ul>"
  body="<p>PoliticsHub.in is a source-linked digital newsroom focused on politics, public affairs, India and the world.</p>" if kind=="author" else ""
  robots_meta='<meta name="robots" content="noindex,follow">' if kind=="author" else ""
- page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+' — PoliticsHub.in</title><meta name="description" content="'+html.escape(lead[:160])+'">'+robots_meta+'<link rel="canonical" href="'+SITE_ORIGIN+request.path+'"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/site.css?v=phui23"><link rel="stylesheet" href="/assets/polish.css?v=phui30"><script src="/assets/ui.js?v=phui30" defer></script></head><body><header id="hd"><div class="top"><a class="logo" href="/"><img id="lg" src="/favicon.svg" alt="PoliticsHub.in"></a></div></header><main class="wrap"><article class="art"><div class="ah"><span class="lbl red">PoliticsHub.in</span><h1>'+html.escape(title)+'</h1><p class="dek">'+html.escape(lead)+'</p></div><div class="body">'+body+'</div></article></main><footer><div class="wrap"><div><img src="/favicon.svg" alt="PoliticsHub.in"><p class="ser">What matters, clearly.</p></div><div><h4>Navigate</h4>'+nav+'</div></div></footer></body></html>'
+ page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+' — PoliticsHub.in</title><meta name="description" content="'+html.escape(lead[:160])+'">'+robots_meta+'<link rel="canonical" href="'+SITE_ORIGIN+request.path+'"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/site.css?v=edition3"><link rel="stylesheet" href="/assets/polish.css?v=edition3"><script src="/assets/ui.js?v=edition3" defer></script></head><body><header id="hd"><div class="top"><a class="logo" href="/" aria-label="PoliticsHub.in — home"><img id="lg" src="/favicon.svg" alt=""><span>Politics<span>Hub</span><small>.in</small></span></a></div></header><main class="wrap"><article class="art"><div class="ah"><span class="lbl red">PoliticsHub.in</span><h1>'+html.escape(title)+'</h1><p class="dek">'+html.escape(lead)+'</p></div><div class="body">'+body+'</div></article></main><footer><div class="wrap"><div><img src="/favicon.svg" alt="PoliticsHub.in"><p class="ser">What matters, clearly.</p></div><div><h4>Navigate</h4>'+nav+'</div></div></footer></body></html>'
  return Response(page,mimetype="text/html",headers={"X-Robots-Tag":"noindex, follow"} if kind=="author" else {})
 def rows_json(rows,compact=False):
  out=[]
@@ -1242,7 +1221,7 @@ def _newsletter_page(title, lead, form="", notice=""):
  """Unsubscribe and confirmation links never activate on a GET from a mail scanner."""
  body = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
  '<meta name="robots" content="noindex,nofollow"><title>'+html.escape(title)+' — PoliticsHub.in</title>'
- '<link rel="stylesheet" href="/assets/site.css?v=phui23"><link rel="stylesheet" href="/assets/polish.css?v=phui30"><script src="/assets/ui.js?v=phui30" defer></script></head><body><main class="wrap" style="max-width:690px;padding:70px 24px">'
+ '<link rel="stylesheet" href="/assets/site.css?v=edition3"><link rel="stylesheet" href="/assets/polish.css?v=edition3"><script src="/assets/ui.js?v=edition3" defer></script></head><body><main class="wrap" style="max-width:690px;padding:70px 24px">'
  '<a href="/" class="lbl">PoliticsHub.in</a><article class="art"><div class="ah"><span class="lbl red">PoliticsHub Brief</span>'
  '<h1>'+html.escape(title)+'</h1><p class="dek">'+html.escape(lead)+'</p></div><div class="body">'+form+
  '<p style="margin-top:25px"><a href="/newsletter.html">Newsletter</a> · <a href="/privacy.html">Privacy Policy</a></p></div></article></main></body></html>')
@@ -1627,6 +1606,8 @@ def maharashtra_public_feed():
  from api.maharashtra_feed import get_feed
  try:
   data=get_feed(request.args.get('lang','mr'))
+  from app.commons_photos import article_photo
+  data={**data,"items":[{**item,**(article_photo({**item,"category":"maharashtra"}) or {})} for item in data.get("items",[])]}
   response=jsonify(data)
   # The published RSS headlines are refreshed at most once per 20 minutes.
   ttl=60 if data.get('status') in {'stale','unavailable'} else 1200
@@ -1638,7 +1619,7 @@ def maharashtra_public_feed():
 @app.get("/api/hindi-feed")
 def public_hindi_feed():
  rows=_rank_public(_hindi_rows())[:120]
- response=jsonify(rows)
+ response=jsonify([_with_article_photo(row) for row in rows])
  response.headers["Cache-Control"]="public, max-age=60, s-maxage=300"
  return response
 
@@ -2301,7 +2282,7 @@ def restore_archived_story():
   if existing:return jsonify({'error':'A live version already exists; search its number instead'}),409
   from app.normalize import normalize_url,fingerprint
   normalized=normalize_url(row['url']); url_hash,title_hash=fingerprint(normalized,row['title'])
-  record={key:row.get(key) for key in public_archive.FIELDS if key not in {'legacy_ids','news_number','phone_public_id','canonical_public_id','editorial_featured','editorial_featured_at'}}
+  record={key:row.get(key) for key in public_archive.FIELDS if key not in {'image_license_url','legacy_ids','news_number','phone_public_id','canonical_public_id','editorial_featured','editorial_featured_at'}}
   record.update(normalized_url=normalized,url_hash=url_hash,title_hash=title_hash,
    collected_at=datetime.now(timezone.utc).isoformat(),status='published',fact_check_status='pending',external_id='archive-restored:'+str(row['id']))
   ph='%s' if database._postgres else '?'
@@ -2695,7 +2676,7 @@ def seo_archive():
    pager+=' · <a href="'+href+'">Page '+str(target)+'</a>'
  if not stories and page==1:
   items.append('<li><p>No additional long-form reports are currently available. Read our <a href="/guides/election-results.html">election verification guide</a> or visit <a href="/maharashtra/">Maharashtra coverage</a>.</p></li>')
- page_html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>News Archive'+(" · Page "+str(page) if page>1 else "")+' — PoliticsHub.in</title><meta name="description" content="Browse the source-linked, published news reports from PoliticsHub.in."><link rel="canonical" href="'+html.escape(canonical,quote=True)+'"><link rel="stylesheet" href="/assets/site.css?v=phui23"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/polish.css?v=phui30"><script src="/assets/ui.js?v=phui30" defer></script></head><body><header id="hd"><div class="top"><a class="logo" href="/"><img src="/favicon.svg" alt="PoliticsHub.in"></a><nav><a href="/">Home</a> · <a href="/india/">India</a> · <a href="/politics/">Politics</a> · <a href="/world/">World</a></nav></div></header><main class="wrap" style="max-width:1000px;padding:38px 22px"><h1>News Archive</h1><p>Browse individual published reports. Every headline opens its dedicated article page.</p><ol style="list-style:none;padding:0">'+''.join(items)+'</ol><nav aria-label="Archive pages">'+pager+'</nav></main><footer><div class="wrap"><p>PoliticsHub.in · <a href="/">Home</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/contact.html">Contact</a></p></div></footer></body></html>'
+ page_html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>News Archive'+(" · Page "+str(page) if page>1 else "")+' — PoliticsHub.in</title><meta name="description" content="Browse the source-linked, published news reports from PoliticsHub.in."><link rel="canonical" href="'+html.escape(canonical,quote=True)+'"><link rel="stylesheet" href="/assets/site.css?v=edition3"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/polish.css?v=edition3"><script src="/assets/ui.js?v=edition3" defer></script></head><body><header id="hd"><div class="top"><a class="logo" href="/" aria-label="PoliticsHub.in — home"><img id="lg" src="/favicon.svg" alt=""><span>Politics<span>Hub</span><small>.in</small></span></a><nav><a href="/">Home</a> · <a href="/india/">India</a> · <a href="/politics/">Politics</a> · <a href="/world/">World</a></nav></div></header><main class="wrap" style="max-width:1000px;padding:38px 22px"><h1>News Archive</h1><p>Browse individual published reports. Every headline opens its dedicated article page.</p><ol style="list-style:none;padding:0">'+''.join(items)+'</ol><nav aria-label="Archive pages">'+pager+'</nav></main><footer><div class="wrap"><p>PoliticsHub.in · <a href="/">Home</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/contact.html">Contact</a></p></div></footer></body></html>'
  if not stories:
   page_html=page_html.replace("<head>","<head><meta name='robots' content='noindex,follow'>",1)
  return Response(page_html,mimetype="text/html",headers={"Cache-Control":"public,max-age=60,s-maxage=180"})

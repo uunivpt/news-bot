@@ -37,6 +37,14 @@
     document.body.prepend(skip);
   }
   const header = document.querySelector('#hd');
+  if (header) {
+    const logo=header.querySelector('.logo');
+    if(logo && !logo.querySelector('span')){
+      logo.innerHTML='<img id="lg" src="/favicon.svg" alt=""><span>Politics<span>Hub</span><small>.in</small></span>';
+    }
+    const button=header.querySelector('#bg');
+    if(button)button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>';
+  }
   if (header && !document.querySelector('#dr')) {
     const top = header.querySelector('.top');
     const logo = header.querySelector('.logo');
@@ -44,7 +52,7 @@
     let menu = document.querySelector('#bg');
     if (!menu && top) { menu = document.createElement('button'); menu.className = 'ib burger'; menu.id = 'bg'; menu.textContent = '☰'; top.prepend(menu); }
     const dialog = document.createElement('dialog'); dialog.className = 'ui-menu'; dialog.id = 'section-menu'; dialog.setAttribute('aria-label','News sections');
-    dialog.innerHTML = '<button type="button" aria-label="Close menu">×</button><strong>Explore PoliticsHub</strong><nav aria-label="Sections">' + desks.map(([key,label]) => '<a href="/'+(key ? key+'/' : '')+'">'+label+'</a>').join('') + '<a href="/briefing/">Quick Briefing</a><a href="/topics/">Topics &amp; live coverage</a><a href="/archive/">Archive</a><a href="/sources.html">Sources & references</a><a href="/saved.html">Saved stories</a><a href="/newsletter.html">Newsletter</a><a href="/search.html">Search</a></nav>';
+    dialog.innerHTML = '<button type="button" aria-label="Close menu">×</button><strong>Explore PoliticsHub</strong><nav aria-label="Sections">' + desks.map(([key,label]) => '<a href="/'+(key ? key+'/' : '')+'">'+label+'</a>').join('') + '<a href="/briefing/">Quick Briefing</a><a href="/explainers.html">Explainers</a><a href="/exams/">India Exams</a><a href="/#/settings">Settings</a><a href="/topics/">Topics &amp; live coverage</a><a href="/archive/">Archive</a><a href="/sources.html">Sources & references</a><a href="/saved.html">Saved stories</a><a href="/newsletter.html">Newsletter</a><a href="/search.html">Search</a></nav>';
     document.body.append(dialog);
     if (menu) {
       menu.setAttribute('aria-label','Open menu'); menu.setAttribute('aria-controls',dialog.id); menu.setAttribute('aria-expanded','false');
@@ -55,17 +63,22 @@
     dialog.addEventListener('click', event => { if (event.target === dialog) { const r=dialog.getBoundingClientRect(); if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close(); } });
     const nav = document.createElement('nav'); nav.className = 'ui-section-links'; nav.setAttribute('aria-label','News sections');
     nav.innerHTML = desks.map(([key,label]) => '<a href="/'+(key ? key+'/' : '')+'"'+(key && location.pathname.startsWith('/'+key+'/') ? ' aria-current="page"' : '')+'>'+label+'</a>').join('');
-    header.append(nav);
+    if (top && logo) {
+      top.querySelector('nav')?.remove();
+      top.append(nav);
+      if (!top.querySelector('#sbtn')) {
+        const searchLink = document.createElement('a');
+        searchLink.href='/#/search'; searchLink.id='sbtn'; searchLink.className='ib';
+        searchLink.setAttribute('aria-label','Search stories');
+        searchLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>';
+        top.append(searchLink);
+      }
+    } else header.append(nav);
   }
   document.querySelectorAll('form p.msg').forEach(el => {el.setAttribute('role','status'); el.setAttribute('aria-live','polite');});
-  document.addEventListener('error', event => {
-    if (!(event.target instanceof HTMLImageElement)) return;
-    const wrapper = event.target.closest('.ahero,.ph14-media,.ph14-thumb');
-    if (wrapper) wrapper.remove();
-  },true);
   // Load local reading tools after the shared chrome; dependency order is explicit.
-  const storeScript=document.createElement('script');storeScript.src='/assets/reading-list.js?v=bookmarkexport1';
-  storeScript.onload=()=>{const readerScript=document.createElement('script');readerScript.src='/assets/reader.js?v=bookmarkexport1';document.head.append(readerScript)};
+  const storeScript=document.createElement('script');storeScript.src='/assets/reading-list.js?v=edition3';
+  storeScript.onload=()=>{const readerScript=document.createElement('script');readerScript.src='/assets/reader.js?v=edition3';document.head.append(readerScript)};
   document.head.append(storeScript);
   // Site-preference consent for non-SPA pages; advertising consent is separately
   // handled by the Google-certified CMP, not by these buttons.
@@ -140,7 +153,7 @@
   // publisher's low-res icon occupy a full story photo slot.
   function removeUnusablePhoto(image) {
     if (!image?.matches?.('[data-news-photo]')) return;
-    const wrapper = image.closest('.ph14-media,.ph14-thumb,.ahero,.tile.cv');
+    const wrapper = image.closest('.ph14-media,.ph14-thumb,.ahero,.edition-cover');
     if (wrapper) { wrapper.remove(); return; }
     const card = image.closest('.card');
     if (card) { card.classList.remove('im'); card.classList.add('tx'); }
@@ -149,8 +162,7 @@
   document.addEventListener('error', event => {
     if (event.target?.matches?.('[data-news-photo]')) removeUnusablePhoto(event.target);
   }, true);
-  document.addEventListener('load', event => {
-    const photo = event.target;
+  function checkPhoto(photo) {
     if (!photo?.matches?.('[data-news-photo]')) return;
     const width=photo.naturalWidth, height=photo.naturalHeight;
     const large=Boolean(photo.closest('.ph14-media,.ahero,.tile.cv'));
@@ -159,6 +171,9 @@
         width / height > 3.5 || width / height < 0.5) {
       removeUnusablePhoto(photo);
     }
-  }, true);
-
+  }
+  document.addEventListener('load',event=>checkPhoto(event.target),true);
+  document.querySelectorAll('img[data-news-photo]').forEach(photo=>{
+    if(photo.complete)checkPhoto(photo);
+  });
 })();

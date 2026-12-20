@@ -16,7 +16,9 @@
    const special=['/elon-musk-ambani-starlink.html','/nana-patekar-tribute.html'].includes(url.pathname);
    if(!article&&!legacy&&!special)return null;
    return {url:url.pathname+(legacy?url.hash:''),title:item.title.trim().slice(0,300),
-    source:String(item.source||'').slice(0,120),savedAt:Number.isFinite(item.savedAt)?item.savedAt:Date.now()};
+    source:String(item.source||'').slice(0,120),
+    ...(typeof item.text==='string'&&item.text.trim()?{text:item.text.trim().slice(0,16000)}:{}),
+    savedAt:Number.isFinite(item.savedAt)?item.savedAt:Date.now()};
   }catch(_){return null}
  }
  function create(storage,origin,allowed){

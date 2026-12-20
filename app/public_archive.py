@@ -16,7 +16,7 @@ ARCHIVE_PATH = Path(__file__).parent / "data" / "public-archive.json.gz"
 _identity_cache = (None, {})
 FIELDS = ("id", "title", "summary", "bot_summary", "bot_article", "source_name",
           "source_type", "url", "published_at", "published_at_site", "category",
-          "image_url", "image_source", "image_license", "image_credit", "public_source", "legacy_ids", "news_number", "phone_public_id", "canonical_public_id", "editorial_featured", "editorial_featured_at")
+          "image_url", "image_source", "image_license", "image_license_url", "image_source_url", "image_credit", "public_source", "legacy_ids", "news_number", "phone_public_id", "canonical_public_id", "editorial_featured", "editorial_featured_at")
 
 
 def timestamp(row):

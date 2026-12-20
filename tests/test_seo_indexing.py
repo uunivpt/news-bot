@@ -102,7 +102,8 @@ class SEOIndexingTests(unittest.TestCase):
         served=Path("public/static-sitemap.xml").read_text(encoding="utf-8").strip()
         generated=static_sitemap_xml()
         self.assertEqual(served,generated)
-        self.assertEqual(len(ET.fromstring(served)),14)
+        self.assertEqual(len(ET.fromstring(served)),15)
+        self.assertIn(SITE_ORIGIN+"/explainers.html", [node[0].text for node in ET.fromstring(served)])
 
     def test_active_category_landings_are_discoverable_but_retired_desks_are_not(self):
         from app.seo_indexing import STATIC_PAGES

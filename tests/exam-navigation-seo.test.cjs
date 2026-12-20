@@ -2,14 +2,15 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
 const hrefs=html=>[...html.matchAll(/href="([^"]+)"/g)].map(x=>x[1]);
-test('Home Maharashtra India World India Exams are the five primary links',()=>{
+test('Edition masthead links to all desks and keeps exams in the menu',()=>{
  const site=read('public/assets/site.js'),editorial=read('public/assets/editorial-home.js'),home=read('public/index.html');
- assert.ok(site.includes("const NAV_CATS=[['all','Home'],['maharashtra','Maharashtra'],['india','India'],['world','World'],['exams','India Exams']]"));
+ assert.ok(site.includes("const NAV_CATS=[['all','Home'],['latest','Latest'],['india','India'],['politics','Politics'],['world','World'],['explainers','Explainers'],['maharashtra','मराठी'],['hindi','हिंदी']]"));
  const build=site.slice(site.indexOf('function build(){'),site.indexOf('function ticker(){'));
  assert.equal((build.match(/NAV_CATS\.map/g)||[]).length,2);
- assert.ok(editorial.includes('var cats=NAV_CATS.map'));
+ assert.match(build, /href="\/exams\/">India Exams/);
+ assert.doesNotMatch(editorial,/var cats=NAV_CATS.map/);
  const nav=home.match(/<nav class="main" id="nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
- assert.ok(nav);assert.deepEqual(hrefs(nav),['/','/maharashtra/','/india/','/world/','/exams/']);
+ assert.ok(nav);assert.deepEqual(hrefs(nav),['/','/archive/','/india/','/politics/','/world/','/explainers.html','/maharashtra/','/hindi/']);
  assert.ok(home.includes('<li><a href="/exams/">Browse examination updates</a></li>'));
 });
 test('India Exams page is index-eligible, in the sitemap, and links back to primary desks',()=>{

@@ -60,13 +60,147 @@ TOPICS = (
     ("Parliament House, New Delhi", "Parliament House, New Delhi"),
     ("United Nations headquarters", "Headquarters of the United Nations"),
     ("Nvidia", "Nvidia"),
-    ("NVIDIA", "Nvidia"),
     ("Jensen Huang", "Jensen Huang"),
     ("Delhi air pollution", "Air pollution in Delhi"),
     ("Delhi AQI", "Air pollution in Delhi"),
+    ("Air pollution in Delhi", "Air pollution in Delhi"),
+    ("Delhi pollution", "Air pollution in Delhi"),
+    ("Delhi smog", "Air pollution in Delhi"),
+    ("अखिलेश यादव", "Akhilesh Yadav"),
+    ("अमित शाह", "Amit Shah"),
+    ("अमित शहा", "Amit Shah"),
+    ("Arvind Kejriwal", "Arvind Kejriwal"),
+    ("अरविंद केजरीवाल", "Arvind Kejriwal"),
+    ("Benjamin Netanyahu", "Benjamin Netanyahu"),
+    ("दिल्ली मेट्रो", "Delhi Metro"),
+    ("Devendra Fadnavis", "Devendra Fadnavis"),
+    ("देवेंद्र फडणवीस", "Devendra Fadnavis"),
+    ("देवेन्द्र फडणवीस", "Devendra Fadnavis"),
+    ("देवेंद्र फडणवीसांनी", "Devendra Fadnavis"),
+    ("देवेंद्र फडणवीसांच्या", "Devendra Fadnavis"),
+    ("देवेंद्र फडणवीसांना", "Devendra Fadnavis"),
+    ("डोनाल्ड ट्रम्प", "Donald Trump"),
+    ("डोनाल्ड ट्रंप", "Donald Trump"),
+    ("President Trump", "Donald Trump"),
+    ("Droupadi Murmu", "Droupadi Murmu"),
+    ("द्रौपदी मुर्मू", "Droupadi Murmu"),
+    ("Eknath Shinde", "Eknath Shinde"),
+    ("एकनाथ शिंदे", "Eknath Shinde"),
+    ("एलन मस्क", "Elon Musk"),
+    ("इलॉन मस्क", "Elon Musk"),
+    ("नरेंद्र मोदी", "Narendra Modi"),
+    ("नरेन्द्र मोदी", "Narendra Modi"),
+    ("पीएम मोदी", "Narendra Modi"),
+    ("पंतप्रधान मोदी", "Narendra Modi"),
+    ("प्रधानमंत्री मोदी", "Narendra Modi"),
+    ("Nirmala Sitharaman", "Nirmala Sitharaman"),
+    ("निर्मला सीतारमण", "Nirmala Sitharaman"),
+    ("Nitish Kumar", "Nitish Kumar"),
+    ("नीतीश कुमार", "Nitish Kumar"),
+    ("Piyush Goyal", "Piyush Goyal"),
+    ("Rajnath Singh", "Rajnath Singh"),
+    ("राजनाथ सिंह", "Rajnath Singh"),
+    ("राष्ट्रपति भवन", "Rashtrapati Bhavan"),
+    ("लाल किला", "Red Fort"),
+    ("S. Jaishankar", "S. Jaishankar"),
+    ("सोनिया गांधी", "Sonia Gandhi"),
+    ("सर्वोच्च न्यायालय", "Supreme Court of India"),
+    ("सुप्रीम कोर्ट", "Supreme Court of India"),
+    ("उद्धव ठाकरे", "Uddhav Thackeray"),
+    ("व्लादिमीर पुतिन", "Vladimir Putin"),
+    ("Yogi Adityanath", "Yogi Adityanath"),
+    ("योगी आदित्यनाथ", "Yogi Adityanath"),
+    ("Indian Railways", "Indian Railways"),
+    ("भारतीय रेल्वे", "Indian Railways"),
+    ("भारतीय रेलवे", "Indian Railways"),
+    ("Bank of Maharashtra", "Bank of Maharashtra"),
+    ("बँक ऑफ महाराष्ट्र", "Bank of Maharashtra"),
+    ("बँक ऑफ महाराष्ट्रवर", "Bank of Maharashtra"),
+    ("बँक ऑफ महाराष्ट्रातून", "Bank of Maharashtra"),
+    ("बैंक ऑफ महाराष्ट्र", "Bank of Maharashtra"),
+    ("Western Railway zone", "Western Railway zone"),
+    ("Western Railway Mumbai", "Western Railway zone"),
+    ("पश्चिम रेल्वे", "Western Railway zone"),
+    ("Black Sea", "Black Sea"),
+    ("काला सागर", "Black Sea"),
+    ("Karnataka High Court", "Karnataka High Court"),
+    ("Karnataka HC", "Karnataka High Court"),
+    ("कर्नाटक हाईकोर्ट", "Karnataka High Court"),
+    ("Sabarimala Temple", "Sabarimala Temple"),
+    ("Sabarimala", "Sabarimala Temple"),
+    ("सबरीमाला", "Sabarimala Temple"),
+    ("Mumbai Metro", "Mumbai Metro"),
+    ("मुंबई मेट्रो", "Mumbai Metro"),
+    ("Virat Kohli", "Virat Kohli"),
+    ("विराट कोहली", "Virat Kohli"),
+    ("Gautam Gambhir", "Gautam Gambhir"),
+    ("गौतम गंभीर", "Gautam Gambhir"),
+    ("National Stock Exchange of India", "National Stock Exchange of India"),
+    ("NSE India", "National Stock Exchange of India"),
+    ("NSE hits", "National Stock Exchange of India"),
+    ("Mallikarjun Kharge", "Mallikarjun Kharge"),
+    ("मल्लिकार्जुन खड़गे", "Mallikarjun Kharge"),
+    ("Coal mining in India", "Coal mining in India"),
+    ("Asansol coal mine", "Coal mining in India"),
+    ("West Bengal mine explosion", "Coal mining in India"),
+    ("Chinakuri mine", "Coal mining in India"),
+    ("आसनसोल हादसा", "Coal mining in India"),
+    ("New Parliament House, New Delhi", "New Parliament House, New Delhi"),
+    ("New Parliament building in Delhi", "New Parliament House, New Delhi"),
+    ("Electronic voting in India", "Electronic voting in India"),
+    ("VVPAT", "Electronic voting in India"),
+    ("ईवीएम", "Electronic voting in India"),
+    ("EVMs", "Electronic voting in India"),
+    ("EVM", "Electronic voting in India"),
+    ("मतदान यंत्र", "Electronic voting in India"),
+    ("Mumbai local train", "Mumbai local train"),
+    ("मुंबई लोकल", "Mumbai local train"),
+    ("Bombay Stock Exchange", "Bombay Stock Exchange"),
+    ("BSE Sensex", "Bombay Stock Exchange"),
+    ("Brihanmumbai Municipal Corporation", "Brihanmumbai Municipal Corporation"),
+    ("मुंबई महानगरपालिका", "Brihanmumbai Municipal Corporation"),
+    ("मुंबई महापालिका", "Brihanmumbai Municipal Corporation"),
+    ("Mumbai civic body", "Brihanmumbai Municipal Corporation"),
+    ("Mumbai airport", "Mumbai airport"),
+    ("मुंबई विमानतळ", "Mumbai airport"),
+    ("West Bengal Legislative Assembly", "West Bengal Legislative Assembly"),
+    ("Border Security Force", "Border Security Force"),
+    ("BSF", "Border Security Force"),
+    ("सीमा सुरक्षा बल", "Border Security Force"),
+    ("Pune Municipal Corporation", "Pune Municipal Corporation"),
+    ("पुणे महापालिका", "Pune Municipal Corporation"),
+    ("पुणे मनपा", "Pune Municipal Corporation"),
+    ("पुणे मनपातील", "Pune Municipal Corporation"),
+    ("Reserve Bank of India", "Reserve Bank of India"),
+    ("भारतीय रिजर्व बैंक", "Reserve Bank of India"),
+    ("भारतीय रिझर्व्ह बँक", "Reserve Bank of India"),
+    ("RBI", "Reserve Bank of India"),
+    ("Lok Sabha", "Lok Sabha"),
+    ("लोकसभा", "Lok Sabha"),
+    ("Pune Metro", "Pune Metro"),
+    ("पुणे मेट्रो", "Pune Metro"),
+    ("Supreme Court of Pakistan", "Supreme Court of Pakistan"),
+    ("Pakistan Supreme Court", "Supreme Court of Pakistan"),
+    ("Nitin Gadkari", "Nitin Gadkari"),
+    ("नितीन गडकरी", "Nitin Gadkari"),
+    ("नितिन गडकरी", "Nitin Gadkari"),
+    ("Manmohan Singh", "Manmohan Singh"),
+    ("मनमोहन सिंह", "Manmohan Singh"),
+    ("Vande Bharat Express", "Vande Bharat Express"),
+    ("वंदे भारत", "Vande Bharat Express"),
+    ("Vande Bharat", "Vande Bharat Express"),
+    ("National Highways Authority of India", "National Highways Authority of India"),
+    ("NHAI", "National Highways Authority of India"),
+    ("Punjab and Haryana High Court", "Punjab and Haryana High Court"),
+    ("Allahabad High Court", "Allahabad High Court"),
+    ("इलाहाबाद हाईकोर्ट", "Allahabad High Court"),
+    ("Palace of Westminster", "Palace of Westminster"),
+    ("The Pentagon", "The Pentagon"),
 )
 
+GODL_INDIA = "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"
 LICENSES = {
+    "godl-india": ("godl-india", GODL_INDIA),
     "cc0": ("cc0", "https://creativecommons.org/publicdomain/zero/1.0/"),
     "public domain": ("pdm", "https://creativecommons.org/publicdomain/mark/1.0/"),
     "cc by 4.0": ("cc-by-4.0", "https://creativecommons.org/licenses/by/4.0/"),
@@ -78,14 +212,30 @@ LICENSES = {
 }
 
 
+# Compile once. Do not fetch from Wikipedia while serving a reader request.
+_PATTERNS = tuple((term, subject, re.compile(r"(?<!\w)" + re.escape(term) + r"(?!\w)", re.I))
+                  for term, subject in TOPICS)
+
+
+# Only a named city skyline, never a generic state/country or a desk default.
+_CITY_VIEWS = {'Nashik': ['नाशिक', 'नाशिकमध्ये'], 'Pune': ['पुणे', 'पुण्यात', 'पुण्यातील'], 'Mumbai': ['मुंबई', 'मुंबईत', 'मुंबईतील'], 'Bengaluru': ['Bangalore', 'बेंगलुरु'], 'Hyderabad': ['हैदराबाद'], 'Visakhapatnam': ['Vizag'], 'Tehran': ['तेहरान']}
+_CITY_PATTERNS = {city: re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, [city, *aliases])) + r")(?!\w)", re.I)
+                  for city, aliases in _CITY_VIEWS.items()}
+
+
 def topic_for(title, category=None):
     text = str(title or "")
     matched = set()
-    for term, subject in TOPICS:
-        if term == "Supreme Court" and str(category or "").lower() not in {"india", "maharashtra"}:
+    for term, subject, pattern in _PATTERNS:
+        if term in {"Supreme Court", "सुप्रीम कोर्ट", "सर्वोच्च न्यायालय"} and (
+            str(category or "").lower() not in {"india", "maharashtra", "hindi", "politics"}
+            or re.search(r"\b(?:US|USA|UK|Pakistan|Nepal|Israel|Bangladesh|American|U\.S\.)\b|अमेरिका|पाकिस्तान|नेपाल", text, re.I)
+        ):
             continue
-        if re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text, re.I):
+        if pattern.search(text):
             matched.add(subject)
+    if not matched:
+        matched = {city for city, pattern in _CITY_PATTERNS.items() if pattern.search(text)}
     return next(iter(matched)) if len(matched) == 1 else None
 
 
@@ -107,7 +257,10 @@ def valid_photo(photo):
             return False
         if page.scheme != "https" or page.hostname != "commons.wikimedia.org" or not page.path.startswith("/wiki/File:"):
             return False
-        if (lic.scheme, lic.hostname) != ("https", "creativecommons.org"):
+        if photo.get("image_license") == "godl-india":
+            if lic.geturl() != GODL_INDIA:
+                return False
+        elif (lic.scheme, lic.hostname) != ("https", "creativecommons.org"):
             return False
     except ValueError:
         return False
@@ -192,6 +345,40 @@ def _cache_is_recent(entry, now):
         return False
 
 
+@lru_cache(maxsize=2)
+def _photo_catalog(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    photos = {}
+    for subject, entry in data.items():
+        if isinstance(entry, dict):
+            photo = entry.get("photo", entry)
+            if valid_photo(photo):
+                photos[subject] = {k: photo[k] for k in (
+                    "image_url", "image_source", "image_license", "image_credit",
+                    "image_source_url", "image_license_url"
+                )}
+    return photos
+
+
+REVIEWED = CACHE.with_name("reviewed-photos.json")
+
+
+def article_photo(row):
+    """The deployed archive may have no feed snapshot. Match the full headline locally."""
+    exact = snapshot_photo_for_url(row.get("url"))
+    if exact:
+        return exact
+    subject = topic_for(row.get("title"), row.get("category"))
+    if subject:
+        return _photo_catalog(REVIEWED).get(subject) or _photo_catalog(CACHE).get(subject)
+    return None
+
+
 def enrich(rows, cache, *, lookup=lookup_photo, max_lookup=4, now=None):
     """Add media only to exact subject matches. Never replace approved story art."""
     now = now or datetime.now(timezone.utc)
@@ -210,6 +397,12 @@ def enrich(rows, cache, *, lookup=lookup_photo, max_lookup=4, now=None):
             for key in ("image_url", "image_source", "image_credit", "image_license", "image_source_url", "image_license_url"):
                 row.pop(key, None)
         if subject:
+            reviewed = _photo_catalog(REVIEWED).get(subject)
+            if reviewed:
+                row.update(reviewed)
+                matched += 1
+                output.append(row)
+                continue
             entry = stored.get(subject)
             if not isinstance(entry, dict) or not _cache_is_recent(entry, now):
                 if queried < max_lookup:

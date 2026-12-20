@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const source=fs.readFileSync('public/assets/site.js','utf8');
 // Execute the real data-loading functions without the browser UI bootstrap.
 const prefix=source.slice(0,source.indexOf('function setActive'));
-const feeds=source.slice(source.indexOf('function mergeFeeds'),source.indexOf('function home'));
+const feeds=source.slice(source.indexOf('function mergeFeeds'),source.indexOf('var home;'));
 function harness(responses){
  const context=vm.createContext({URL,Date,AbortSignal,fetch:async url=>{
   const result=responses[url];if(result instanceof Error)throw result;
@@ -36,7 +36,7 @@ test('out-of-order search responses cannot replace the newest query',async()=>{
  const elements={'#si':{value:'first'},'#sc':{textContent:''},'#sres':{innerHTML:''}};
  const pending=[];
  const context=vm.createContext({AbortController,window:{},$:(s)=>elements[s],get:()=>new Promise(resolve=>pending.push(resolve)),ENDPOINTS:{search:'/api/search'},S:{items:[]},norm:x=>x,inCat:()=>true,esc:String,articleHref:x=>'/'+x.id,ago:()=>'',doS(){}});
- vm.runInContext(source.slice(source.indexOf('let searchRequest='),source.indexOf('const __article=')),context);
+ vm.runInContext(source.slice(source.indexOf('function newsPhoto('),source.indexOf('function card('))+source.slice(source.indexOf('let searchRequest='),source.indexOf('const __article=')),context);
  const old=vm.runInContext('doS()',context);elements['#si'].value='second';const current=vm.runInContext('doS()',context);
  pending[1]([{id:2,title:'Second result'}]);await current;
  pending[0]([{id:1,title:'First result'}]);await old;
@@ -120,7 +120,7 @@ test('archive search loads beyond fifty results and filters category on the serv
   urls.push(url);const offset=Number(new URL(url,'https://example.com').searchParams.get('offset'));
   return Array.from({length:offset===0?50:12},(_,i)=>({id:offset+i+1,title:'Result '+(offset+i+1),category:'india'}));
  },ENDPOINTS:{search:'/api/search'},S:{items:[]},norm:x=>x,inCat:()=>true,esc:String,articleHref:x=>'/'+x.id,ago:()=>'',doS(){}});
- vm.runInContext(source.slice(source.indexOf('let searchRequest='),source.indexOf('const __article=')),context);
+ vm.runInContext(source.slice(source.indexOf('function newsPhoto('),source.indexOf('function card('))+source.slice(source.indexOf('let searchRequest='),source.indexOf('const __article=')),context);
  await vm.runInContext('doS()',context);
  await vm.runInContext('doS(true)',context);
  assert.match(urls[1],/offset=50&category=india/);
@@ -134,7 +134,7 @@ test('archive search displays the server total rather than only the loaded page 
  const context=vm.createContext({AbortController,Number,window:{},$:(s)=>elements[s],get:async()=>{
   const rows=Array.from({length:50},(_,i)=>({id:String(i),title:'Official exam notice'}));rows.searchTotal=127;return rows;
  },ENDPOINTS:{search:'/api/search'},S:{items:[]},norm:x=>x,inCat:()=>true,esc:String,articleHref:x=>'/'+x.id,ago:()=>'',doS(){}});
- vm.runInContext(source.slice(source.indexOf('let searchRequest='),source.indexOf('const __article=')),context);
+ vm.runInContext(source.slice(source.indexOf('function newsPhoto('),source.indexOf('function card('))+source.slice(source.indexOf('let searchRequest='),source.indexOf('const __article=')),context);
  await vm.runInContext('doS()',context);
  assert.match(elements['#sc'].textContent,/50 of 127/);
  assert.match(elements['#sres'].innerHTML,/searchMore/);
