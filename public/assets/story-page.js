@@ -1,6 +1,11 @@
 /* Count canonical article visits in deployments with local view storage. */
 (() => {
  const match=location.pathname.match(/^\/(?:india|world|politics|business|technology|sports|entertainment|science|health|hindi|maharashtra)\/(\d+)(?:-[^/]+)?\/?$/);
+ const printButton=document.querySelector?.('[data-print-story]');
+ if(printButton){
+  printButton.hidden=false;
+  printButton.addEventListener('click',()=>window.print());
+ }
  if(!match)return;
  let sent=false;
  const track=()=>{
