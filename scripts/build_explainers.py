@@ -74,6 +74,7 @@ def figure(guide, *, wide=False):
 
 
 def shell(title, description, url, content, *, image="", schema=None):
+    lab_css = '<link rel="stylesheet" href="/assets/vote-lab.css?v=1">' if 'id="vote-lab"' in content else ''
     canonical = ORIGIN + url
     description = escape(description)
     image_meta = f'<meta property="og:image" content="{ORIGIN + image}">' if image else ""
@@ -94,7 +95,7 @@ def shell(title, description, url, content, *, image="", schema=None):
 <meta property="og:type" content="{'article' if image else 'website'}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{canonical}">
-{image_meta}
+{image_meta}{lab_css}
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/site.css?v=edition4">
 <link rel="stylesheet" href="/assets/polish.css?v=reader4">
@@ -138,7 +139,7 @@ def article(guide, catalog):
 {figure(guide, wide=True)}
 <div class="civics-body">
 <nav class="civics-contents" aria-label="On this page"><strong>In this explainer</strong><ol>{"".join(contents)}</ol></nav>
-{chr(10).join(sections)}
+{(ROOT / "scripts/vote_lab.html").read_text() if guide["slug"] == "how-a-bill-becomes-law" else ""}{chr(10).join(sections)}
 <section class="civics-reference"><h2>Official references</h2><ul>{sources}</ul></section>
 <section><h2>Related explainers</h2><ul>{related_links}</ul></section>
 </div></article></main>"""
@@ -173,6 +174,7 @@ def index(catalog):
 <div class="civics-feature" id="house">{figure(lead, wide=True)}
 <div><p class="civics-topic">{lead["topic"]}</p><h2><a href="{path(lead)}">{escape(lead["title"])}</a></h2>
 <p>{escape(lead["intro"])}</p><a class="btn" href="{path(lead)}">Read explainer →</a></div></div>
+<p><a class="btn" href="{path(lead)}#vote-lab">Vote Lab · Can one abstention change the result? →</a></p>
 <div class="civics-search" hidden><label for="find-guide">Find an explainer</label>
 <input type="search" id="find-guide" placeholder="Search by title, topic or keyword" autocomplete="off">
 <p role="status"></p></div>
