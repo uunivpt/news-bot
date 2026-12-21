@@ -74,8 +74,8 @@ function newsCategory(category,title,summary){
 }
 function norm(a,i){const id=a.id??a.slug??a._id??'n'+i;const img=a.image||a.image_url||a.imageUrl||a.urlToImage||a.thumbnail||a.img||'';
  return{...a,id:String(id),title:a.title||a.headline||'Untitled',summary:a.summary||a.description||a.excerpt||'',body:a.article||a.bot_article||a.content||a.body||a.text||'',image:newsPhoto({...a,image:img}),category:newsCategory(a.category||a.section||'General',a.title||a.headline,a.summary||a.description||a.excerpt),source:String(a.source_name||(a.source&&a.source.name)||(typeof a.source==='string'?a.source:'')||a.publisher||'').trim(),date:a.published_at_iso||a.publishedAt||a.pubDate||a.date||a.published_at||a.created_at||'',url:a.url||a.link||'',author:a.author||a.author_name||'PoliticsHub Editorial Desk'}}
-const pick=j=>Array.isArray(j)?j:(j.articles||j.news||j.items||j.data||j.results||[]);
-async function get(u,options={}){const deadline=AbortSignal.timeout(10000);const signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline;const r=await fetch(u,{signal,cache:u===ENDPOINTS.api?'no-store':'default',headers:{'Accept':'application/json'}});if(!r.ok)throw Error('News request failed');if(u===ENDPOINTS.api)S.apiMode=r.headers.get('X-News-Mode')||'live';const rows=pick(await r.json());if(!Array.isArray(rows))throw Error('Invalid news response');const normalizedRows=rows.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).map((x,i)=>{const img=x.image_url||x.image||x.imageUrl||x.urlToImage||x.thumbnail||x.img||'';const source=x.source_name||(x.source&&x.source.name)||x.source||x.publisher||'PoliticsHub';const date=x.published_at_iso||x.published_at_site||x.publishedAt||x.pubDate||x.date||x.published_at||x.created_at||'';const body=x.article||x.bot_article||x.content||x.body||x.text||'';const summary=x.summary||x.bot_summary||x.description||x.excerpt||'';return {...x,title:String(x.title||x.headline||'Untitled'),category:newsCategory(x.category||x.section||'india',x.title||x.headline,summary),id:String(x.id??x.slug??x._id??'n'+i),image:newsPhoto({...x,image:img}),source:String(source),date,body:String(body),summary:String(summary)};});const total=r.headers.get('X-Search-Total');if(total!==null&&Number.isFinite(Number(total)))normalizedRows.searchTotal=Number(total);return normalizedRows}
+const pick=j=>Array.isArray(j)?j:(j.articles||j.news||j.items||j.data||j.results);
+async function get(u,options={}){const deadline=AbortSignal.timeout(10000);const signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline;const r=await fetch(u,{signal,cache:u===ENDPOINTS.api?'no-store':'default',headers:{'Accept':'application/json'}});if(!r.ok)throw Error('News request failed');if(u===ENDPOINTS.api)S.apiMode=r.headers.get('X-News-Mode')||'live';const rows=pick(await r.json());if(!Array.isArray(rows)||(rows.length&&!rows.some(x=>x&&(x.title||x.headline))))throw Error('Invalid news response');const normalizedRows=rows.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)&&(x.title||x.headline)).map((x,i)=>{const img=x.image_url||x.image||x.imageUrl||x.urlToImage||x.thumbnail||x.img||'';const source=x.source_name||(x.source&&x.source.name)||x.source||x.publisher||'PoliticsHub';const date=x.published_at_iso||x.published_at_site||x.publishedAt||x.pubDate||x.date||x.published_at||x.created_at||'';const body=x.article||x.bot_article||x.content||x.body||x.text||'';const summary=x.summary||x.bot_summary||x.description||x.excerpt||'';return {...x,title:String(x.title||x.headline||'Untitled'),category:newsCategory(x.category||x.section||'india',x.title||x.headline,summary),id:String(x.id??x.slug??x._id??'n'+i),image:newsPhoto({...x,image:img}),source:String(source),date,body:String(body),summary:String(summary)};});const total=r.headers.get('X-Search-Total');if(total!==null&&Number.isFinite(Number(total)))normalizedRows.searchTotal=Number(total);return normalizedRows}
 const CACHE_KEY='ph-news-cache';
 const LEGACY_CACHE_KEYS=['ph-news-cache-v6','ph-news-cache-v5','ph-news-cache-v4'];
 function cacheSave(items){if(!preferencesAllowed())return;try{localStorage.setItem(CACHE_KEY,JSON.stringify({ts:Date.now(),items}));}catch(e){}}
@@ -250,7 +250,7 @@ async function load(opts={}){
  // The API is authoritative. Download the full saved snapshot only when the
  // API fails, rather than transferring it alongside every healthy refresh.
  const apiP=get(ENDPOINTS.api).then(rows=>{a=rows;apiOK=true;S.api=a.length?'ok':'empty';S.snap='standby';paintFirst(a,S.apiMode==='snapshot'?'snapshot':'api')}).catch(async()=>{S.api='bad';try{b=await get(ENDPOINTS.snap);S.snap=b.length?'ok':'empty';paintFirst(b,'snapshot')}catch(_){S.snap='bad'}});
- const hindiP=get(ENDPOINTS.hindi).then(rows=>{h=rows}).catch(()=>{});
+ const hindiP=get(ENDPOINTS.hindi).then(rows=>{h=rows}).catch(()=>{h=S.items.filter(item=>inCat(item,"hindi"))});
  await Promise.allSettled([apiP,hindiP]);
  const existing=S.items.slice();
  // Prefer today's published snapshot to stale browser storage when the database
@@ -454,26 +454,6 @@ async function doS(append=false,restoreFocus=false){
  if(resumeFocus){const links=$$('.sr',$('#sres'));(links[previousCount]||more||links.at(-1)||$('#si')).focus()}
 };
 const __article=article; article=async function(id){const loaded=await __article(id);if(loaded===id&&/^\d+$/.test(id))trackView(id)};
-
-function bindNewsletter(){
- const f=$('#homeNl');if(!f)return;
- const message=$('#homeNlMsg'),submit=f.querySelector('button[type="submit"],button:not([type])');
- let pending=false;
- f.onsubmit=async e=>{
-  e.preventDefault();if(pending||submit.disabled)return;pending=true;submit.disabled=true;f.setAttribute('aria-busy','true');message.textContent='Sending…';
-  const email=f.querySelector('input[type="email"]'),privacy=f.querySelector('[name="privacy"]'),adult=f.querySelector('[name="adult"]');
-  try{
-   const r=await fetch('/api/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(15000),body:JSON.stringify({email:email?.value||'',consent:!!privacy?.checked,adult:!!adult?.checked})});
-   const j=await r.json();message.textContent=j.message||j.error||'Unable to subscribe.';
-   if(r.ok)f.reset();
-  }catch(_){message.textContent='Could not subscribe right now.'}
-  finally{pending=false;submit.disabled=false;f.removeAttribute('aria-busy')}
- };
- fetch('/api/newsletter',{cache:'default'}).then(r=>r.json()).then(status=>{
-  if(!f.isConnected)return;
-  if(status.available===false){submit.disabled=true;submit.textContent=status.delivery_configured?'Temporarily unavailable':'Coming soon';message.textContent=status.message||'Subscription is temporarily unavailable. Please try again later.'}
- }).catch(()=>{});
-}
 
 function updateFeedStatus(){
  let box=document.getElementById('feedStatus');

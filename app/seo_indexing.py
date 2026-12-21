@@ -31,7 +31,6 @@ STATIC_PAGES = (
     "/guides/government-notifications.html",
     "/guides/reading-breaking-news.html",
     "/guides/verify-political-claims.html",
-    "/explainers.html",
 )
 
 
@@ -235,4 +234,5 @@ def sitemap_index_xml(page_count=1):
     files.extend(f"/news-sitemap-{i}.xml" for i in range(2, page_count + 1))
     files.append("/google-news.xml")
     entries = "".join("<sitemap><loc>" + escape(SITE_ORIGIN + file) + "</loc></sitemap>" for file in files)
+    entries += "<sitemap><loc>https://politicshub.in/explainers-sitemap.xml</loc></sitemap>"
     return '<?xml version="1.0" encoding="UTF-8"?>' + '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + "</sitemapindex>"
