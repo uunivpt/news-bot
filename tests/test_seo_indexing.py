@@ -398,7 +398,7 @@ class CivicsPublishingTests(unittest.TestCase):
         catalog = load_catalog()
         self.assertGreaterEqual(len(catalog), 113)
         self.assertEqual(len(urls), len(set(urls)))
-        self.assertEqual(set(urls), {ORIGIN + INDEX, *(ORIGIN + path(g) for g in catalog)})
+        self.assertEqual(set(urls), {ORIGIN + INDEX, ORIGIN + "/fieldbook.html", *(ORIGIN + path(g) for g in catalog)})
         for url in urls:
             with client.get(url.removeprefix(SITE_ORIGIN)) as response:
                 self.assertEqual(response.status_code, 200)

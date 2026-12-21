@@ -1,0 +1,130 @@
+#fieldbook {
+  max-width: 940px;
+  margin: 3rem auto;
+  padding: 0 18px 5rem;
+  font: 17px/1.5 system-ui;
+  overflow-wrap: anywhere;
+}
+#fieldbook h1 {
+  font: bold clamp(38px, 7vw, 74px)/1 Georgia;
+  margin: 14px 0;
+  letter-spacing: -0.04em;
+}
+#fieldbook h2 {
+  font: bold clamp(29px, 5vw, 46px)/1.06 Georgia;
+  margin: 12px 0;
+}
+#fieldbook small {
+  font: bold 12px monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+#fieldbook article,
+#fieldbook section {
+  scroll-margin-top: 110px;
+  margin: 30px auto;
+}
+#fieldbook article {
+  color: #fff8ed;
+  background: #102f34;
+  padding: clamp(16px, 4vw, 42px);
+  border-radius: 14px;
+  outline-offset: 5px;
+}
+#fieldbook article :is(h2, p, label, legend) {
+  color: inherit;
+}
+#fieldbook article :is(a, small, b) {
+  color: #ffda85;
+}
+#fieldbook :is(button, select, input) {
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid #a9b3aa;
+  font: inherit;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  color: #102f34;
+  background: #fffaf0;
+}
+#fieldbook button {
+  cursor: pointer;
+  font-weight: 650;
+  margin: 4px 6px 4px 0;
+}
+#fieldbook button:is([aria-pressed="true"], :hover) {
+  background: #ffca61;
+  color: #142522;
+}
+#fieldbook button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px #ad5017;
+}
+#fieldbook fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+#fieldbook .tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  max-width: 350px;
+}
+#fieldbook .tiles button {
+  padding: 0;
+  margin: 0;
+}
+#fieldbook :is(label, input, select, progress) {
+  display: block;
+  width: 100%;
+  accent-color: #de8932;
+  box-sizing: border-box;
+}
+#fieldbook label {
+  margin: 10px 0;
+}
+#fieldbook input[type="range"] {
+  padding: 0;
+}
+#fieldbook output {
+  display: block;
+  background: #f7efd9;
+  color: #143439;
+  padding: 18px;
+  margin: 22px 0;
+  border-left: 5px solid #f2ba53;
+}
+#fieldbook output strong {
+  font: bold 24px/1.2 Georgia;
+}
+#fieldbook summary {
+  cursor: pointer;
+  padding: 14px 0;
+}
+#fieldbook details div {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+}
+#fieldbook details a {
+  border: 1px solid #87989380;
+  padding: 18px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+#fieldbook details a:is(:hover, [aria-current="true"]) {
+  box-shadow: inset 0 4px #d88a33;
+}
+#fieldbook details strong {
+  display: block;
+  font: bold 24px Georgia;
+  margin: 10px 0;
+}
+#fieldbook details span {
+  font-size: 15px;
+}
+#fieldbook [hidden] {
+  display: none;
+}

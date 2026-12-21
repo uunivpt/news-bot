@@ -1,0 +1,502 @@
+[
+  [
+    "Ballot box",
+    "The disappearing winner",
+    "A has 46 votes. Split the other 54 between two rivals. Can A win without half?"
+  ],
+  [
+    "Ballot box",
+    "Runoff reversal",
+    "A leads B 42 to 36. Transfer all 22 votes from C in a hypothetical runoff."
+  ],
+  [
+    "Ballot box",
+    "Draw the boundary",
+    "Assign five of ten streets to North. Each street votes as a bloc. A owns streets 1–6."
+  ],
+  [
+    "Ballot box",
+    "Coalition piano",
+    "Build a majority in a 100-seat assembly. Can any partner leave?"
+  ],
+  [
+    "Ballot box",
+    "Turnout mirage",
+    "Two wards have 100 and 900 voters. Compare the average ward rate with overall turnout."
+  ],
+  [
+    "Ballot box",
+    "Count night",
+    "A trails by 71. How many of the last ballots must A win in a two-way race?"
+  ],
+  [
+    "Ballot box",
+    "Approval booth",
+    "Give any candidates an extra approval on top of 4, 5 and 4. Multiple approvals are allowed."
+  ],
+  [
+    "Ballot box",
+    "Mandate lens",
+    "A candidate wins a share of ballots cast. Zoom out to include non-voters."
+  ],
+  [
+    "Ballot box",
+    "Swing meter",
+    "Move voters directly from A to B in a 550–450 contest. Notice what happens to the margin."
+  ],
+  [
+    "Ballot box",
+    "Quota staircase",
+    "Under a Droop quota, divide 1,000 valid votes by seats plus one, round down and add one."
+  ],
+  [
+    "Inside the House",
+    "Empty benches",
+    "Mark members present in a 20-member model with a one-tenth quorum."
+  ],
+  [
+    "Inside the House",
+    "Two locks",
+    "A 100-member model needs over half of all members and two thirds of those voting. Everyone else abstains."
+  ],
+  [
+    "Inside the House",
+    "Agenda squeeze",
+    "Pack a 90-minute sitting. Each item must finish today."
+  ],
+  [
+    "Inside the House",
+    "Amendment desk",
+    "Rewrite a draft notice by switching its duty and deadline. Compare the obligation."
+  ],
+  [
+    "Inside the House",
+    "Two texts",
+    "Find agreement between two chambers on a grant clause. Even one word matters."
+  ],
+  [
+    "Inside the House",
+    "Microphone queue",
+    "Protect five minutes for a reply. Divide the remaining half-hour slot equally."
+  ],
+  [
+    "Inside the House",
+    "Committee filter",
+    "Select witnesses to cover cost, feasibility and impact with only two invitations."
+  ],
+  [
+    "Inside the House",
+    "Bill to street",
+    "Trace a fictional Act that requires both a start notice and rules for its service."
+  ],
+  [
+    "Inside the House",
+    "Question lottery",
+    "Your question joins 49 others. Draw distinct slots with equal chances."
+  ],
+  [
+    "Inside the House",
+    "Vacancy paradox",
+    "Compare a majority of filled seats with a majority of the full 100 seats."
+  ],
+  [
+    "Treasury",
+    "Last ₹100",
+    "Reserve ₹25 for maintenance. Split what remains between clinics and schools."
+  ],
+  [
+    "Treasury",
+    "Tender trap",
+    "Compare a pump costing ₹80 plus ₹12 yearly with one costing ₹125 plus ₹4 yearly."
+  ],
+  [
+    "Treasury",
+    "Inflation eraser",
+    "Deflate a ₹110 grant into last year’s rupees. Last year the grant was ₹100."
+  ],
+  [
+    "Treasury",
+    "Debt snowball",
+    "Roll ₹100 forward with no repayments. Interest compounds annually."
+  ],
+  [
+    "Treasury",
+    "Tax staircase",
+    "Tax only income above ₹50 at 20% in this invented bracket."
+  ],
+  [
+    "Treasury",
+    "Matching grant",
+    "A donor adds twice the local contribution up to ₹60. Find where the match stops growing."
+  ],
+  [
+    "Treasury",
+    "Receipt detective",
+    "The ledger totals ₹116. Reconcile it with the supporting slips. Look for a duplicate."
+  ],
+  [
+    "Treasury",
+    "Fare break-even",
+    "Operating cost is ₹600 plus ₹3 per passenger. Find the minimum paid rides."
+  ],
+  [
+    "Treasury",
+    "March rush",
+    "A ₹1,200 budget has three months left. Compare the required monthly pace with the first nine months."
+  ],
+  [
+    "Treasury",
+    "Benefit cliff",
+    "An invented ₹30 supplement disappears when earnings exceed ₹100. Try earning ₹1 more."
+  ],
+  [
+    "City map",
+    "Ambulance post",
+    "Place one post on a 5×5 street grid. Minimise the longest trip along blocks."
+  ],
+  [
+    "City map",
+    "Library islands",
+    "Place two libraries to reach homes within two blocks. Try to avoid overlapping catchments."
+  ],
+  [
+    "City map",
+    "Broken bridge",
+    "Block squares and try to cut the walking path from 1 to 25. No diagonal shortcuts."
+  ],
+  [
+    "City map",
+    "Cool corridor",
+    "Plant five trees. Shade stretches one square east but stops at the edge."
+  ],
+  [
+    "City map",
+    "Park perimeter",
+    "Buy adjoining or separate plots. Each exposed edge requires ten metres of fence."
+  ],
+  [
+    "City map",
+    "Drainage lines",
+    "Every column drains south. A blockage pools water above it in the same column."
+  ],
+  [
+    "City map",
+    "Neighbour veto",
+    "Place markets with a buffer. No two can share an edge. Fit 13."
+  ],
+  [
+    "City map",
+    "Bus spine",
+    "Run a straight route through one row or column. Schools are at 2, 7, 12, 13 and 14."
+  ],
+  [
+    "City map",
+    "Land swap",
+    "Mark housing plots worth ₹2 each on the outer boundary and ₹5 inside. Match a ₹17 offer."
+  ],
+  [
+    "City map",
+    "Public square",
+    "Find the centre of demand by marking homes. Independent street medians minimise total walking."
+  ],
+  [
+    "Newsroom",
+    "Headline scissors",
+    "Fit a fictional headline into 52 characters without losing attribution."
+  ],
+  [
+    "Newsroom",
+    "Quote integrity",
+    "Copy the exact words “We may open in May” without quote marks. Locate the first transcription slip."
+  ],
+  [
+    "Newsroom",
+    "Anonymous brief",
+    "Remove an email and a ten-digit phone number from this dummy tip. Use fictional text only."
+  ],
+  [
+    "Newsroom",
+    "Echo chamber",
+    "Trace four reports. A and B repeat one wire. C has a witness and D has a document."
+  ],
+  [
+    "Newsroom",
+    "Correction trail",
+    "Compare draft and corrected copy. Which terms appeared only in the update?"
+  ],
+  [
+    "Newsroom",
+    "Photo chronology",
+    "A claim dates a rally to day 12. An identical photo appeared online earlier or later. Can it depict that event?"
+  ],
+  [
+    "Newsroom",
+    "Axis illusion",
+    "Values rise from 90 to 100. Crop the chart baseline and watch the apparent height ratio."
+  ],
+  [
+    "Newsroom",
+    "Attribution ladder",
+    "Pick the strongest supported verb for a fictional project. Each record refers to the same project."
+  ],
+  [
+    "Newsroom",
+    "Airtime edit",
+    "Time a spoken bulletin at your chosen pace. Leave two seconds for a station ID."
+  ],
+  [
+    "Newsroom",
+    "Spin detector",
+    "Underline words that need a comparison or evidence. This small word list cannot judge truth."
+  ],
+  [
+    "Data desk",
+    "Missing denominator",
+    "There were 20 complaints in A and 60 in B. A serves 1,000 people. Change B’s population."
+  ],
+  [
+    "Data desk",
+    "Outlier magnet",
+    "Four salaries are 10, 12, 14 and 16. Add one executive salary and compare the centre."
+  ],
+  [
+    "Data desk",
+    "Percentage points",
+    "Support starts at 40%. Write both versions of the change."
+  ],
+  [
+    "Data desk",
+    "Poll uncertainty",
+    "Estimate a worst-case 95% margin for a large population and simple random sample. Bias is separate."
+  ],
+  [
+    "Data desk",
+    "Simpson switch",
+    "A succeeds at 90% on easy and 40% on hard cases. B scores 80% and 30%. B gets 80% easy cases."
+  ],
+  [
+    "Data desk",
+    "Survivor bias",
+    "Only 80 successful projects and 20 failures filed reports. Reveal unreported failures."
+  ],
+  [
+    "Data desk",
+    "Moving window",
+    "Smooth the daily sequence 3, 5, 4, 8, 30, 6, 7. Include the latest day."
+  ],
+  [
+    "Data desk",
+    "Duplicate roll",
+    "Enter fictional record IDs separated by spaces. Check repeated IDs before counting people."
+  ],
+  [
+    "Data desk",
+    "Rank versus score",
+    "Insert a score among 89, 88, 87, 86 and 65. Tied scores share rank."
+  ],
+  [
+    "Data desk",
+    "Rounding puzzle",
+    "Split 100% between three groups of 1, 1 and N members. Round each separately."
+  ],
+  [
+    "Public services",
+    "Clinic queue",
+    "Start with 12 waiting. Eight arrive each hour. Each nurse sees five per hour."
+  ],
+  [
+    "Public services",
+    "Canteen batches",
+    "Feed 235 students. Pots must be cooked full. Minimise surplus portions."
+  ],
+  [
+    "Public services",
+    "Night roster",
+    "Pick two eight-hour shifts. Cover midnight through 8 am. Shifts start at the listed hours."
+  ],
+  [
+    "Public services",
+    "School crossing",
+    "Allow five seconds to start plus a crossing speed of one metre per second."
+  ],
+  [
+    "Public services",
+    "Supply chain",
+    "Follow a shipment through inspection, packing and dispatch. Find the bottleneck in units per hour."
+  ],
+  [
+    "Public services",
+    "Accessible counter",
+    "Build a service usable without stairs, a smartphone or spoken announcements."
+  ],
+  [
+    "Public services",
+    "Transport pulse",
+    "Two buses leave together at 8 am. One repeats every 12 minutes. Find the next joint departure."
+  ],
+  [
+    "Public services",
+    "Lost paperwork",
+    "Track 1,000 applications through two independent handoffs. Estimate complete files."
+  ],
+  [
+    "Public services",
+    "Backup power",
+    "Allocate a 12 kWh battery during a blackout. Loads are constant, losses ignored."
+  ],
+  [
+    "Public services",
+    "Appointment gap",
+    "Open 100 slots. Refill half the cancellations, rounding down. No-shows cannot be refilled."
+  ],
+  [
+    "Water and climate",
+    "Rooftop harvest",
+    "One millimetre on one square metre gives one litre. Capture 80%."
+  ],
+  [
+    "Water and climate",
+    "Reservoir diary",
+    "Start half full at 50 units. Rain adds 30 before a daily draw of 15. Capacity is 100."
+  ],
+  [
+    "Water and climate",
+    "Leak clock",
+    "A pipe loses one litre every few seconds. Estimate daily tanker equivalents of 5,000 litres."
+  ],
+  [
+    "Water and climate",
+    "Heat refuge",
+    "Open cooling rooms for a crowd of 220. A shared generator caps powered capacity at 180 unless upgraded."
+  ],
+  [
+    "Water and climate",
+    "Smog mix",
+    "Blend hours of 120 and 20 micrograms per cubic metre into a daily mean. This is not an AQI."
+  ],
+  [
+    "Water and climate",
+    "Compost rescue",
+    "A tonne of waste contains 600 kg organics. Recover a fraction for composting."
+  ],
+  [
+    "Water and climate",
+    "Solar sunset",
+    "Move demand to noon. Output is 70 units at noon and zero at night. No storage or exports."
+  ],
+  [
+    "Water and climate",
+    "Tree survival",
+    "Plan planting for 200 expected survivors at the end of year one."
+  ],
+  [
+    "Water and climate",
+    "Flood lead time",
+    "A river crest travels 24 km. Allow 30 minutes for warnings and 45 for evacuation."
+  ],
+  [
+    "Water and climate",
+    "Quiet street",
+    "Combine two independent sound levels using energy addition. Equal sources add about 3 dB."
+  ],
+  [
+    "Records and rights",
+    "Record request",
+    "Draft a narrow request for existing material using fictional details."
+  ],
+  [
+    "Records and rights",
+    "Disclosure puzzle",
+    "Three people share a ward. Only one is aged 70. Decide whether removing names alone protects identity."
+  ],
+  [
+    "Records and rights",
+    "Deadline diary",
+    "Count 30 calendar days after a fictional receipt date. No legal exceptions modelled."
+  ],
+  [
+    "Records and rights",
+    "Version control",
+    "A draft says 10 days, signed text says 20 and a later effective amendment says 15. Travel through time."
+  ],
+  [
+    "Records and rights",
+    "Chain of custody",
+    "A document passed from clerk to courier to archive. Find the first missing record."
+  ],
+  [
+    "Records and rights",
+    "File room",
+    "Locate a numbered file. Each shelf holds 20 files and each cabinet contains five shelves."
+  ],
+  [
+    "Records and rights",
+    "Remedy map",
+    "Pick a goal to see a starting document. Procedures depend on the authority."
+  ],
+  [
+    "Records and rights",
+    "Reasoned order",
+    "Assemble a fictional decision with a reason and review route. Spot what remains missing."
+  ],
+  [
+    "Records and rights",
+    "Hearing calendar",
+    "Find a hearing date common to the panel (days 2, 4, 6) and interpreter (3, 4, 6)."
+  ],
+  [
+    "Records and rights",
+    "Open data licence",
+    "A fictional licence requires credit and forbids changes. Test a planned reuse."
+  ],
+  [
+    "Community table",
+    "Consensus circle",
+    "Four members can support, stand aside or block. One block stops the motion. At least two must support."
+  ],
+  [
+    "Community table",
+    "Fair split",
+    "Divide 23 kits among four centres equally. Rotate who gets the extras."
+  ],
+  [
+    "Community table",
+    "Preference cycle",
+    "Three equal blocs rank ABC, BCA and CAB. Try all three opening pairs. The winner faces the third."
+  ],
+  [
+    "Community table",
+    "Language bridge",
+    "Connect Marathi and Tamil speakers directly or through Hindi and English interpreters."
+  ],
+  [
+    "Community table",
+    "Community pot",
+    "A project needs ₹500 in pledges from at least three different groups. Find the smallest qualifying set."
+  ],
+  [
+    "Community table",
+    "Noise bargain",
+    "Residents accept closing by 21:00. Vendors need six hours of sales. Find the feasible closing window."
+  ],
+  [
+    "Community table",
+    "Volunteer relay",
+    "Each volunteer recruits two new people once. Count everyone after each wave, capped by a village of 500."
+  ],
+  [
+    "Community table",
+    "Petition routes",
+    "Collect signatures in three wards. Each needs 20 even if the total exceeds 60."
+  ],
+  [
+    "Community table",
+    "Meeting clock",
+    "Convert an Indian meeting time to UTC. Watch the day change before dawn."
+  ],
+  [
+    "Community table",
+    "Time capsule",
+    "Write a testable public promise for a fictional neighbourhood. Set a measurable target and a check date."
+  ]
+]
