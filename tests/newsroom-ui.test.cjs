@@ -32,3 +32,12 @@ test('homepage omits resource rail and trending list without losing news feed', 
  assert.match(css,/\.ph-ui-home \.ph14-feed \{ grid-template-columns: minmax\(0, 1fr\); \}/);
  for(const preserved of ['ph14-hero','ph14-feed','ph14-section-head','ph14-row','Load more stories','ph14-cats']) assert.ok(home.includes(preserved),preserved);
 });
+
+test('offline shell includes every versioned dependency of Saved', () => {
+ const saved = fs.readFileSync('public/saved.html','utf8');
+ const worker = fs.readFileSync('public/service-worker.js','utf8');
+ const shell = JSON.parse(worker.match(/const SHELL=(\[[\s\S]*?\]);/)[1]);
+ const resources = [...saved.matchAll(/(?:src|href)="(\/assets\/[^"]+\?v=[^"]+)"/g)];
+ assert.ok(resources.length >= 3);
+ for(const [,url] of resources) assert.ok(shell.includes(url),url);
+});

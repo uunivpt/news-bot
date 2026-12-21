@@ -1,4 +1,4 @@
-const CACHE="politicshub-shell-v35";
+const CACHE="politicshub-shell-v36";
 const MAX_ENTRIES=80;
 const SHELL=[
  "/","/offline.html","/saved.html","/manifest.webmanifest","/favicon.svg",
