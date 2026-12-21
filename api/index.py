@@ -807,20 +807,24 @@ def public_story_image(item_id):
 SITE_ORIGIN=CANONICAL_ORIGIN
 EDITORIAL_DESK="PoliticsHub Editorial Desk"
 EDITORIAL_EMAIL="politicshub.in@gmail.com"
+_archive_discovery_lock=threading.Lock()
 _archive_discovery_cache=(None,())
 _archive_discovery_until=0.0
 
 def _archive_rows(database=None, search=None,discovery=False):
  global _archive_discovery_cache,_archive_discovery_until
  if discovery:
-  records=public_archive._load()
-  if _archive_discovery_cache[0] is not records or time.monotonic()>=_archive_discovery_until:
-   normalized=[_discovery_row(row) for row in records]
-   eligible=eligible_articles(normalized)
-   for row in eligible:row['_discovery_ready']=True
-   _archive_discovery_cache=(records,tuple(eligible))
-   _archive_discovery_until=time.monotonic()+300
-  rows=[dict(row) for row in _archive_discovery_cache[1]]
+  # Concurrent crawlers must not rebuild the full archive in parallel.
+  with _archive_discovery_lock:
+   records=public_archive._load()
+   if _archive_discovery_cache[0] is not records or time.monotonic()>=_archive_discovery_until:
+    normalized=[_discovery_row(row) for row in records]
+    eligible=eligible_articles(normalized)
+    for row in eligible:row['_discovery_ready']=True
+    _archive_discovery_cache=(records,tuple(eligible))
+    _archive_discovery_until=time.monotonic()+300
+   snapshot=_archive_discovery_cache[1]
+  rows=[dict(row) for row in snapshot]
  else:rows=public_archive.rows(search)
  if database is not None and hosted_enabled():
   from app.hosted_publication import overlay
@@ -2592,7 +2596,9 @@ def _discovery_feed():
  return result
 
 
-def _published_sitemap_rows():
+def _published_sitemap_rows(*, index_only=False):
+ # In index-only mode a nonempty subset suffices when the raw total fits
+ # on one page. Child sitemaps always request the full publication list.
  try:
   database=db()
   try:
@@ -2622,12 +2628,22 @@ def _published_sitemap_rows():
    hidden_urls={r["url"] for r in overrides}
    from app.live_publication import source_withheld
    current=[r for r in hindi if str(r["id"]) not in hidden_ids and r["url"] not in hidden_urls and not source_withheld(r["url"])]
-   return [dict(row) for row in rows]+current+_archive_rows(database,discovery=True)
+   feed=[dict(row) for row in rows]+current
+   if index_only and feed and len(feed)+len(public_archive._load())<=SITEMAP_PAGE_SIZE:
+    return feed
+   return feed+_archive_rows(database,discovery=True)
   finally:
    database.close()
  except (RuntimeError, PostgresError):
   # A transient PostgreSQL outage must not turn sitemap discovery into HTTP 500.
-  return _discovery_feed()+_archive_rows(discovery=True)
+  feed=_discovery_feed()
+  if index_only and feed:
+   # Eligibility checks can only reduce the count. If even the unfiltered
+   # archive fits on one page, the index needs no per-story processing.
+   records=public_archive._load()
+   if len(feed)+len(records)<=SITEMAP_PAGE_SIZE:
+    return feed
+  return feed+_archive_rows(discovery=True)
 
 
 def _discovery_row(row):
@@ -2707,10 +2723,13 @@ def _sitemap_articles():
 @app.get("/api/seo-sitemap-index")
 @app.get("/sitemap.xml")
 def sitemap_index():
- selected=_sitemap_articles()
- if selected is None:
+ rows=_published_sitemap_rows(index_only=True)
+ if not rows:
   return Response("Sitemap temporarily unavailable",status=503,headers={"Retry-After":"300"})
- pages=max(1,(len(selected)+SITEMAP_PAGE_SIZE-1)//SITEMAP_PAGE_SIZE)
+ pages=1
+ if len(rows)>SITEMAP_PAGE_SIZE:
+  selected=eligible_articles([_discovery_row(r) for r in rows])
+  pages=max(1,(len(selected)+SITEMAP_PAGE_SIZE-1)//SITEMAP_PAGE_SIZE)
  return Response(sitemap_index_xml(pages),mimetype="application/xml",headers={"Cache-Control":"public,max-age=300"})
 
 @app.get("/static-sitemap.xml")

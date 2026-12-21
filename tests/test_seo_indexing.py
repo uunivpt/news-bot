@@ -410,3 +410,13 @@ class CivicsPublishingTests(unittest.TestCase):
              patch.object(api, "db", side_effect=api.PostgresError("offline")), \
              patch.object(api, "_snapshot_rows", return_value=[{"id": 1, "title": "Saved report"}]):
             self.assertEqual(api._public_rows_for_section()[0]["title"], "Saved report")
+
+    def test_small_snapshot_index_skips_archive_normalization(self):
+        with patch.object(api, "db", side_effect=RuntimeError("feed only")), \
+             patch.object(api, "_discovery_feed", return_value=[example()]), \
+             patch.object(api.public_archive, "_load", return_value=(example(),)), \
+             patch.object(api, "_archive_rows") as archive:
+            response = api.app.test_client().get("/sitemap.xml")
+            self.assertEqual(response.status_code, 200)
+            self.assertIn(b"/news-sitemap.xml", response.data)
+            archive.assert_not_called()
