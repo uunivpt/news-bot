@@ -300,6 +300,8 @@ function render(background=false){
  articleRequest++;articleController?.abort();
  const path=location.pathname.split('/').filter(Boolean); const hash=location.hash.slice(1).split('/').filter(Boolean); const p=path.length>=2&&/^\d+-/.test(path[1])?['article',path[1].split('-')[0]]:(path.length===1&&CATS.some(x=>x[0]===path[0])?['c',path[0]]:hash); if(!background){closeAll();window.scrollTo(0,0)}
  const m=$('#app');
+ // Feed arrival must not replace interactive settings during a click.
+ if(background&&p[0]==='settings'&&m.querySelector('.set'))return;
  const tape=$('#tick');if(tape&&m.contains(tape)){tape.hidden=true;m.after(tape)}
  m.style.animation='';
  if(p[0]==='article'){let id=p[1]||'';try{id=decodeURIComponent(id)}catch(_){}article(id)}else if(p[0]==='settings')settings(p[1]);

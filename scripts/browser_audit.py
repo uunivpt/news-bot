@@ -81,7 +81,7 @@ def run(base, output,admin_fixture=False):
         def visit(path):
             response = page.goto(base + path, wait_until='domcontentloaded')
             require(response.status == 200, f'{path}: HTTP {response.status}')
-            consent = page.locator('[data-consent-choice="essential"]')
+            consent = page.locator('#privacyConsent [data-consent-choice="essential"]')
             if consent.count() and consent.first.is_visible():
                 consent.first.click()
 
@@ -1343,6 +1343,10 @@ def run(base, output,admin_fixture=False):
             page.evaluate("localStorage.setItem('ph-consent-v1','preferences');localStorage.setItem('ph-ls','1')")
             visit('/#/settings')
             page.wait_for_selector('[data-th="dark"]')
+            require(page.evaluate("localStorage.getItem('ph-consent-v1')") == 'preferences', 'Opening settings changed consent')
+            button = page.locator('[data-th="dark"]').element_handle()
+            page.evaluate('render(true)')
+            require(button.evaluate('node => node.isConnected'), 'Background feed replaced settings controls')
             page.locator('[data-th="dark"]').click()
             require(page.evaluate("localStorage.getItem('ph-theme')") == 'dark', 'Theme choice was not saved after opt-in')
             page.reload(wait_until='domcontentloaded')
