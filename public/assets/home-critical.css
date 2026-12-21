@@ -381,3 +381,22 @@ main.mh-container {--red:var(--accent)}
 .mh-container #mhSeed li {padding:16px 0;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .mh-container #mhSeed li a {display:block;color:var(--ink);font:600 clamp(19px,2vw,26px)/1.4 var(--display);margin-bottom:5px}
 .mh-container #mhSeed li a:hover {color:var(--accent)}
+
+@media (max-width: 600px) {
+  #privacyConsent.privacy-consent {
+    padding: 12px 14px;
+    gap: 10px;
+    max-height: 45dvh;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #privacyConsent .privacy-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  #privacyConsent .privacy-actions .btn {
+    flex: 1 1 125px;
+    min-height: 44px;
+    padding: 9px 8px;
+    font-size: 14px;
+    white-space: normal;
+  }
+}

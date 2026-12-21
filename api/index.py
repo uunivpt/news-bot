@@ -1038,7 +1038,7 @@ def _article_html(row):
 <meta property="og:url" content="{html.escape(canonical)}"><meta property="og:image" content="{html.escape(image)}">{image_size}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(summary[:200])}"><meta name="twitter:image" content="{html.escape(image)}">
 <meta property="article:section" content="{html.escape(category)}">{og_published_meta}{og_modified_meta}
-<link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/home-critical.css?v=reader4"><link rel="stylesheet" href="/assets/share.css?v=phshare2"><link rel="stylesheet" href="/assets/story-tools.css?v=1">
+<link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/home-critical.css?v=reader4"><link rel="stylesheet" href="/assets/share.css?v=phshare2"><link rel="stylesheet" href="/assets/story-tools.css?v=2">
 <script type="application/ld+json">{json_ld}</script>
 {'<link rel="stylesheet" data-article-data-style href="/assets/article-data.css?v=4"><script type="module" src="/assets/article-data.js?v=4"></script>' if visual_html else ""}
 <script src="/assets/ui.js?v=civics1" defer></script><script src="/assets/share.js?v=phshare2" defer></script></head><body>
@@ -1120,6 +1120,10 @@ def security_headers(response):
   # Loopback-only HTTP: avoid redirecting local JavaScript to HTTPS.
   response.headers.pop("Strict-Transport-Security",None)
   response.headers["Content-Security-Policy"]=response.headers["Content-Security-Policy"].replace("; upgrade-insecure-requests","")
+ if request.path.startswith(("/admin/", "/newsletter/", "/newsroom-console")) or "token" in request.args:
+  response.headers["Referrer-Policy"]="no-referrer"
+  response.headers["Cache-Control"]="private, no-store"
+  response.headers["X-Robots-Tag"]="noindex"
  if request.path.startswith("/api/admin") or (request.path.startswith("/api/") and admin_ok()):
   response.headers["Cache-Control"]="no-store, no-cache, must-revalidate, max-age=0"
  elif request.path=="/api/health" or response.status_code>=400:
