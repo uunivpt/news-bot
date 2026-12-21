@@ -13,4 +13,4 @@ Disallow: /api/seo-google-news
 Disallow: /api/seo-news-sitemap
 Disallow: /api/seo-archive
 
-Sitemap: https://www.politicshub.in/sitemap.xml
+Sitemap: https://politicshub.in/sitemap.xml

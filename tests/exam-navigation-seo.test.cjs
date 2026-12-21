@@ -18,11 +18,11 @@ test('India Exams page is index-eligible, in the sitemap, and links back to prim
  const nav=page.match(/<nav class="exam-top-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
  assert.ok(nav);assert.deepEqual(hrefs(nav),['/','/maharashtra/','/india/','/world/','/exams/']);
  assert.ok(page.includes('<h1>India Exams: Official Notices and Updates</h1>'));
- assert.ok(page.includes('<link rel="canonical" href="https://www.politicshub.in/exams/">'));
+ assert.ok(page.includes('<link rel="canonical" href="https://politicshub.in/exams/">'));
  assert.ok(page.includes('<meta name="robots" content="index,follow,max-image-preview:large">'));
  assert.ok(page.includes('"@type":"CollectionPage"'));
- assert.ok(sitemap.includes('<loc>https://www.politicshub.in/exams/</loc>'));
- assert.ok(robots.includes('Sitemap: https://www.politicshub.in/sitemap.xml'));
+ assert.ok(sitemap.includes('<loc>https://politicshub.in/exams/</loc>'));
+ assert.ok(robots.includes('Sitemap: https://politicshub.in/sitemap.xml'));
  assert.ok(!robots.includes('Disallow: /exams/'));
  assert.ok(JSON.parse(read('vercel.json')).rewrites.some(r=>r.source==='/exams/'&&r.destination==='/exams/index.html'));
 });

@@ -86,16 +86,16 @@ class SEOIndexingTests(unittest.TestCase):
         config=json.loads(Path("vercel.json").read_text())
         self.assertIn({"source":"/sitemaps.xml","destination":"/sitemap.xml","permanent":True},config["redirects"])
 
-    def test_static_sitemaps_use_only_www_canonical(self):
+    def test_static_sitemaps_use_only_apex_canonical(self):
         index=ET.fromstring(sitemap_index_xml())
         static=ET.fromstring(static_sitemap_xml())
         self.assertEqual(len(index),4)
-        self.assertEqual(index[-1][0].text,"https://politicshub.in/explainers-sitemap.xml")
-        for loc in [x[0].text for x in index[:-1]]+[x[0].text for x in static]:
-            self.assertTrue(loc.startswith("https://www.politicshub.in/"),loc)
-        self.assertIn("https://www.politicshub.in/",[x[0].text for x in static])
-        self.assertIn("https://www.politicshub.in/topics/",[x[0].text for x in static])
-        self.assertIn("https://www.politicshub.in/guides/verify-political-claims.html",[x[0].text for x in static])
+        self.assertIn(SITE_ORIGIN+"/explainers-sitemap.xml", [x[0].text for x in index])
+        for loc in [x[0].text for x in index]+[x[0].text for x in static]:
+            self.assertTrue(loc.startswith("https://politicshub.in/"),loc)
+        self.assertIn("https://politicshub.in/",[x[0].text for x in static])
+        self.assertIn("https://politicshub.in/topics/",[x[0].text for x in static])
+        self.assertIn("https://politicshub.in/guides/verify-political-claims.html",[x[0].text for x in static])
 
     def test_served_static_sitemap_matches_generator_exactly(self):
         # Vercel serves this file directly; changing only the Python generator
@@ -224,7 +224,7 @@ class SEOIndexingTests(unittest.TestCase):
         self.assertIn("<title>PoliticsHub.in | Latest India, World &amp; Politics News</title>",homepage)
         self.assertIn('<meta name="robots" content="index,follow,max-image-preview:large">',homepage)
         self.assertIn('"@type":"WebPage"',homepage)
-        self.assertIn('"@id":"https://www.politicshub.in/#website"',homepage)
+        self.assertIn('"@id":"https://politicshub.in/#website"',homepage)
         homepage_xml=ET.fromstring(static_sitemap_xml())
         urls=[entry[0].text for entry in homepage_xml]
         self.assertIn(SITE_ORIGIN+"/",urls)
@@ -420,3 +420,16 @@ class CivicsPublishingTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertIn(b"/news-sitemap.xml", response.data)
             archive.assert_not_called()
+
+    def test_missing_feed_only_article_is_not_a_database_outage(self):
+        with patch.dict("os.environ", {"POLITICSHUB_GITHUB_FEED_ONLY":"1"}), \
+             patch.object(api, "hosted_enabled", return_value=False), \
+             patch.object(api, "_resolve_news_id", return_value=1234), \
+             patch.object(api, "_public_row_by_id", return_value=None), \
+             patch.object(api, "_snapshot_rows", return_value=[example()]), \
+             patch.object(api.public_archive, "_load", return_value=(example(),)) as archive, \
+             patch.object(api, "db", side_effect=RuntimeError("unavailable")):
+            client = api.app.test_client()
+            self.assertEqual(client.get("/india/1234").status_code, 404)
+            archive.return_value = ()
+            self.assertEqual(client.get("/india/1234").status_code, 503)

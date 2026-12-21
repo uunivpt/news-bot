@@ -3,7 +3,7 @@
 <header id="hd"><div class="top"><a class="logo" href="/" aria-label="PoliticsHub.in — home"><img id="lg" src="/favicon.svg" alt=""><span>Politics<span>Hub</span><small>.in</small></span></a><nav class="ui-section-links" aria-label="Sections"><a href="/">Home</a><a href="/archive/">Latest</a><a href="/india/">India</a><a href="/politics/">Politics</a><a href="/world/">World</a><a href="/explainers.html">Explainers</a><a href="/maharashtra/">मराठी</a><a href="/hindi/">हिंदी</a></nav></div></header>
 <main class="kit"><h1>Editorial sharing kit</h1><p>Create a concise, attributed preview of an original PoliticsHub story for channels such as LinkedIn and Medium. The tool runs in your browser, does not submit information to our server, and never publishes to other platforms. Edit for accuracy before posting.</p>
 <label for="title">Article headline</label><input id="title" maxlength="180" placeholder="Verified, factual headline">
-<label for="url">Canonical PoliticsHub link</label><input id="url" type="url" placeholder="https://www.politicshub.in/guides/...">
+<label for="url">Canonical PoliticsHub link</label><input id="url" type="url" placeholder="https://politicshub.in/guides/...">
 <label for="summary">What readers will learn (your own words)</label><textarea id="summary" maxlength="800" placeholder="Two or three useful, verified sentences. Don't paste copyrighted articles."></textarea>
 <label for="source">Original primary record or source (optional)</label><input id="source" type="url" placeholder="https://...">
 <label for="platform">Platform</label><select id="platform"><option value="linkedin">LinkedIn</option><option value="medium">Medium excerpt</option><option value="general">General social post</option></select>
@@ -12,7 +12,7 @@
 <p><a href="/guides/verify-political-claims.html">Verification checklist</a> · <a href="/editorial-policy.html">Editorial guidelines</a></p>
 </main><script>
 (function(){
-const by=id=>document.getElementById(id); const base='https://www.politicshub.in/';
+const by=id=>document.getElementById(id); const base='https://politicshub.in/';
 by('create').addEventListener('click',function(){
 const title=by('title').value.trim(),url=by('url').value.trim(),summary=by('summary').value.trim(),source=by('source').value.trim(),platform=by('platform').value;
 let parsed;

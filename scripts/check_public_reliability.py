@@ -11,7 +11,7 @@ import sys
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-BASE = "https://www.politicshub.in"
+BASE = "https://politicshub.in"
 PRIVATE_FIELDS = {"password_hash", "admin_token", "fact_check_notes", "approved_at",
                   "external_id", "url_hash", "title_hash", "csrf_token"}
 
