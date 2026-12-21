@@ -121,10 +121,20 @@ def run(output):
                     admin.wait_for_function('(title)=>document.querySelectorAll("#newsList .story").length===1 && document.querySelector("#newsList .story h3")?.textContent===title',arg=first)
                     admin.locator('#newsList [data-news=approve]').click()
                     admin.wait_for_function('()=>document.querySelector("#notice").textContent.includes("Story published on the website")')
-                    reader.wait_for_function('(title)=>document.querySelector(".ph14-lead h1")?.textContent===title',arg=first,timeout=15000)
+                    # Admin promotion remains available to API consumers. The public
+                    # Latest news list stays in original publication order.
+                    reader.wait_for_function('''async title => {
+                        const [row] = await (await fetch('/api/news?limit=1', {cache:'no-store'})).json();
+                        return row?.title === title && row.editorial_featured;
+                    }''',arg=first,timeout=15000,polling=500)
+                    promoted=reader.request.get(WEB+'/api/news?limit=1').json()[0]
+                    assert promoted['title']==first and promoted['editorial_featured'] is True
+                    reader.reload(wait_until='networkidle')
+                    reader.wait_for_function('(title)=>document.querySelector(".ph14-lead h1")?.textContent===title',arg=second,timeout=15000)
+                    assert reader.locator('.ph14-brief h3').all_text_contents().count(first)==1
                     data=admin.evaluate("async()=> (await fetch('/api/admin/workspace')).json()")
                     assert sum(row['title']==first for row in data['stories'])==1
-                check('Already phone-published news can be made the main website story without a duplicate',promote_existing)
+                check('Promotion updates API priority without duplicating or reordering the latest news',promote_existing)
                 def reload_receipt():
                     data=admin.evaluate("async()=> (await fetch('/api/admin/workspace')).json()")
                     row=next(r for r in data['stories'] if r['title']==second)
