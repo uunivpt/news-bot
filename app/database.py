@@ -297,6 +297,19 @@ class NewsDatabase:
   if candidates is None:
    return self.conn.execute("SELECT id,url,status FROM news_items").fetchall()
   candidates=list(candidates)
+  if self._postgres and len(candidates)>200:
+   # Use arrays for large archive reads to avoid one network round trip per
+   # small batch. Keep each query bounded and preserve unpublished matches.
+   result=[]
+   for start in range(0,len(candidates),5000):
+    batch=candidates[start:start+5000]
+    ids=[int(row["id"]) for row in batch]
+    urls=[str(row.get("url") or "") for row in batch]
+    result.extend(self.conn.execute(
+     "SELECT id,url,status FROM news_items WHERE id = ANY(%s) OR url = ANY(%s)",
+     (ids,urls),
+    ).fetchall())
+   return result
   ph="%s" if self._postgres else "?"; result=[]
   # Match only archived candidates, using indexed identities. This avoids a
   # complete live-table transfer for every historical article or archive search.

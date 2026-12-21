@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import json, os, re, secrets, time, html, threading
+from sqlite3 import Error as SQLiteError
 from ipaddress import ip_address
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
-from flask import Flask, jsonify, request, session, g, send_from_directory, redirect, Response, render_template
+from flask import Flask, has_app_context, jsonify, request, session, g, send_from_directory, redirect, Response, render_template
 from app.admin_roles import effective_role, permissions as role_permissions, required_permission, verifier_tag
 from werkzeug.security import check_password_hash, generate_password_hash
 from psycopg import Error as PostgresError
@@ -366,8 +367,14 @@ def _rank_public(rows,threshold=0.82):
  return dedupe_story_rows(items,threshold=threshold,keep_sources=True)
 def _public_rows_for_section(category="all",limit=200):
  if category=="hindi":return _rank_public(_hindi_rows())[:limit]
+ # Reuse the hosted or fallback feed for both the desk and navigation counts.
+ rows=getattr(g,"section_snapshot_rows",None) if has_app_context() else None
+ if rows is not None:
+  return _rank_public([row for row in rows if _matches_public_desk(row,category)])[:limit]
  if hosted_enabled():
-  return _rank_public([row for row in _hosted_snapshot_rows() if _matches_public_desk(row,category)])[:limit]
+  rows=_hosted_snapshot_rows()
+  if has_app_context():g.section_snapshot_rows=rows
+  return _rank_public([row for row in rows if _matches_public_desk(row,category)])[:limit]
  try:
   database=db()
   try:
@@ -375,8 +382,10 @@ def _public_rows_for_section(category="all",limit=200):
    rows=_rank_public(rows)
    return [x for x in rows if _matches_public_desk(x,category)][:limit]
   finally:database.close()
- except (RuntimeError, PostgresError):
-  return _rank_public([x for x in _snapshot_rows(category) if _matches_public_desk(x,category)])[:limit]
+ except (RuntimeError, PostgresError, SQLiteError):
+  rows=_snapshot_rows("all")
+  if has_app_context():g.section_snapshot_rows=rows
+  return _rank_public([row for row in rows if _matches_public_desk(row,category)])[:limit]
 
 def _section_html(category="all"):
  # Count against the full main feed, not merely the active 40 cards.
@@ -503,7 +512,7 @@ def _hosted_snapshot_rows():
   database=db()
   from app.hosted_publication import overlay
   return overlay(database,rows)
- except (DatabaseUnavailable,PostgresError):
+ except (DatabaseUnavailable,PostgresError,SQLiteError):
   return rows
  finally:
   if database:database.close()
@@ -2662,7 +2671,7 @@ def _published_sitemap_rows(*, index_only=False):
    return feed+_archive_rows(database,discovery=True)
   finally:
    database.close()
- except (RuntimeError, PostgresError):
+ except (RuntimeError, PostgresError, SQLiteError):
   # A transient PostgreSQL outage must not turn sitemap discovery into HTTP 500.
   feed=_discovery_feed()
   if index_only and feed:
@@ -2680,12 +2689,23 @@ def _discovery_row(row):
  item=dict(row)
  if item.get('_discovery_ready'):return item
  source_text=item.get('bot_article') or item.get('bot_summary') or item.get('summary') or ''
- item['title']=_public_title(item.get('title'),_strip_promo_nav(source_text))
- item['summary']=_strip_promo_nav(item.get('bot_summary') or item.get('summary') or '')
+ clean_body=_strip_promo_nav(source_text)
+ item['title']=_public_title(item.get('title'),clean_body)
+ summary=item.get('bot_summary') or item.get('summary') or ''
+ item['summary']=clean_body if summary==source_text else _strip_promo_nav(summary)
  item['bot_summary']=item['summary']
- item['article']=_strip_promo_nav(source_text)
+ item['article']=clean_body
  item['category']=normalize_category(item.get('category'),item['title'],item['summary'])
  return item
+
+
+def _archive_indexable(row, now=None):
+ return row.get("_discovery_ready") is True or is_indexable(row, now=now)
+
+
+@app.get("/latest/", strict_slashes=False)
+def latest_redirect():
+ return redirect("/archive/",code=301)
 
 
 @app.get("/api/seo-archive")
@@ -2697,7 +2717,10 @@ def seo_archive():
   return Response("Not found",status=404)
  page=int(raw)
  try:
-  stories=eligible_articles([_discovery_row(r) for r in _published_sitemap_rows()])
+  # The retained archive cache has already normalized and validated these rows.
+  # The eligibility pass still deduplicates against current feed/DB entries.
+  stories=eligible_articles((_discovery_row(r) for r in _published_sitemap_rows()),
+                            predicate=_archive_indexable)
  except RuntimeError:
   return Response("Archive temporarily unavailable",status=503,headers={"Retry-After":"300"})
  # Avoid HTTP 503 for a public archive during a database outage.
