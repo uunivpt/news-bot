@@ -1,0 +1,49 @@
+What is a tribunal and when can its decision reach a High Court?
+Justice system | court | constitution acts court
+A tribunal decides disputes within powers assigned by law. Its governing statute sets out who can approach it and the available appeals, while constitutional courts retain powers of judicial review.
+
+## A promotion dispute and a polluted river
+A railway employee says a promotion panel ignored her place on the seniority list. A fishing community claims industrial waste is destroying a stretch of river. Both groups may hear that a tribunal is the appropriate place to begin. If the employee goes to the environmental tribunal or the fishing community approaches an administrative tribunal, neither can expect the forum to rearrange its powers to fit the complaint.
+
+A tribunal is a body established to decide particular classes of disputes. Some deal with public employment, some with environmental questions and others with subjects such as corporate insolvency. They may hear evidence, interpret legislation, issue binding orders and grant remedies within the limits fixed by their governing law. The word tribunal on a letterhead tells you little about the range of cases that body can actually hear.
+
+Start with the decision or injury being challenged. Identify who made the decision, what legal power was used, which law protects the claimant and what remedy would address the harm. Those details help locate the correct forum more reliably than the general subject of a complaint. An industrial accident, for example, can create distinct issues about labour compensation, environmental damage and criminal responsibility.
+
+## Why Parliament creates specialised forums
+Some disputes combine questions of law with technical evidence that repeatedly arises in one field. A contamination case may require an assessment of water samples, seasonal river flows, discharge limits and competing sources of pollution. A tribunal that includes judicial and expert members can bring different forms of experience to those questions.
+
+The composition varies across statutes. The National Green Tribunal Act, 2010 provides for judicial and expert members. The Administrative Tribunals Act, 1985 provides for judicial and administrative members. Other forums have their own qualifications and bench arrangements. Check the applicable law and the bench hearing the particular case before assuming that an engineer, civil servant or specialist participated in the decision.
+
+Expertise can make complex material easier to assess, but it also creates a need for clear reasons. If the parties disagree over a water sample, a useful decision explains the location of the sampling point, the method used, the applicable legal standard and how the evidence supports the conclusion. The affected parties need to understand the reasoning if they are to comply with the order or challenge it.
+
+## Where the Constitution enters the picture
+Part XIV-A of the Constitution contains Articles 323A and 323B. Article 323A allows Parliament to provide for administrative tribunals dealing with specified public service recruitment and conditions of service. Article 323B allows the appropriate legislature to provide for tribunals in listed subject areas within its legislative competence. Those areas include taxation, certain labour disputes and land reforms.
+
+These provisions help explain some important tribunals, but a reader should still look up the legislation establishing each body. Different constitutional sources of legislative power can support specialist adjudication. A statute may create an original forum, an appellate forum or both. It can specify territorial limits, eligible applicants, powers to grant interim protection and exclusions from jurisdiction.
+
+In L. Chandra Kumar v Union of India, decided in 1997, the Supreme Court held that judicial review by High Courts under Articles 226 and 227 and by the Supreme Court under Article 32 forms part of the Constitution’s basic structure. The decision invalidated provisions excluding that review to the relevant extent. It also explained why the tribunals it addressed continue to perform an important first-instance role in their assigned fields.
+
+## Follow the railway employee’s route
+For the railway employee, the Central Administrative Tribunal may have jurisdiction over the service dispute. Section 14 of the Administrative Tribunals Act describes the reach of that jurisdiction. Section 2 sets out exclusions. A person employed by a contractor working on railway premises may occupy a different legal position from an employee directly appointed to a covered civil post.
+
+The employee should obtain the promotion order, seniority list, relevant service rules and record of any departmental representation or appeal. Section 20 ordinarily requires exhaustion of remedies available under the relevant service rules before the tribunal admits an application. The provision addresses situations where a representation has received no final response for the specified period. Section 21 deals separately with limitation.
+
+Assume that the tribunal finds the panel used an incorrect eligibility date and orders a fresh assessment. The employee has succeeded in obtaining reconsideration. She may still need to demonstrate that she meets the remaining criteria. The department has to follow the directions within the terms of the order. A report announcing that the tribunal promoted her could overstate the relief considerably.
+
+Under the framework explained in L. Chandra Kumar, a decision of the administrative tribunal is subject to scrutiny before a Division Bench of the High Court within the relevant territorial jurisdiction. The existence of constitutional review generally leaves the tribunal as the initial forum for disputes assigned to it. The judgment recognises a special issue where the challenge concerns the very legislation creating that tribunal.
+
+## Why an environmental case takes a different path
+For the fishing community, Section 14 of the National Green Tribunal Act addresses civil cases involving a substantial question relating to the environment arising from implementation of the enactments specified in Schedule I. Section 15 concerns relief, compensation and restitution. Section 16 identifies particular decisions against which an appeal can be made to the tribunal.
+
+A challenge to an environmental clearance and an application seeking restoration of a damaged river may therefore enter the tribunal through different provisions. Their limitation periods and starting events can differ. Identify the date of the challenged decision, how it was communicated and when the alleged injury arose. Do not assume that an unanswered letter to an official automatically extends a tribunal deadline.
+
+Section 22 provides for an appeal from the National Green Tribunal to the Supreme Court on the specified grounds linked to Section 100 of the Code of Civil Procedure. That route illustrates why the administrative tribunal example cannot be used as a universal map. A High Court’s constitutional power of review and the decision whether to exercise it when an effective statutory remedy exists are separate matters.
+
+## What a higher court will examine
+An appeal can permit reconsideration of facts, law or both, depending on the provision creating it. A right of appeal limited to a substantial question of law demands a different argument from a broad first appeal. In judicial review, a court may examine whether the tribunal acted within its powers, heard affected parties fairly, applied the correct legal standard and gave sustainable reasons.
+
+Imagine that an expert report reached the tribunal after the last hearing and determined the result. If one party never saw it or had a chance to respond, the fairness of the procedure may be central. If both sides examined the report and simply disagree about the weight of one sample, the reviewing court faces a different issue. The scope of the remedy shapes which part of the record matters most.
+
+A court may return the matter to the tribunal for a fresh hearing with instructions to share the report. The next decision could still reach the same conclusion after both parties have been heard. Winning a procedural challenge therefore leaves the ultimate claim to be resolved.
+
+Before describing a tribunal order as final, read the operative directions, the governing appeal provision and any later judicial order. Record the date, case number and deadline for compliance. A challenge may have been filed while the original obligation remains enforceable. For the railway employee and the river community alike, the most useful update identifies who must act next, what evidence establishes compliance and which legal question remains open.

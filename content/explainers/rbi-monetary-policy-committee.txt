@@ -1,0 +1,49 @@
+How does the RBI’s Monetary Policy Committee set interest rates?
+Public finance | house | rbi acts gazette
+Six members vote on the policy repo rate. The Reserve Bank then manages liquidity to transmit that decision to short-term rates, while banks and other lenders adjust on their own schedules.
+
+## Why a home loan can stay unchanged on decision day
+Two neighbours hear the same monetary policy announcement. One gets a message from her bank saying her next instalment schedule will change. The other sees no immediate difference. Neither bank necessarily missed the news. The Monetary Policy Committee sets a policy rate for the economy. Getting from that rate to an individual loan takes several steps, including a visit to the fine print of the loan agreement.
+
+The repo rate is the rate at which the Reserve Bank of India provides funds to banks against eligible collateral through the relevant repurchase arrangement. A repo involves the sale of securities with an agreement to repurchase them. The price difference reflects the cost of borrowing for the period. Because banks can obtain and place short-term funds in several ways, the central bank also has to manage how much liquidity is available in the system.
+
+Think of the announcement as changing the terms around which short-term money markets operate. A bank deciding what to charge for a fifteen-year loan also considers the cost of deposits, credit risk, the term of the loan and competition. For a borrower, the contractual benchmark and the next reset date often matter more immediately than the size of the headline move.
+
+## Who has a vote
+The Reserve Bank of India Act, 1934, as amended, provides the framework for a six-member Monetary Policy Committee. The RBI Governor chairs it. The Deputy Governor in charge of monetary policy and one officer nominated by the Central Board are the other two RBI members. The Central Government appoints three external members under the statutory process.
+
+Each member has a vote. Decisions are made by a majority of the members present and voting, and the Governor has a second or casting vote in a tie. The legislation requires at least four meetings a year. Published meeting calendars help readers distinguish a scheduled review from an additional meeting called in response to developments.
+
+A unanimous rate decision can disguise differences of opinion. One member might support holding the rate because domestic demand is weak while another is worried that prices will rise again if policy is relaxed too soon. The minutes include individual statements explaining how each member arrived at a decision. Read the resolution for the action taken and the statements for the range of risks that might matter at the next meeting.
+
+## What the committee is trying to achieve
+The statutory framework gives monetary policy the primary objective of maintaining price stability while keeping growth in mind. Under Section 45ZA, the Central Government determines the inflation target in consultation with the RBI once every five years and notifies it in the Official Gazette. Look up the notification covering the period under discussion for the applicable target and tolerance limits.
+
+The measure used for the target is consumer price inflation. A family that spends much more than average on food, rent or medicine can experience a different rise in costs. A lower inflation reading usually means prices are rising more slowly. It does not necessarily mean the family can buy last year’s groceries for last year’s bill.
+
+A poor harvest can raise vegetable prices even if credit conditions are tight. A higher interest rate cannot produce tomatoes. The committee has to judge whether a shock is likely to pass or whether it will influence wages, other prices and expectations for a longer period. A decision can depend on the expected path of inflation several quarters ahead because spending and financing respond with a delay.
+
+There is also a statutory accountability mechanism for failure to meet the target as defined by the notified rules. Section 45ZN provides for a report to the government explaining the reasons, remedial action and the estimated time needed to return to target. A single high monthly print by itself is insufficient to establish that the formal failure condition has been met.
+
+## Follow the signal through money markets
+Banks settle payments with one another every day. Some finish with funds to lend while others need to borrow. An important indicator in the RBI’s operating framework is the weighted average call rate, an overnight unsecured interbank money market rate. Its relationship to the policy rate gives a better indication of immediate transmission than the rate advertised on a long-term deposit.
+
+The RBI uses facilities that absorb surplus funds and provide liquidity, as well as operations of different maturities. When liquidity is plentiful, overnight borrowing can become cheaper even without a vote to cut the repo rate. When tax payments draw money out of bank accounts, funding conditions may tighten temporarily. The RBI may respond to these changes through liquidity operations.
+
+This is why an announcement about injecting funds into the banking system should be read alongside the monetary policy resolution. An operation aimed at keeping overnight rates near an existing policy rate can involve a large sum. Its size alone tells you little about whether the committee changed its assessment of inflation.
+
+## Calculate the possible effect on a floating rate
+Assume a bank loan is contractually linked to the repo rate plus a spread of 2.5 percentage points. At an illustrative repo rate of 6 per cent, the loan rate would be 8.5 per cent. A reduction of 25 basis points takes the benchmark to 5.75 per cent and, with the spread unchanged, the loan rate to 8.25 per cent at reset. One basis point equals one hundredth of a percentage point.
+
+On an outstanding principal of ₹20 lakh, a quarter of a percentage point amounts to roughly ₹5,000 of annual interest if the balance stays constant. An amortising loan has a changing balance. The actual saving depends on the repayment schedule, the reset date, any permitted changes to the spread and whether the lender adjusts the monthly payment, the remaining term or both.
+
+For a useful comparison, request the repayment schedules immediately before and after the reset. Check the outstanding principal on both. An extra repayment between statements could otherwise be mistaken for a benefit from the policy change.
+
+Another borrower may have a loan linked to a bank’s marginal cost of funds based lending rate, an older benchmark or a fixed-rate agreement. Each responds differently. Deposit customers may retain an agreed rate until maturity even if the bank immediately revises the terms offered on new deposits. Transmission across the economy can therefore continue for months after a single meeting.
+
+## Read the forecast as a conditional estimate
+An RBI resolution typically sets out growth and inflation projections alongside assumptions and risks. Compare the forecast for the same quarter across two successive statements. A change in the full-year average can reflect a surprise in a quarter already completed, even when the projection for the next quarter barely moves.
+
+Look for assumptions about rainfall, commodity prices, global demand and domestic capacity. A forecast based on normal weather may need revision if crops are damaged. Members may agree on the central estimate and disagree on which side presents the greater risk. Pay attention to whether a member’s vote concerned the rate, the policy stance or a separate part of the resolution.
+
+To reconstruct what happened to the two neighbours, save the dated resolution from the RBI, check the published benchmark series and compare each loan’s reset clause with the bank’s notice. If the notice changes the spread as well as the benchmark, ask for the two changes to be shown separately. That simple reconciliation connects the national policy decision to a household bill without assuming that the committee directly sets the interest terms of every contract.

@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from app.seo_indexing import SITE_ORIGIN
 from scripts.browser_audit import fixture_server
 from scripts.chart_export_checks import chart_export
 
@@ -26,7 +27,7 @@ def run(base,output):
   assert urlsplit(page.url).path=='/data/'
   assert page.locator('.data-desk .data-bar').count()==18
   assert page.locator('.data-desk .data-index strong').all_text_contents()==expected_values
-  assert page.locator('link[rel=canonical]').get_attribute('href')=='https://www.politicshub.in/data/'
+  assert page.locator('link[rel=canonical]').get_attribute('href')==SITE_ORIGIN+'/data/'
   for index,data in enumerate(datasets):
    chart_export(page,page.locator('.article-data').nth(index),[data['title'],data['source']['url'],data['source']['data_url'],data['source']['license'],data['source']['license_url'],data['source']['updated_on'],data['source']['retrieved_on'],data['note']],output/f'indicator-{index}.svg')
    with page.expect_download() as event:page.locator('.article-data a[download]').nth(index).click()

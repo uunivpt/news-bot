@@ -1,0 +1,59 @@
+How does a candidate get onto an Indian election ballot?
+Elections | vote | eci acts constitution
+A nomination has to be delivered in the prescribed form, scrutinised and retained through the withdrawal deadline. A party announcement alone does not put a name on the ballot.
+
+## Three different lists of candidates
+
+A political party announces its candidate for a Lok Sabha seat. Two days later newspapers report that a different person has filed papers for the same party in the same seat. By election day only one appears beside the party's reserved symbol. These reports can fit together perfectly once the stages of nomination are separated.
+
+The first list may be a political announcement. The second reflects nomination papers received by the returning officer. The third is the official list of contesting candidates after scrutiny and withdrawals. Each stage answers a different question about the field. Even the number of nomination papers received can be much larger than the number of individuals who filed.
+
+The Representation of the People Act, 1951 governs the core process. The Conduct of Elections Rules, 1961 specify forms and procedures. For the dates, place and authority in a particular constituency, look at the election notification and public notice issued by the returning officer. The calendar for a different phase of the same general election may be quite different.
+
+## Eligibility comes before party selection
+
+Articles 84 and 173 of the Constitution set out qualifications for Parliament and state legislatures. For the Lok Sabha and a state legislative assembly the minimum age is twenty-five. Citizenship, the prescribed oath or affirmation, electoral registration and other statutory qualifications also matter. A candidate's age qualification is assessed with reference to the applicable legal date, so a birthday near scrutiny deserves careful checking.
+
+For an ordinary Lok Sabha seat a person can generally qualify as an elector in a parliamentary constituency elsewhere in India, subject to the statutory conditions and special cases. For an ordinary assembly seat the relevant electoral qualification generally requires enrolment in an assembly constituency of that state. A candidate can therefore be legally eligible even when a rival describes them as an outsider to the particular seat.
+
+Additional qualifications apply to seats reserved for Scheduled Castes or Scheduled Tribes. Legal disqualifications may arise from specified convictions, certain public offices or other circumstances. An allegation in a campaign speech is only a starting point for checking whether a statutory provision applies. The relevant court order, its status and the exact ground of disqualification are often decisive.
+
+## What has to reach the returning officer
+
+Under Section 33 a nomination paper must be presented to the returning officer or the authorised receiving officer at the specified place, by the candidate or a proposer, within the prescribed period. The usual statutory filing window runs from eleven in the morning to three in the afternoon on eligible days, excluding public holidays. Completing information online does not by itself satisfy a requirement for formal presentation.
+
+Form 2A is used for a Lok Sabha contest and Form 2B for a legislative assembly contest. Details identify the candidate and proposers through the electoral roll. A candidate enrolled elsewhere may have to supply the relevant roll extract or a certified copy within the permitted time. A mismatch in an old part number can become important if the officer cannot establish the identity of the elector.
+
+A candidate properly set up by a recognised political party for the seat generally needs one proposer who is an elector of that constituency. An independent or a candidate without that recognised party status needs ten such proposers. Registration of a party with the Election Commission and recognition for this purpose are different matters. A newly registered organisation should check its status before assuming one signature will suffice.
+
+Proposing a candidate has no effect on the secrecy of the proposer's ballot. The signature supports placing a nomination before the election authority. It cannot bind the elector to support the candidate when voting takes place.
+
+## Why parties sometimes file more than one name
+
+Recognised parties communicate authorisation under the Election Symbols (Reservation and Allotment) Order, 1968. Forms A and B help establish who may speak for a party and which candidate the party has set up. The correct signatory, recipient and delivery deadline matter. A party can also identify a substitute under the applicable arrangements.
+
+If authorisation is missing or ineffective, a prospective candidate may lose the benefit of recognised party status. A nomination relying on just one proposer can then face a more fundamental problem. The officer must determine whether the papers meet the requirements that actually apply to the person. An endorsement posted by the party on social media cannot repair every defect after the deadline.
+
+A candidate may present up to four nomination papers for the same constituency. Additional papers can provide protection against a problem with one set of particulars or proposers. The law allows only one required deposit for that candidate in that constituency. A separate statutory limit generally permits a person to contest no more than two constituencies at a general election to the same relevant House. Four sets of papers in one seat do not mean four seats contested.
+
+## The deposit and the disclosure affidavit
+
+Section 34 provides for the election deposit. The usual amounts under the Act are ₹25,000 for the Lok Sabha and ₹10,000 for an assembly election, with half the corresponding amount for a candidate belonging to a Scheduled Caste or Scheduled Tribe. The concession concerns the candidate's status and can apply in an unreserved seat. For any particular contest, verify the operative amount and payment procedure in the election instructions.
+
+A deposit is different from a campaign spending allowance or a filing fee retained in every case. Section 158 governs its return or forfeiture. In an ordinary single-member contest an unsuccessful candidate polling no more than one-sixth of the relevant valid votes faces forfeiture. A candidate who wins keeps the entitlement to return even in an unusually fragmented field.
+
+Candidates must also file the prescribed disclosure affidavit, commonly known as Form 26. It covers matters including criminal cases within specified categories, assets, liabilities and educational qualifications. Election officials publish disclosures for voter inspection. Receipt of an affidavit does not establish that every statement in it has been independently audited.
+
+## Which defects can stop a nomination?
+
+At scrutiny under Section 36, the returning officer examines the papers and deals with objections. Candidates and the other persons permitted by law can attend. Questions may concern qualifications, required signatures, the deposit or compliance with nomination requirements. The officer can conduct a summary inquiry and must record reasons for rejection.
+
+The law expressly protects nominations against rejection for a defect that is not substantial. A minor spelling variation that leaves the person's identity clear can be quite different from the absence of the required number of eligible proposers. There are procedures for dealing with objections and for allowing a response in appropriate circumstances. They do not create an unlimited opportunity to rebuild a deficient nomination after time expires.
+
+When reporting a rejection, identify which paper was rejected and whether the same person has another valid nomination. Obtain the officer’s reason before attributing a political motive or announcing that the candidate has left the race.
+
+## When the ballot becomes clear
+
+After scrutiny a validly nominated candidate may withdraw by giving the prescribed notice within the statutory time. The returning officer verifies the notice. A public statement asking supporters to vote for an ally after withdrawals close can leave the speaker's own name and symbol on the ballot.
+
+The final list for an ordinary parliamentary or assembly contest appears in Form 7A. It identifies the contestants and their allotted symbols. If only one duly nominated candidate remains for a single seat after the relevant stages, the law provides for an uncontested return. If several remain, voters make the choice. That official list is the right document for checking a sample ballot, preparing a constituency comparison or resolving a dispute over who actually entered the contest.

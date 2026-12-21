@@ -1,0 +1,57 @@
+How does the constitutional right to privacy work in India?
+Fundamental rights | court | constitution court acts
+Privacy protects bodily integrity, personal choices and control over information. When a public authority interferes with privacy, its legal powers, purpose, methods and safeguards all require examination.
+
+## The difference between verifying a claim and publishing a file
+
+A district offers a transport allowance to students who live far from school. To verify eligibility, officials ask families for proof of residence. A month later, a spreadsheet appears on a public website listing students’ names, home addresses, dates of birth and bank details. A parent accepts the need to verify distance but objects to the publication. Has the family already given up its privacy by applying?
+
+The application and the public spreadsheet are different uses of information. Knowing where a student lives can help decide whether the journey qualifies for an allowance. Publishing the student’s bank account number appears to serve a different purpose, if it serves one at all. A constitutional analysis should identify what information was collected, who could see it, what it was used for and what authority supported each step.
+
+This distinction matters well beyond one benefit scheme. A hospital needs a patient’s history to plan treatment. A local authority may need figures about disease patterns to organise services. A public dashboard can provide useful information without identifying individual patients. The privacy question changes each time information moves between these settings.
+
+## What the Supreme Court recognised in 2017
+
+In Justice K S Puttaswamy (Retd) v Union of India, a nine-judge bench of the Supreme Court held in 2017 that privacy is constitutionally protected. The Court located the right within life and personal liberty under Article 21 and the freedoms guaranteed by Part III of the Constitution. The judges delivered several opinions explaining how privacy relates to dignity, freedom and the ability to make decisions about one’s life.
+
+The judgment resolved an important preliminary question that had arisen during litigation over Aadhaar. The detailed constitutional challenges to that particular programme were considered separately. A quotation from the 2017 ruling recognising privacy cannot on its own establish whether a particular identification requirement survived later judicial scrutiny.
+
+The Court also addressed earlier decisions, including M P Sharma and Kharak Singh, to the extent they had been read as denying constitutional protection to privacy. For readers following a legal controversy, the size of the bench and the specific issue it decided matter. An older statement about privacy must be read in the light of the later ruling and the context in which it arose.
+
+## Why privacy extends beyond a locked room
+
+Bodily privacy concerns control over physical intrusion and personal integrity. A compulsory medical examination can raise questions about the authority requiring it, the circumstances under which it can be conducted and who may receive the result. The fact that the examination takes place in a professional setting does not dispose of those questions.
+
+Decisional privacy concerns choices central to personal life. Family relationships, intimate associations and reproductive decisions are among the areas in which constitutional courts have considered autonomy and dignity. These cases show why a right conceived only as secrecy would be too narrow. A decision can be publicly known and still be one that a person is entitled to make without unjustified coercion.
+
+Informational privacy concerns what others can learn, infer and do with details about a person. A daily bus route may seem unremarkable. Combine months of journeys with appointment times and a list of clinics and the pattern may reveal sensitive information about someone’s health. The privacy impact of linking datasets can exceed the impact of holding each separately.
+
+Even in a public place, the scale and duration of observation matter. A passer-by recognising someone outside a building differs from an authority retaining a searchable history of everyone who visited that building for years. The analysis should describe the actual capability created by the system.
+
+## What makes an interference justifiable?
+
+Privacy is a qualified right. The reasoning in Puttaswamy and subsequent decisions requires attention to legality, a legitimate state aim and proportionality. Safeguards against misuse are important to that evaluation. The precise formulation can depend on the measure and the other rights involved.
+
+Legality asks which law permits the interference and whether the official acted within it. In the transport scheme, a provision authorising verification of eligibility may say nothing about making personal financial details available for download. Locate the governing law and relevant rules. A technical option in the software cannot supply a missing legal power.
+
+A legitimate aim must be identified with enough precision to evaluate the measure. Preventing payments to fictitious applicants is a concrete objective. Next ask whether publishing each field actually advances that objective. Making aggregate expenditure visible may support accountability while publishing dates of birth adds little to the audit.
+
+The necessity inquiry looks at practical alternatives. Could an authorised auditor inspect the detailed records while the public receives totals by school? Could applicants use a private reference number to check their own status? Compare the effectiveness of each option and the burdens it imposes. The final balance should consider both the public benefit and the seriousness of the intrusion, including the risks to children.
+
+## Why the design of a database can matter in court
+
+A policy statement may promise confidentiality while the application allows every employee in a district to view all records. A useful investigation examines who has access, whether access is logged, how mistakes can be corrected and when old records are deleted. Each safeguard changes the real risk associated with the system.
+
+Suppose a school corrects a student’s address but an older copy persists in a separate payment database. The student may continue to lose the allowance despite the correction. A record of which systems receive updates is relevant to both accuracy and accountability. A privacy dispute can therefore concern the power to challenge a mistaken inference as much as the disclosure of a secret.
+
+Removing names from a table may leave individuals identifiable. A village with a single student in a rare category, for example, can be easy to recognise from a combination of age, school and route. Reporting broader ranges or combining small groups may protect identity while still allowing scrutiny of the programme.
+
+## How statutory rights and public accountability fit together
+
+The Digital Personal Data Protection Act, 2023 provides a statutory framework for digital personal data. For any particular dispute, check the commencement notifications, applicable rules, exemptions and the dates of the processing involved. Parts of a statute can operate on different timetables. Constitutional review of state action and a statutory complaint about the handling of personal data involve different questions and potentially different forums.
+
+A private company’s conduct may engage contractual duties, data legislation or sector-specific rules. Identify who decided the purposes of processing and whether a public authority directed the action. A government department hiring a software vendor raises a different legal relationship from two private parties entering a consumer agreement.
+
+Transparency law can also become relevant. An applicant investigating the transport allowance might request the eligibility criteria, total payments, audit findings and the number of rejected applications. The Right to Information Act includes provisions on exemptions and on supplying separable portions of a record. Consult the wording in force when the request is decided. Public oversight can often proceed without releasing sensitive details about individual students.
+
+For the parent who discovers the spreadsheet, a useful report can identify the department, publication date, categories of exposed information and the official channel used to seek removal. Avoid forwarding the file to neighbours or posting screenshots of other children’s records. A request for restricted access, an explanation of the disclosure and a plan to prevent recurrence can address the problem without creating another copy of it.

@@ -1,0 +1,51 @@
+How do you find out what a court judgment actually decided?
+Judiciary | court | court constitution acts
+Start with the case number and final directions, then read the reasons in their procedural setting. A judgment can set aside a decision, return a matter for a fresh hearing or grant only part of what a party sought.
+
+## A headline about a demolished house
+A family challenges a municipal order to demolish part of its house. On the morning of the hearing a news alert says the High Court has questioned the municipal corporation. By evening another says the family has won. A neighbour wants to know whether the judgment has made similar extensions to nearby houses lawful.
+
+All three readers need the signed decision. The judges might have found a defect in the notice, set aside the demolition order and given the corporation liberty to start fresh proceedings. The family would have secured real relief. The legality of the extension might still be open. A question asked during oral argument would give a poor account of either outcome.
+
+A useful reading method makes two passes through the document. On the first pass identify who asked for what and what each person must now do. On the second, reconstruct why the court reached that result and which questions it deliberately left undecided. Keeping these two tasks separate makes a long decision much easier to navigate.
+
+## Identify the exact proceeding
+The first page usually contains the court, case type, number, year, parties and names of the judges. A party may be described as petitioner, appellant, applicant or respondent. Those words indicate the person’s role at this stage. A defendant who loses at trial may become the appellant in the next court. Never infer who brought the original claim from the order of names in the latest appeal.
+
+Check the dates of reservation and pronouncement if both appear. When a court reserves judgment, the arguments may have finished weeks before the result is delivered. The website upload date can be later still. If a deadline depends on the date of receipt, service or supply of a certified copy, further information beyond the first page may be necessary.
+
+Use the court’s official judgments or orders service to check the document against the case number. Keep the neutral citation if one appears. A citation gives a stable way of identifying a decision even when different publishers paginate it differently. A news story or a lawyer’s summary can help locate a ruling, but an editorial headnote may compress a qualification that matters in your case.
+
+Look for connected matters on the cover. A common judgment may dispose of a batch involving dozens of households. Individual petition numbers in an annexure or the concluding paragraphs may receive different directions. Check the particular number before assuming the outcome for the first named petitioner applies to everyone.
+
+## Start with the operative paragraphs
+Read the last few pages for directions. If the decision ends with several signatures, separate opinions or annexures, look for a common order or a short record of the result as well. Words such as “allowed”, “dismissed”, “disposed of”, “remanded” and “in terms of” are useful signposts. Their full meaning comes from the surrounding directions.
+
+An appeal allowed in part might reduce the compensation payable while leaving a finding of liability intact. A petition disposed of with a direction to consider a representation might require an official to decide the application without promising any particular result. A matter remanded to an earlier authority returns there for further proceedings, subject to the limits set by the appellate court.
+
+Pay special attention to directions incorporating other paragraphs by reference. If the final line says the petition is allowed in terms of prayer clause (b), you need the text of that prayer. It may be reproduced near the beginning of the judgment. Where it is available only in the pleadings, a responsible account should acknowledge the gap until the actual wording is obtained.
+
+For the family facing demolition, write down whether the notice, the final order or both were quashed. Check whether the court required fresh notice, reserved the corporation’s powers or ordered temporary protection for a specified period. Each possibility changes what the family can expect tomorrow morning.
+
+## Sort allegations, evidence and findings
+The opening narrative may summarise assertions from competing pleadings. Phrases such as “according to the petitioners” and “learned counsel submitted” flag material attributed to one side. A later passage beginning “we find” may be the first place where the court resolves that disagreement. Judicial writing varies, so use these expressions as clues rather than automatic labels.
+
+Suppose the petition says an official inspected the property without warning. The corporation maintains that its officer served a written notice and produces a photograph. The court may accept the photograph as proof of an inspection while declining to decide whether the building itself violated a setback requirement. Treating every detail mentioned in the factual history as an established finding would misrepresent the case.
+
+Lengthy extracts from older cases introduce another voice. Look for quotation marks, indented paragraphs and phrases introducing a previous decision. A paragraph reproduced from an earlier ruling may itself quote contested arguments. Locate the present bench’s explanation of why that material matters before attaching a statement to the judges who signed the new judgment.
+
+## Read the legal questions in order
+Find the section identifying issues for determination. Some judgments list numbered questions. Others develop the issues as the reasoning proceeds. Match each one to the statutory provision or constitutional power the court applies. Check the version of the law relevant to the dispute. A current online consolidation can contain an amendment made after the property inspection or the supposed breach.
+
+A preliminary issue can make further inquiry unnecessary. A court may conclude that a statutory appeal is available, that the proceeding was brought too late or that the deciding authority lacked jurisdiction. Read for expressions such as “we leave this question open” or “without expressing any opinion on the merits”. Those words define the boundary of what readers can responsibly claim.
+
+If several judges wrote opinions, count the judges agreeing with each conclusion. One opinion can agree on the result and disagree about a constitutional question. The length of the text and the seniority of its author do not determine which position commanded a majority. A final order recording the bench’s combined directions can be particularly valuable in such cases.
+
+## Record the next step before sharing the result
+Return to the official case history. There may be a corrected version, an order extending time, a clarification or a later proceeding in a higher court. The filing of an appeal does not by itself tell you whether the original directions have been stayed. Verify the text of any subsequent order and record the date through which you have checked the case.
+
+Imagine the final directions require the corporation to hear the family within four weeks of receiving a copy and prohibit demolition until a fresh reasoned decision is communicated. The clock depends on receipt. The protection depends on communication of a later decision. A headline promising the house permanent protection would miss both conditions.
+
+A costs order deserves its own line. A direction that each side bear its own costs concerns litigation expenses. It says nothing by itself about liability for damages, a municipal penalty or the cost of removing unauthorised work. Look separately for any direction addressing those payments.
+
+A clear summary might say that the High Court cancelled the existing demolition order because the family had no effective opportunity to respond, directed a fresh hearing and left the legality of construction undecided. Add the case identifier and the paragraphs containing the directions. If the corporation later issues a fresh order, readers can understand why the issue has returned without assuming that anyone ignored the earlier judgment.

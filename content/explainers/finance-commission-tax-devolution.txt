@@ -1,0 +1,47 @@
+How does the Finance Commission decide what states receive?
+Public finance | house | finance constitution budget
+The Finance Commission recommends a share of eligible Union taxes for all states together and a formula for dividing that share among them. Grants follow a separate route.
+
+## Two decisions behind one transfer
+Imagine two finance ministers discussing a new recommendation. One welcomes the share of Union taxes that will go to states. The other complains that her state will receive a smaller percentage than before. Neither has necessarily misread the report. They may be talking about different stages in a calculation that determines a large part of the resources available for state budgets.
+
+The first stage is called vertical devolution. It asks how the divisible pool of Union taxes should be shared between the Union and the states collectively. The second stage, horizontal devolution, allocates the states’ share among individual states. Keeping these decisions separate is the easiest way to follow a debate about whether a particular state gained or lost.
+
+There is a practical reason for having a sharing system. Different levels of government have different powers to raise revenue and different responsibilities to provide services. A state with a relatively small taxable economy may face the cost of running schools, clinics and roads across a large area. Another may collect more of its own revenue but face expensive urban infrastructure needs. The Constitution provides a mechanism for examining such imbalances periodically.
+
+## Who prepares the recommendation
+Article 280 requires the President to constitute a Finance Commission every fifth year or earlier if necessary. It has a chairperson and four other members. Its constitutional tasks include recommending the distribution of shareable taxes and principles governing grants in aid. It also recommends measures to augment a state’s Consolidated Fund to supplement resources for panchayats and municipalities, based on the recommendations of the State Finance Commission.
+
+The terms of reference help explain what a particular commission was asked to study. A commission may invite submissions from Union ministries and state governments, examine revenue and expenditure projections and describe the data limitations it faced. A state’s memorandum can be a valuable account of its priorities. To find the eventual recommendation, read the commission’s report itself.
+
+Article 281 requires the President to lay the recommendations before both Houses of Parliament with an explanatory memorandum on the action taken. That second document matters. A recommendation may be accepted, modified in implementation or left for further consideration. Check the award period as well. An older commission’s formula can explain an earlier transfer while providing a poor guide to the next financial year.
+
+## Establish which taxes enter the pool
+The gross tax revenue figure on the first pages of the Union Budget is an attractive starting point for a quick calculation. It can also give a misleading answer. Article 270 describes taxes to be distributed and exceptions to that arrangement. Among the exclusions are Union surcharges under Article 271 and cesses levied by Parliament for specific purposes. Taxes subject to distinct constitutional arrangements require separate treatment.
+
+Article 279 defines net proceeds with reference to the cost of collection and gives the Comptroller and Auditor General a certification role. In practice, readers should look for the official calculation of the shareable base. Simply multiplying all gross tax collections by the recommended percentage can overstate the funds due to states. A rise in collections from a source outside the pool can lift total revenue without increasing the pool by the same amount.
+
+Consider deliberately simplified numbers. Gross receipts from the taxes in an example are ₹30 lakh crore. Assume that after applying all the relevant exclusions and adjustments, net proceeds available for sharing total ₹25 lakh crore. If the recommended and implemented state share were 40 per cent, the states would divide ₹10 lakh crore. Applying 40 per cent to the original ₹30 lakh crore would give an answer ₹2 lakh crore too high. These numbers illustrate the calculation and do not describe an actual award.
+
+## Understand the weights in the formula
+Horizontal devolution normally combines several criteria. Past reports have used measures such as population, area, income distance, forest cover, demographic performance and tax effort. Which measures count, their definitions and their weights are choices made for a particular award. They can change when a commission revisits the balance between need, cost and incentives.
+
+Income distance broadly captures how far a state’s per capita income lies below a benchmark. A larger gap can indicate less capacity to raise money from the same rate of taxation. Read the methodology for the income years, benchmark and population adjustment. A newspaper ranking of states by this year’s income cannot reproduce a formula based on averages for earlier years.
+
+Suppose a formula gave a 20 per cent weight to one criterion and a state received 6 per cent of the allocation under that criterion. Its contribution to the state’s overall horizontal share would be 1.2 percentage points. Repeat the calculation for the other criteria and add the contributions. A weight of 20 per cent does not mean that any one state gets a fifth of the money.
+
+If the resulting state share is 5 per cent of the ₹10 lakh crore states’ pool in our example, the state receives ₹50,000 crore. That is 2 per cent of the original ₹25 lakh crore divisible pool. Stating the denominator each time prevents confusion between the three percentages in this example.
+
+## Why a smaller share can bring more money
+Move the example forward one year. The states’ collective pool rises to ₹12 lakh crore while the state’s horizontal share falls to 4.5 per cent. Its allocation now comes to ₹54,000 crore. The percentage has fallen by half a percentage point while the nominal amount has increased by ₹4,000 crore.
+
+Someone asking how much the change in formula cost the state is posing a different question. At the old 5 per cent share of the new pool, it would have received ₹60,000 crore. Compared with that hypothetical outcome the new formula yields ₹6,000 crore less. Compared with last year’s receipt it yields more. Those comparisons can coexist, but only the first requires assuming that the old formula would otherwise have continued.
+
+A third comparison concerns purchasing power. Salaries, construction costs and the number of people using services may all have changed. To assess what state departments can provide, look at expenditure needs and real resources per resident alongside the transfer in current rupees.
+
+## Trace a recommendation into a state budget
+Find the tables of state shares in the relevant commission report and read the explanatory memorandum. Then locate the state-wise distribution of Union taxes and duties in the Union Budget’s receipts documents. Match the financial year with the state budget’s revenue receipts under share of central taxes. Estimates drawn up weeks apart may be based on different assumptions about Union collections.
+
+Grants need their own reconciliation. Some are tied to a purpose, some depend on conditions and some address a projected revenue gap. Transfers under centrally sponsored schemes have their own programme rules and funding arrangements. Combining all of these under a single heading can obscure whether a change arose from the tax formula, eligibility for a grant or the pace of a project.
+
+For a completed year, use actual receipts in the state Finance Accounts and check for adjustments relating to previous years. Monthly releases can be advanced or grouped, so one unusually large instalment does not establish an increase in the annual share. A reliable comparison records the award period, the pool, the state’s percentage, grants shown separately and the year in which funds reached the accounts. With those five items, even a heated dispute over fiscal federalism becomes a calculation readers can examine.

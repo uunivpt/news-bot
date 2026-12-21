@@ -1,0 +1,63 @@
+What does freedom of speech protect in India?
+Fundamental rights | court | constitution court acts
+Article 19 protects citizens’ speech and expression. A state restriction must have legal authority, fit a ground in Article 19(2) and meet the constitutional test of reasonableness.
+
+## A critical cartoon, a complaint and three decisions
+
+A newspaper publishes a cartoon questioning the cost of a public project. A minister objects. The editor receives a legal notice from a contractor, and a social media company removes a copy of the cartoon. Are these all examples of the government limiting freedom of speech?
+
+The minister may be expressing a competing view. A contractor may be asserting a private legal claim. The company may be enforcing its own rules or complying with an official direction. Before deciding what constitutional question arises, find out who took which action, what effect it had and what legal power was invoked.
+
+Article 19(1)(a) guarantees all citizens the right to freedom of speech and expression. Article 19(2) sets out the conditions under which the State can place reasonable restrictions on that right. The relationship between those provisions explains why the fact that someone is offended, inconvenienced or embarrassed cannot by itself settle what the government may do.
+
+## Expression takes many forms
+
+A speech at a public meeting is an obvious example. Writing, drawings, films, photographs and symbolic acts can communicate ideas as well. The Supreme Court has also recognised the significance of receiving information and circulating publications. A restriction that makes it impossible to distribute a newspaper can affect expression even if the authorities never change a line of its editorial.
+
+Freedom of the press is protected through the constitutional guarantee of expression. The text contains no separate general exemption for journalists from laws that otherwise apply. In Bennett Coleman v Union of India, the Supreme Court considered the impact of newsprint controls on newspapers’ ability to publish and grow. The practical effect of an ostensibly economic regulation mattered to the freedom being exercised.
+
+Expression can also involve silence. In Bijoe Emmanuel, schoolchildren stood respectfully during the National Anthem while declining to sing for reasons of conscience. The Court considered their freedoms of expression and religion. The circumstances mattered, including the difference between quiet refusal to participate and active disruption of other people’s participation.
+
+## The grounds Parliament cannot freely expand
+
+Article 19(2) names the sovereignty and integrity of India, the security of the State, friendly relations with foreign States, public order, decency or morality, contempt of court, defamation and incitement to an offence. The grounds have developed through constitutional amendments. A current copy of the provision is important when reading older judgments.
+
+Each ground does distinct work. Security of the State concerns especially serious threats. Public order concerns disturbances affecting the community in a relevant way. A disagreement between two individuals may raise a private claim without putting public order at risk. Defamation addresses harm to reputation, while contempt of court concerns the administration and authority of justice under its governing legal rules.
+
+A government cannot simply add a new ground called avoiding embarrassment or protecting administrative convenience by passing an ordinary law. It must be possible to relate a restriction to a constitutionally permitted ground. The Supreme Court addressed the limits of adding restrictions in Kaushal Kishor v State of Uttar Pradesh.
+
+Even within those categories, a label is only the beginning. If officials invoke public order to stop publication of the cartoon, the nature of the anticipated disturbance and its connection to publication require examination. A vague assertion that somebody somewhere might object gives little information about the actual risk.
+
+## How reasonableness works in practice
+
+A restriction needs authority in law. An administrative order should be traceable to a valid legal provision and issued within the limits of that provision. Check whether the provision requires written reasons, a hearing, a time limit or review by another authority. These safeguards can be central to the constitutionality of the arrangement.
+
+Courts examining proportionality may ask whether a measure pursues a legitimate objective, whether it can advance that objective, whether a less restrictive effective alternative exists and how the harm to rights compares with the benefit sought. The precise application of these principles depends on the law and setting.
+
+Imagine an authority concerned that one passage in a large publication reveals information that lawfully requires protection. An order preventing circulation of every edition indefinitely has a far broader effect than a carefully confined direction addressing the particular material. The government would need to justify the reach of the measure as well as the concern that prompted it.
+
+Reasonableness also has a practical dimension. A publisher unable to obtain a copy of the order may struggle to understand what is prohibited or seek review. The duration of a restriction matters greatly when the subject is an election, a public consultation or another event that will be over by the time the restriction ends.
+
+## Discussion, advocacy and incitement online
+
+In Shreya Singhal v Union of India in 2015, the Supreme Court struck down Section 66A of the Information Technology Act, 2000. The provision used broad language about online communications. The Court considered vagueness, overbreadth and the risk that citizens would avoid lawful discussion for fear of prosecution.
+
+The judgment drew a distinction between discussion, advocacy and incitement when examining restrictions related to public order. A person may discuss an unpopular idea or argue passionately for a change in law. The legal significance of words urging the commission of an offence can be different. Context, intention where required by the relevant law, audience and the connection to the alleged harm all matter.
+
+The decision also dealt separately with other provisions of the Information Technology Act, including the blocking framework under Section 69A. It did not remove every power to restrict online content. A report about a disputed internet post should identify the section actually invoked and the current status of that provision.
+
+## Criticism, factual allegations and reputation
+
+The cartoon may exaggerate for effect. An accompanying article might make a precise claim that a named contractor submitted a false invoice. Those communications call for different editorial checks. Political criticism and satire depend heavily on context, while an allegation about a particular transaction can often be compared with identifiable records.
+
+Defamation appears expressly in Article 19(2). India recognises civil claims and has a criminal defamation provision in Section 356 of the Bharatiya Nyaya Sanhita, 2023. The ingredients, exceptions and remedies vary across these routes. In the criminal provision, for example, the exception concerning truth also refers to public good. A general slogan about truth provides an incomplete account of the law.
+
+Receiving a notice establishes that someone has made a demand. It does not establish that a court has found the publication defamatory. A responsible news account should distinguish the allegation, the publisher’s response, any interim direction and the final finding. Corrections to verifiable errors can be important independently of the eventual legal outcome.
+
+## What to look for when a post disappears
+
+A missing post might reflect a decision by its author, the application of platform terms, a geographic restriction or compliance with a court or government direction. The explanation displayed to one reader may be incomplete. Look for the platform notice, any publicly available order and an account from the person who published the material.
+
+Private platforms operate within statutory and contractual frameworks that can provide grievance procedures. Constitutional questions involving private actors have also received judicial attention. A platform moderation dispute requires more than assuming every removal is an official censorship order. Identifying a specific state direction can change the analysis substantially.
+
+For the newspaper, a careful account would preserve the original cartoon and context, report the minister’s objection accurately, explain what the contractor alleged and identify the stated basis for removal. It would reserve conclusions about legality for evidence that actually supports them. That discipline protects room for vigorous criticism while taking identifiable legal harms seriously.

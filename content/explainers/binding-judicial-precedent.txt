@@ -1,0 +1,49 @@
+When must an Indian court follow an earlier judgment?
+Judiciary | court | constitution court acts
+Article 141 binds courts across India to the law declared by the Supreme Court. Applying that law to another dispute depends on the issue decided, the material facts and what later judgments have done with the ruling.
+
+## Two shopkeepers and one deadline
+Imagine that a municipal licensing rule gives shopkeepers thirty days to challenge the cancellation of a permit. The authority must communicate its decision in writing. One shopkeeper receives the letter a fortnight after the authority signs it. A court holds that time runs from communication of the decision. A second shopkeeper hears about the judgment and concludes that everyone now has an extra fortnight to appeal.
+
+There are two problems with that conclusion. The first shopkeeper gained fourteen days because the letter happened to take that long to arrive. The legal principle concerns the event that starts the clock. If the second shopkeeper received the decision on the day it was signed, the same rule could produce a very different deadline.
+
+There is also a question about who decided the first case. An order of the local trial court, a ruling by the High Court of another state and a declaration of law by the Supreme Court have different authority. A lawyer looking up a precedent needs to know both what the earlier court decided and where it sits in the judicial system.
+
+## What Article 141 makes binding
+Article 141 of the Constitution says that the law declared by the Supreme Court shall be binding on all courts within the territory of India. A trial judge in Kerala and a High Court bench in Rajasthan must both apply a relevant Supreme Court declaration of law. A judge who thinks another interpretation would work better cannot simply substitute that view.
+
+For High Courts, the territorial relationship matters. A decision of the Bombay High Court ordinarily binds subordinate courts within its jurisdiction. A court in a different High Court’s territory may find the reasoning convincing, particularly if its own High Court has yet to address the point. A conflicting decision of its own High Court or the Supreme Court changes what it can do.
+
+This helps explain why two regional reports on similar petitions might describe different outcomes before the Supreme Court resolves the conflict. First check whether the state legislation and local rules are identical. Two Acts with nearly the same title may define the disputed term differently. In that situation there may be no conflict in legal principle to resolve.
+
+## Isolate the reason that decided the case
+Lawyers call the legal basis necessary to a decision its ratio decidendi. Begin with the question the court had to answer. Identify the facts the judges treated as significant and the proposition they used to move from those facts to the outcome. Try stating that proposition in a sentence narrow enough to explain the actual decision.
+
+In the licensing example, the court might have interpreted the particular words “from communication of the order” in one municipal rule. Alternatively, it might have considered a wider question about whether a decision affecting rights can operate before the affected person knows of it. Those routes could deliver the same result for the first shopkeeper while carrying different implications for a statute drafted in other terms.
+
+Judgments often include additional observations, sometimes called obiter dicta. A judge may suggest that electronic service would prevent delays or invite the legislature to modernise a procedure. Careful observations from a senior court can carry considerable weight. Whether a passage declares law requires reading its purpose and context. A suggestion that the legislature change the rule is especially weak evidence that the change has already taken effect.
+
+Pay close attention to the author of a quoted proposition. A judgment may set out a party’s strongest submission at length and reject it three pages later. Search results that lead straight to a sentence can conceal this change of voice. Read at least the beginning and conclusion of the discussion around it.
+
+## Why the size of the bench matters
+A bench consists of the judges who hear a matter together. Within the Supreme Court a smaller bench follows a decision of a larger bench on the same point. A bench of equal strength that doubts an earlier decision should ordinarily seek consideration by a larger bench through the appropriate reference process. Similar principles of judicial discipline operate within High Courts.
+
+Suppose a three-judge bench settled the meaning of a provision in one case. Years later a two-judge bench considers a related dispute and uses language that seems broader. The later date alone does not give the two-judge decision priority. The reader should examine whether the later case applied the earlier rule to new facts, dealt with an amendment or considered a separate question.
+
+The Supreme Court discussed bench strength and the procedure for expressing doubt about an earlier ruling in Central Board of Dawoodi Bohra Community v State of Maharashtra. The practical lesson for a reader is to record the number of judges alongside the date and the relevant paragraphs. A short reference order expressing doubt about existing law also needs to be distinguished from a subsequent judgment answering the reference.
+
+## A majority for the outcome and a majority for the reason
+A bench of five judges may deliver several opinions. Three judges could agree that a particular order must be set aside, while only two of them think the entire enabling statute is invalid. The third might decide the case on a narrower procedural ground. A headline saying that three judges sided with the claimant would tell readers very little about the surviving law.
+
+List each disputed question and record how each judge answered it. Include judges who signed a colleague’s opinion without writing separately. Look for a common proposition supported by a majority on the relevant point. Article 145(5) addresses majority concurrence and allows a judge who disagrees to deliver a dissenting judgment or opinion.
+
+A dissent may draw attention to consequences or arguments that influence a future case. Its immediate role is to explain the disagreement. Where the reasons are fragmented, a subsequent authoritative judgment interpreting the earlier decision may provide a more reliable account of its reach than a single striking passage from the longest opinion.
+
+## Check whether the decision still governs
+A later court can distinguish a case by explaining why a material difference changes the answer. In our example the second shopkeeper might have refused delivery and the new dispute might turn on a provision deeming service complete after refusal. The original decision about delayed delivery could remain good law for the circumstances it addressed.
+
+Overruling goes further. A court with authority to reconsider the earlier proposition may hold that it was wrong. Reversal usually describes what an appellate court has done to the decision in the particular proceedings before it. A statute can also be amended to change the underlying rule. In each instance check the relevant dates and any direction about the treatment of existing cases.
+
+An unsuccessful attempt to appeal needs careful reading too. A brief order refusing special leave without reasons does not establish that the Supreme Court adopted every proposition in the judgment below. In Kunhayammed v State of Kerala the Court explained important distinctions between refusing leave and deciding an appeal after granting leave. The words and procedural stage of the order matter.
+
+For a final check, put the two licensing rules side by side, mark the event each identifies as the starting point and find the passage in the controlling judgment explaining that event. Then verify the history of the provision and the judgment up to the relevant date. This gives the second shopkeeper something far more useful than a borrowed number of days. It identifies the evidence of communication that may determine whether the appeal is in time.

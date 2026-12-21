@@ -1,0 +1,47 @@
+How do you check who won a government tender and why?
+Accountability | house | procurement expenditure cag rti
+Follow the tender ID from the original notice through amendments, technical evaluation, price comparison and award. The winning bid is only the beginning of the record of what taxpayers eventually paid.
+
+## Start with the right purchase
+A district hospital announces that it has selected a company to maintain its oxygen plant. A supplier says it offered to do the job for less. The hospital says the award followed the rules. Finding out what happened requires more than a screenshot of two prices. One offer might cover parts and emergency callouts while another covers labour during office hours. A quoted price has meaning only alongside the obligations it buys.
+
+Search the relevant procurement portal for the organisation, tender reference, publication date and location. The Central Public Procurement Portal is a useful starting point for many Union purchases. State departments may use their own systems. A purchase through the Government e Marketplace can have a different set of records. Identify the actual procuring entity, which might be a medical supplies corporation acting for several hospitals.
+
+Record both the portal’s tender ID and the department’s reference number. If the first invitation was cancelled and the work advertised again, the second exercise may have its own ID. Comparing the bids from one round with the award from another is a surprisingly easy way to produce a false allegation. Check the status of each invitation before downloading its documents.
+
+## Reconstruct the terms that bidders saw
+Begin with the notice inviting tender, then open the instructions to bidders, specifications, draft contract and bill of quantities. The notice summarises the work. The detailed documents specify what experience a company must demonstrate, how to quote, which costs to include and how the purchaser will deal with deviations. A standard condition may be modified by a special condition for this particular contract.
+
+Look for amendments called corrigenda and the published replies to questions raised at a pre-bid meeting. For the oxygen plant, a clarification might extend the time allowed for an engineer to reach the hospital from two hours to four. An amendment could also add a second plant or require a standby unit. Those changes can alter which suppliers are eligible and how they price the work.
+
+Make a short chronology with the publication date, each amendment, the final submission deadline and the scheduled opening. Save the version of the price schedule actually required at closing. If a bidder was disqualified for missing a document, the relevant question is whether that document was required under the final applicable terms and how the published rules treated the omission.
+
+## Understand why some prices never compete
+In a two-cover procurement, the purchaser usually examines eligibility and technical submissions before opening the financial bids of those who qualify. A firm can submit an attractive figure and fail to reach the financial comparison. The original count of bids received may therefore be much higher than the number of prices displayed at the end.
+
+Imagine a contract requiring proof of successful maintenance of a comparable plant for a specified period. One company submits a certificate for installing a machine but supplies no evidence of maintaining it. The evaluation committee may consider the distinction material. To evaluate that decision, read the experience clause, the stated reason for rejection and the rule on seeking clarification. Ask whether the same interpretation was applied consistently to other participants.
+
+Missing documentation can raise difficult questions. A clarification of an existing fact differs from allowing a bidder to improve its offer after seeing competitors’ prices. The applicable procurement rules and tender conditions determine what is permitted. A public bid-opening summary may reveal the result without disclosing the full deliberations. Where the reasoning is unavailable, identify the missing record instead of guessing what the committee concluded.
+
+## Compare bids on the announced basis
+For many routine purchases the lowest evaluated responsive bid is central to selection. The expression L1 often appears in reports. Check how the evaluation defines cost. Transportation, taxes, maintenance, discounts and the quantities expected over several years can all change the ranking. The terms may also provide for purchase preferences or splitting an order among qualified suppliers.
+
+Consider two illustrative bids. Company A quotes ₹8 lakh for the annual service plus ₹2,000 for each emergency visit. Company B quotes ₹9 lakh including all such visits. If the tender explicitly evaluates 80 visits, A’s evaluated price is ₹9.6 lakh and B’s is ₹9 lakh. If it evaluates 20 visits, A’s price is ₹8.4 lakh. Choosing a convenient number after the bids are opened would defeat the point of announcing a common comparison method.
+
+Some consulting assignments use a stated combination of technical quality and cost. A more expensive proposal may earn a higher overall score. Obtain the weight assigned to each component, the minimum technical score and the financial scoring formula. A raw technical score out of 100 cannot simply be added to a price expressed in rupees. Reproduce the calculation using the method participants were promised.
+
+## Find the record of an actual award
+An opening statement establishes that bids were received or opened. A comparative statement records evaluation. A recommendation may still require approval by the competent authority. Search for the award of contract, letter of acceptance or purchase order. Note the successful supplier’s full legal name, the awarded quantity, the period of service and the amount, including the stated treatment of taxes.
+
+The estimate printed in the original notice is another distinct figure. A ₹12 lakh estimate and a ₹9 lakh award suggest a difference of ₹3 lakh. Describing that difference as realised savings requires knowing whether the scope stayed the same and what the buyer eventually paid. An estimate prepared with a contingency allowance may be a poor measure of the price a competitive market would have produced.
+
+An award covering several sites may identify a maximum contract value. A hospital can draw services against that arrangement over time. The maximum value is an upper limit under the agreed terms. Bills, service logs, deductions and payment records are better evidence of the amount attributable to one location.
+
+## Check the service after the contract is signed
+For the oxygen plant, find out who certified uptime, how breakdowns were logged and whether the contractor supplied replacements within the required period. Match a reported outage to the contract’s definition of downtime. Scheduled maintenance may be treated differently from an unexpected failure. A service-level clause can provide for deductions that are visible only in later bills.
+
+A change in value may follow an approved extension, additional quantities or a variation in scope. Locate the amendment and authority for it. Record the original commitment and the revised amount separately. Comparing the final bill with a rival’s original bid without accounting for these changes could obscure the most important question, which is whether the extra work was properly authorised and delivered.
+
+For Union procurement, consult the applicable General Financial Rules and procurement manuals from the Department of Expenditure, using the versions relevant to the purchase. States and other entities may have distinct frameworks. Audit reports can reveal how the rules were applied in comparable transactions. Where an essential record is missing, a focused request for the evaluation statement or acceptance certificate can be more effective than asking for every file the department holds.
+
+A careful account can now state which bids qualified, how their prices were compared, who received the order and what evidence exists of performance. If one of those links is missing, say which one. A low headline price can start a useful investigation. The signed obligations and the record of service are what allow a patient or taxpayer to judge the result.

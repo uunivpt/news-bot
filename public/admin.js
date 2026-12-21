@@ -428,7 +428,7 @@ function showPublicationNotice(message, result, type = 'ok') {
   if (!raw) return;
   let url;
   try { url = new URL(raw,location.origin); } catch { return; }
-  if (!['https://www.politicshub.in',location.origin].includes(url.origin)) return;
+  if (!['https://politicshub.in', 'https://www.politicshub.in', location.origin].includes(url.origin)) return;
   const link = document.createElement('a');
   link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'View article ↗';
   $('notice').append(' ',link);

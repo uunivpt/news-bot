@@ -1,0 +1,51 @@
+Who can vote and stand in a reserved constituency?
+Elections | vote | constitution eci acts census
+All eligible electors on the constituency roll can vote in a Lok Sabha or assembly seat reserved for Scheduled Castes or Scheduled Tribes. Reservation determines who is eligible to stand for that seat.
+
+## What the letters beside a constituency name mean
+A family moves across a district boundary and finds that the new assembly constituency carries the letters ST on the official list. A neighbour wonders whether the family will have to travel back to its previous constituency to vote. Another asks whether an elector needs a community certificate to be added to the new roll.
+
+The letters identify a seat reserved for a member of a Scheduled Tribe. The electoral roll for that seat includes eligible electors from all communities. Where the family is ordinarily resident and whether its members meet the electoral registration requirements are the relevant questions for their registration. The reservation status of the seat creates no separate voting qualification for them.
+
+The same principle applies to a seat marked SC, which is reserved for a member of a Scheduled Caste. A voter in either kind of constituency receives the same choice of candidates as other ordinary electors in that contest. Whoever wins represents the whole constituency in the legislature, including residents who belong to communities different from the elected member’s own.
+
+## Why India has both common rolls and reserved seats
+Article 325 of the Constitution provides for one general electoral roll for every territorial constituency for election to either House of Parliament or a state legislature. It protects against exclusion from that roll or claims to a special roll based only on religion, race, caste or sex. Article 326 provides the constitutional basis for adult suffrage in elections to the Lok Sabha and state legislative assemblies.
+
+Articles 330 and 332 address a different question. They provide for reservation of seats for Scheduled Castes and Scheduled Tribes in the Lok Sabha and state legislative assemblies respectively, subject to the detailed provisions and exceptions in those articles. The constitutional arrangement combines common electorates with a guarantee of opportunities for representation in specified seats.
+
+The difference becomes clearer if you imagine two possible election maps. On one, neighbours living on the same street go to different electoral contests according to their communities. On the other, the neighbours vote in the same contest but the candidates have to fulfil a particular eligibility condition. The second description captures how an ordinary SC or ST reserved territorial constituency operates.
+
+## Who can stand for election
+Sections 4 and 5 of the Representation of the People Act, 1951 set out qualifications for membership of the Lok Sabha and state legislative assemblies. A candidate must meet the requirements for the office and the particular seat. Minimum age, citizenship, electoral qualifications and disqualifications remain relevant alongside the reservation requirement.
+
+For a typical reserved assembly seat, check membership of the relevant Scheduled Caste or Scheduled Tribe of that state and the required registration as an elector in an assembly constituency in the state. Special provisions apply to certain areas. For parliamentary seats the applicable language in Section 4 differs from the assembly provisions. It is unsafe to take the rule for one ordinary assembly seat and apply it to every parliamentary nomination.
+
+Articles 341 and 342 concern the specification of Scheduled Castes and Scheduled Tribes in relation to states and Union territories. The legal lists and subsequent changes matter. Two communities can have similar names, and a name recognised in one state may have a different legal position elsewhere. A candidate’s surname or an opponent’s statement at a rally cannot settle a disputed qualification.
+
+Nomination papers for a reserved seat include a declaration about the candidate’s community under the election law. During scrutiny, the returning officer considers statutory eligibility and objections. A candidate should consult the applicable provisions, the current legal list and the election officer’s instructions about the required documents well before filing.
+
+## Can an eligible candidate contest an unreserved seat?
+Yes. A candidate who belongs to a Scheduled Caste or Scheduled Tribe can contest a general seat if the ordinary qualifications are satisfied. The word general describes the absence of a reservation restricting candidature for that seat. It does not limit the contest to candidates outside those communities.
+
+Imagine a state with ten assembly seats in a simplified illustration. Two seats are reserved for Scheduled Castes and one for Scheduled Tribes. Candidates from these communities also win three of the seven general seats. Looking only at the labels on the constituency map would then understate how many elected members come from the communities concerned.
+
+This distinction affects claims about representation. Counting reserved constituencies tells you about the legal allocation of seats. Counting elected members from a community requires reliable information about the people elected across all seats. Inferring that information from names, photographs or the location of a constituency can produce errors and reinforce stereotypes.
+
+## How the map is drawn
+The constitutional provisions broadly connect the number of seats reserved to the population share of the relevant communities in the territory concerned, with specific rules for particular areas. Working out how many seats must be reserved and deciding which constituencies carry the designation are separate steps.
+
+Under Section 9 of the Delimitation Act, 2002, considerations for seats reserved for Scheduled Castes include distributing them across different parts of a state and locating them, as far as practicable, in areas where the share of that population is comparatively large. Seats for Scheduled Tribes are to be located, as far as practicable, in areas with the largest proportion of that population. Read the applicable delimitation law and order for the territory in question.
+
+A community can account for a comparatively large share of residents in a constituency without forming an absolute majority. A report claiming that every reserved seat must have more than half its population from the specified group overlooks that distinction. Census population figures and the number of registered voters also measure different groups. Children count in the population even though they are too young to vote.
+
+Once the applicable order fixes a constituency’s status, a shift in the local population does not automatically change its designation at the next election. Check the official delimitation order and the current election notification. A claim based on a more recent population estimate alone cannot establish that a seat has already been redesignated.
+
+## Why the two votes at one booth can have different rules
+A parliamentary constituency normally includes several assembly segments. The parliamentary seat and each assembly seat have their own reservation status. A voter could therefore find an SC designation beside the assembly constituency and a general designation beside the parliamentary constituency or encounter the reverse situation.
+
+During simultaneous elections the voter participates in both contests if duly registered and eligible. The candidates listed for the assembly race have been screened for that seat’s qualifications. The parliamentary contest follows its own criteria. A party may nominate candidates from the same community in both races even where only one designation requires it.
+
+Municipal wards and panchayat seats operate under separate constitutional provisions and state laws. A ward reserved for a woman or another category under local election rules may lie inside an unreserved assembly constituency. Rotation arrangements for local seats cannot be assumed to apply to parliamentary seats.
+
+For a reliable check, record the state, the level of election, the constituency number and the year. Compare the Election Commission’s list of constituencies with the applicable order and the final list of contesting candidates. If a dispute concerns a particular person’s qualification, look for the nomination decision or a relevant court order. Keeping those documents separate from the voter roll answers both questions a new resident is likely to ask, namely where to vote and why these particular candidates appear on the ballot.

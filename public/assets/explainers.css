@@ -42,3 +42,12 @@
  .civics img{aspect-ratio:1.6}
  .civics-body{font-size:17px}
 }
+.civics [hidden]{display:none!important}
+.civics-search{margin:32px 0 0;font:600 16px/1.5 var(--sans)}
+.civics-search input{display:block;width:min(100%,620px);margin:8px 0;padding:12px 14px;font:400 16px/1.4 var(--sans);background:transparent;color:inherit;border:1px solid var(--mut);border-radius:6px}
+.civics-search input:focus-visible,.civics a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.civics-contents{margin:24px 0;padding:20px 24px;border-block:1px solid var(--mut);font:16px/1.55 var(--sans)}
+.civics-contents ol{padding-left:22px}
+.civics-body p+p{margin-top:1em}
+.civics section{scroll-margin-top:24px}
+.civics-heading h1+.civics-topic{margin:16px 0 0}

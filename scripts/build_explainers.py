@@ -1,7 +1,9 @@
 """Render crawlable explainer pages and their dedicated sitemap from one catalog."""
 import argparse
 import json
+import re
 from html import escape
+from math import ceil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +22,23 @@ SOURCES = {
     "eci": ("Election Commission of India", "https://www.eci.gov.in/"),
     "results": ("Election Commission results", "https://results.eci.gov.in/"),
     "municipal": ("Brihanmumbai Municipal Corporation", "https://portal.mcgm.gov.in/"),
+    "cag": ("Comptroller and Auditor General of India", "https://cag.gov.in/"),
+    "gst": ("GST Council · decisions and meeting records", "https://gstcouncil.gov.in/"),
+    "sebi": ("Securities and Exchange Board of India", "https://www.sebi.gov.in/"),
+    "procurement": ("Central Public Procurement Portal", "https://eprocure.gov.in/eprocure/app"),
+    "expenditure": ("Department of Expenditure · rules and manuals", "https://doe.gov.in/"),
+    "rbi": ("Reserve Bank of India", "https://www.rbi.org.in/"),
+    "finance": ("Finance Commission of India", "https://fincomindia.nic.in/"),
+    "lawcommission": ("Law Commission of India", "https://lawcommissionofindia.nic.in/"),
+    "states": ("Inter-State Council Secretariat", "https://interstatecouncil.gov.in/"),
+    "maharashtra": ("Government of Maharashtra", "https://www.maharashtra.gov.in/"),
+    "sec": ("State Election Commission, Maharashtra", "https://mahasec.maharashtra.gov.in/"),
+    "rti": ("Right to Information portal", "https://rti.gov.in/"),
+    "cic": ("Central Information Commission", "https://cic.gov.in/"),
+    "nalsa": ("National Legal Services Authority", "https://nalsa.gov.in/"),
+    "census": ("Census of India", "https://censusindia.gov.in/"),
+    "panchayat": ("Ministry of Panchayati Raj", "https://panchayat.gov.in/"),
+    "upsc": ("Union Public Service Commission", "https://upsc.gov.in/"),
     "mmrda": ("Mumbai Metropolitan Region Development Authority", "https://mmrda.maharashtra.gov.in/"),
 }
 PHOTOS = {
@@ -79,7 +98,7 @@ def shell(title, description, url, content, *, image="", schema=None):
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/site.css?v=edition4">
 <link rel="stylesheet" href="/assets/polish.css?v=reader4">
-<link rel="stylesheet" href="/assets/explainers.css?v=civics1">
+<link rel="stylesheet" href="/assets/explainers.css?v=library2">
 <script src="/assets/ui.js?v=civics1" defer></script>
 {json_ld}
 </head>
@@ -95,21 +114,31 @@ def shell(title, description, url, content, *, image="", schema=None):
 
 
 def article(guide, catalog):
-    sections = "\n".join(f"<section><h2>{escape(title)}</h2><p>{escape(text)}</p></section>"
-                         for title, text in guide["sections"])
+    contents = []
+    sections = []
+    for number, (title, text) in enumerate(guide["sections"], 1):
+        contents.append(f'<li><a href="#part-{number}">{escape(title)}</a></li>')
+        paragraphs = "".join(f"<p>{escape(p)}</p>" for p in text.split("\n\n"))
+        sections.append(f'<section id="part-{number}"><h2>{escape(title)}</h2>{paragraphs}</section>')
+    words = word_count(guide)
     sources = "".join(f'<li><a href="{url}">{escape(label)}</a></li>'
                       for label, url in (SOURCES[key] for key in guide["sources"]))
-    related = [row for row in catalog if row != guide and row["topic"] == guide["topic"]]
+    start = catalog.index(guide) + 1
+    neighbours = catalog[start:] + catalog[:start - 1]
+    related = [row for row in neighbours if row["topic"] == guide["topic"]]
     if len(related) < 3:
-        related += [row for row in catalog if row != guide and row not in related]
+        related += sorted((row for row in neighbours if row not in related),
+                          key=lambda row: -len(set(row["sources"]) & set(guide["sources"])))
     related_links = "".join(f'<li><a href="{path(row)}">{escape(row["title"])}</a></li>' for row in related[:3])
     content = f"""<main class="civics civics-article">
 <p class="civics-back"><a href="{INDEX}">← All explainers</a></p>
 <article>
-<header class="civics-heading"><p class="civics-topic">{escape(guide["topic"])}</p>
+<header class="civics-heading"><p class="civics-topic">{escape(guide["topic"])} · {ceil(words / 200)} min read</p>
 <h1>{escape(guide["title"])}</h1><p class="civics-intro">{escape(guide["intro"])}</p></header>
 {figure(guide, wide=True)}
-<div class="civics-body">{sections}
+<div class="civics-body">
+<nav class="civics-contents" aria-label="On this page"><strong>In this explainer</strong><ol>{"".join(contents)}</ol></nav>
+{chr(10).join(sections)}
 <section class="civics-reference"><h2>Official references</h2><ul>{sources}</ul></section>
 <section><h2>Related explainers</h2><ul>{related_links}</ul></section>
 </div></article></main>"""
@@ -119,7 +148,7 @@ def article(guide, catalog):
         "image": ORIGIN + img_path(guide), "mainEntityOfPage": ORIGIN + path(guide),
         "author": {"@type": "Organization", "name": "PoliticsHub News Desk"},
         "publisher": {"@type": "Organization", "name": "PoliticsHub.in", "url": ORIGIN},
-        "articleSection": guide["topic"], "inLanguage": "en",
+        "wordCount": words, "url": ORIGIN + path(guide), "articleSection": guide["topic"], "inLanguage": "en",
     }
     return shell(guide["title"], guide["intro"], path(guide), content, image=img_path(guide), schema=schema)
 
@@ -140,10 +169,14 @@ def index(catalog):
                          f'<p>{escape(guide["intro"])}</p></article>')
         sections.append(f'<section id="topic-{i}"><h2>{escape(topic)}</h2><div class="civics-grid">{"".join(cards)}</div></section>')
     content = f"""<main class="civics civics-index">
-<header class="civics-heading"><h1>Explainers</h1><p class="civics-intro">{description}</p></header>
+<header class="civics-heading"><h1>Explainers</h1><p class="civics-topic">{len(catalog)} guides · {len(topics)} subjects</p><p class="civics-intro">{description}</p></header>
 <div class="civics-feature" id="house">{figure(lead, wide=True)}
 <div><p class="civics-topic">{lead["topic"]}</p><h2><a href="{path(lead)}">{escape(lead["title"])}</a></h2>
 <p>{escape(lead["intro"])}</p><a class="btn" href="{path(lead)}">Read explainer →</a></div></div>
+<div class="civics-search" hidden><label for="find-guide">Find an explainer</label>
+<input type="search" id="find-guide" placeholder="Search by title, topic or keyword" autocomplete="off">
+<p role="status"></p></div>
+<script src="/assets/explainers.js?v=1" defer></script>
 <nav class="civics-topics" aria-label="Explainer topics">{jump}</nav>
 {"".join(sections)}
 <section><h2>More guides</h2><ul class="civics-more">
@@ -153,11 +186,76 @@ def index(catalog):
 <li><a href="/guides/reading-breaking-news.html">How to read breaking news</a></li>
 <li><a href="/guides/verify-political-claims.html">How to verify political claims</a></li>
 </ul></section></main>"""
-    return shell("Explainers on Indian politics, government and law", description, INDEX, content)
+    listing = {
+        "@context": "https://schema.org", "@type": "CollectionPage", "url": ORIGIN + INDEX,
+        "name": "Explainers", "mainEntity": {"@type": "ItemList", "numberOfItems": len(catalog),
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": guide["title"],
+                                 "url": ORIGIN + path(guide)} for i, guide in enumerate(catalog, 1)]},
+    }
+    return shell("Explainers on Indian politics, government and law", description, INDEX, content, schema=listing)
+
+
+def word_count(guide):
+    return sum(len(text.split()) for _, text in guide["sections"])
+
+
+def read_guide(file, existing=None):
+    header, *blocks = ("\n" + file.read_text(encoding="utf-8").strip()).split("\n## ")
+    if existing:
+        if header.strip():
+            raise ValueError(f"Unexpected duplicate metadata in {file}")
+        guide = dict(existing)
+    else:
+        title, metadata, intro = header.strip().splitlines()
+        topic, photo, sources = metadata.split(" | ")
+        guide = dict(title=title, topic=topic, photo=photo, sources=sources.split(),
+                     intro=intro, slug=file.stem)
+    sections = [[field.strip() for field in block.strip().split("\n", 1)] for block in blocks]
+    if (not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", file.stem)
+            or not guide["sources"] or not set(guide["sources"]) <= SOURCES.keys()
+            or guide["photo"] not in PHOTOS or len(sections) < 4
+            or any(len(pair) != 2 or not all(pair) for pair in sections)
+            or len({pair[0].casefold() for pair in sections}) != len(sections)):
+        raise ValueError(f"Invalid explainer in {file}")
+    guide["sections"] = sections
+    words = word_count(guide)
+    if not 1200 <= words <= 1500 or words + len(guide["intro"].split()) > 1500:
+        raise ValueError(f"{file} has {words} body words. Expected 1200–1500 including room for intro.")
+    return guide
+
+
+def load_catalog():
+    content = ROOT / "content"
+    original = json.loads((content / "explainers.json").read_text())
+    folder = content / "explainers"
+    guides = {g["slug"]: g for g in original}
+    if len(guides) != len(original):
+        raise ValueError("Duplicate legacy explainer")
+    missing = set(guides) - {file.stem for file in folder.glob("*.txt")}
+    if missing:
+        raise ValueError(f"Missing long-form articles for {sorted(missing)}")
+    for file in sorted(folder.glob("*.txt")):
+        guides[file.stem] = read_guide(file, guides.get(file.stem))
+    ordered = list(guides.values())
+    titles = set()
+    seen = {}
+    for guide in ordered:
+        title = guide["title"].casefold()
+        if title in titles:
+            raise ValueError(f"Repeated explainer title {title}")
+        titles.add(title)
+        for _, text in guide["sections"]:
+            for paragraph in text.split("\n\n"):
+                key = " ".join(paragraph.casefold().split())
+                if len(key.split()) >= 30:
+                    if key in seen:
+                        raise ValueError(f"Repeated paragraph in {seen[key]} and {guide['slug']}")
+                    seen[key] = guide["slug"]
+    return ordered
 
 
 def documents():
-    catalog = json.loads((ROOT / "content/explainers.json").read_text())
+    catalog = load_catalog()
     output = {PUBLIC / INDEX.lstrip("/"): index(catalog)}
     for guide in catalog:
         url = path(guide)

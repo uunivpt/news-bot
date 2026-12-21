@@ -1,0 +1,47 @@
+What does a CAG audit report establish about public spending?
+Accountability | house | constitution cag acts lok
+The Comptroller and Auditor General examines public accounts and reports findings to legislatures. To interpret a headline figure, identify the audit question, the sample examined and the government’s reply.
+
+## One project, three different questions
+A state buys computers for schools. The accounts show that the money was spent during the year. A local report says some computers spent months in unopened cartons. Can both accounts be accurate? Yes. A payment can be recorded correctly even if the equipment arrives too late to help the pupils for whom it was bought. The distinction is central to understanding the work of India’s Comptroller and Auditor General, often called the CAG.
+
+A financial audit asks whether the accounts present the relevant financial information in accordance with the applicable framework. A compliance audit asks whether authorities followed the laws, rules, sanctions and other requirements governing the purchase. A performance audit can examine economy, efficiency and effectiveness. For the computer programme that might mean investigating purchase prices, the time taken to install machines and whether pupils actually got access to them.
+
+These questions can overlap. An auditor examining a delay may discover that a contract included a penalty clause which the department failed to apply. Before comparing findings from two reports, look at the title, the period covered and the stated audit objectives. A favourable opinion on a set of accounts leaves room for serious criticism of the way a particular programme was run.
+
+## Why the report goes to the legislature
+Article 148 of the Constitution establishes the office of the CAG. The President appoints the CAG, who can be removed only in the same manner and on the same grounds as a Supreme Court judge. The Constitution also protects the conditions of the office and charges its administrative expenses on the Consolidated Fund of India. These arrangements help an auditor examine departments whose decisions the reports may criticise.
+
+Article 149 provides for duties and powers prescribed by Parliament. Much of the detail sits in the Comptroller and Auditor-General’s (Duties, Powers and Conditions of Service) Act, 1971. The law deals with expenditure, receipts, stores and stock as well as specified bodies receiving public finance. The exact basis for examining an organisation matters. Public sector companies, for example, may have statutory auditors and a separate role for the CAG under company law.
+
+Under Article 151, reports relating to Union accounts go to the President, who causes them to be laid before each House of Parliament. State reports go to the Governor for laying before the state legislature. The period examined, the date the report was signed and the day it became a news story can be years apart. Look for the tabling date and the last date through which the auditors considered replies.
+
+## Read the scope before quoting a percentage
+Suppose the programme equipped 1,000 schools. Auditors visit 60 schools in six districts and find unopened equipment in 15. You can say that a quarter of the schools visited had that problem at inspection. Whether a quarter of all schools were affected is a separate statistical question. A team choosing districts because of previous complaints will see a different slice of the programme from a team drawing a representative random sample.
+
+The methodology section should help you reconstruct the selection. Look for the total population, the number of units selected, the criteria for selection and any gaps in the records supplied. Even when the districts were selected randomly, schools within them might have been chosen by expenditure or risk. If the report itself provides a projection, read its assumptions and uncertainty before using it.
+
+The denominator might even be machines rather than schools. Fifteen schools may have left a single spare unit boxed while other equipment was working. Alternatively, every machine in those schools may have remained unused. A table showing the number of machines, dates of delivery and dates of installation can alter the significance of a dramatic percentage without changing its arithmetic.
+
+## Give each amount its correct name
+A report might identify ₹2 crore of idle equipment, ₹20 lakh of avoidable expenditure and ₹5 lakh of penalties yet to be recovered. Adding the figures and calling the total money stolen makes several assumptions the evidence may never support. Idle equipment still exists and may be put to use. Avoidable expenditure involves a comparison with an alternative course of action. An unrecovered penalty may be disputed or collected later.
+
+Read the calculation under each observation. If auditors compare purchase prices, do the goods include the same warranties, delivery arrangements, maintenance and specifications? If the department paid a higher price for a longer warranty, the audit may have adjusted for that difference. Check the footnotes before assuming it was ignored. Watch for the same contract appearing in more than one observation.
+
+A finding of irregular expenditure can mean that an authority spent money without the prescribed approval. The public might still have received goods of full value. Conversely, a purchase that met every formal approval requirement can deliver poor results. The words used by the auditor tell you which kind of accountability is at issue. Establishing individual criminal liability requires a separate legal process.
+
+## Follow the exchange with the department
+Many published paragraphs read like a compact argument. First comes the requirement that should have applied. Next comes evidence of what happened, followed by the consequences, management’s response and the auditor’s assessment. Try writing each of those elements on a separate line. A missing response and an explanation that the auditor has considered and rejected are different events.
+
+In our example the education department may say electricity connections were delayed by another agency. Find out whether the scheme required schools to confirm power availability before equipment was dispatched. A genuine delay outside the school’s control could still reveal a weakness in the procurement plan. If the department says every connection has since been completed, check the date of that claim and whether the auditors independently verified it.
+
+A draft observation circulating before a completed report may change after additional records are supplied. For a published account, use the final report number, chapter, paragraph and annexure. Quote any important qualification in the same account as the figure it qualifies. Readers should not have to locate a separate correction to learn that money was recovered before publication.
+
+## Look for what happened after tabling
+Legislative committees such as the Public Accounts Committee examine selected audit findings. The Committee on Public Undertakings has a role in matters concerning public enterprises within its remit. Committees can call for explanations, question officials and make recommendations. Their reports and subsequent action taken documents may reveal whether a proposed change was accepted, rejected or still awaiting implementation.
+
+A departmental order asking all schools to report installation dates is evidence of a new instruction. A register of installed equipment shows a further step. Timetables, usage logs and a follow-up inspection can help answer whether pupils benefited. For an audit concerned with access to computers, those records are more informative than the mere announcement of a new monitoring committee.
+
+To trace a particular finding, search the CAG’s audit reports by government, year and sector. Keep the paragraph number when moving to the relevant legislature’s committee reports. Compare any recovery claim with the amount and period originally examined. A small recovery against one contract may be publicised alongside the value of an entire scheme.
+
+A fair account of the example would tell readers how many schools auditors visited, how many had unused machines, what rule or objective was affected, what the department said and which facts remain unresolved. That gives a parent enough information to ask an answerable question at the next school meeting. When did the equipment reach this classroom, and when did pupils first use it?

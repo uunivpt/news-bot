@@ -1,0 +1,57 @@
+Can a new criminal law punish something done before it took effect?
+Fundamental rights | court | constitution acts court gazette
+Article 20(1) protects people against conviction for conduct that was lawful when it occurred and against a greater criminal penalty imposed retrospectively. A change in trial procedure raises a different question.
+
+## Begin with the day of the alleged act
+
+Imagine a trader ships a consignment on 12 June. Parliament passes a law in July making it a criminal offence to send that type of consignment without a special permit. The provision takes effect on 1 September. Inspectors discover the June shipment in October and refer the case for prosecution. Which date determines whether the trader committed the new offence?
+
+The key date for Article 20(1) is when the conduct constituting the alleged offence occurred. A later investigation can uncover an offence committed earlier. It cannot make an earlier lawful act criminal by applying a prohibition that first took effect afterwards. In the example, an obligation that began in September cannot by itself support a conviction for the completed June shipment.
+
+There is an important qualification. An earlier law might already have prohibited the same shipment under different conditions. If so, a prosecution under that law may be possible, subject to the applicable rules on repeal, limitation and procedure. The constitutional protection does not settle whether the facts satisfy an older offence. It requires the prosecution to identify an offence that was in force at the relevant time.
+
+## Two safeguards within a single clause
+
+The first part of Article 20(1) says that no person shall be convicted of an offence except for violation of a law in force at the time of the commission of the act charged as an offence. The second says no person shall be subjected to a penalty greater than that which might have been inflicted under the law in force when the offence was committed.
+
+A second example shows why both parts are needed. Suppose a law already made an act criminal in June, with a maximum sentence of two years. An amendment effective in September raises the maximum to five years. A trial in December can address the June offence, but the higher maximum cannot be applied to impose a five-year sentence for that earlier act.
+
+A change can also affect a fine, the kind of punishment or the minimum a judge is required to impose. Compare the complete sentencing provisions, including the circumstances in which a particular punishment is authorised. An increase in one component can be obscured if a report discusses only the maximum prison term.
+
+The protection applies to persons generally. It belongs to someone facing criminal consequences regardless of how unpopular the alleged conduct has become. Public outrage after an event can lead to stricter legislation for the future. It cannot substitute for a legal prohibition in force when the event happened.
+
+## Publication, commencement and replacement
+
+A bill may be introduced, passed, assented to and brought into force on different dates. Its short title can contain a year well before some provisions become operational. Start with the commencement clause. It may state a date, provide for immediate operation or authorise government to appoint dates by notification. A single Act can begin in stages.
+
+Look for the specific Gazette notification covering the section in question. A notification commencing a chapter may expressly exclude a particular subsection. An official consolidated text usually shows the current law, which can conceal earlier wording. Amendments, commencement footnotes and the text as originally enacted help reconstruct the provision as it stood on a past date.
+
+Replacement of a criminal code illustrates the point. The Bharatiya Nyaya Sanhita, 2023 replaced the Indian Penal Code subject to commencement and savings provisions. Section 358 of the new law preserves specified consequences of the earlier law, including liabilities and proceedings in the circumstances it describes. A new section number on a widely shared chart is no substitute for comparing the elements of the offences and checking which law governs the alleged act.
+
+Section 6 of the General Clauses Act, 1897 also addresses the effects of repeal in cases within its scope, unless a different intention appears. Savings provisions explain why an old statute can remain relevant to a case heard long after it disappears from the current rulebook.
+
+## When a new procedure applies to an older case
+
+A change in the court that hears a matter, the form used to record testimony or the method of serving a summons can affect how a prosecution proceeds without altering what constituted the alleged offence. Article 20(1) does not freeze every procedural rule on the day of the act. The Supreme Court discussed the distinction between an offence and the procedure for trying it in Rao Shiv Bahadur Singh v State of Vindhya Pradesh.
+
+The next step is to read the transition rule in the procedural legislation. Section 531 of the Bharatiya Nagarik Suraksha Sanhita, 2023 contains savings for specified matters pending immediately before commencement. An investigation already underway and one initiated later about an earlier event can present different questions. Record the dates of the alleged conduct, investigation and court proceedings separately.
+
+Labels alone can mislead. A provision described as procedural may have consequences for a substantive protection. A court may have to examine its actual effect, other constitutional safeguards and the applicable precedents. Fairness under Article 21 remains relevant even where the particular objection falls outside Article 20(1).
+
+## What if the conduct stretches across the change?
+
+Return to the example of a shipment. One consignment sent in June and another sent in October are separate events. A permit law effective from September might apply to the October shipment even though the parties agreed on the entire supply contract in May. The date of the contract cannot answer every question about later conduct.
+
+A more difficult case arises when a statute imposes an ongoing obligation. For example, the duty to maintain a required safety arrangement throughout operation can differ from a duty to lodge a particular form by a fixed day. Whether a failure constitutes a continuing offence depends on the statutory language and the nature of the duty.
+
+The Supreme Court in State of Bihar v Deokaran Nenshi explained the distinction between a continuing offence and an act or omission completed once and for all. The consequences of a past act may last for years without the offence itself continuing. Ask what the accused was legally required to do on each date after the change and what evidence supports the allegation of continuing breach.
+
+## Can a later reduction in punishment help an accused person?
+
+Article 20(1) sets a limit on retrospective severity. A later change in favour of the accused presents a different problem. In T Barai v Henry Ah Hoe, the Supreme Court discussed the benefit of a reduced punishment in the context of a change in the law governing food adulteration. The reasoning illustrates why a favourable amendment deserves separate attention when a case remains pending.
+
+The precise result depends on the wording of the amendment, whether the offence survives in the same form, any savings clause and the stage of proceedings. A reduction during a pending trial and a request to reopen a final conviction have different procedural histories. The existence of a new, lighter penalty alone does not tell a reader what a particular court can now order.
+
+Similar care is needed with retrospective tax measures, civil liabilities or departmental proceedings. Article 20(1) deals with conviction for an offence and the associated penalty. Other constitutional and statutory limits may govern a civil measure. Identify the nature of the proceeding before assuming that every demand called a penalty is a criminal punishment.
+
+A reliable account of a disputed change in law therefore needs four pieces of information. Give the date and nature of the alleged conduct, the offence then in force, the punishment legally available at that time and the operation of the later amendment. With that timeline, a reader can distinguish a late prosecution of an existing offence from an attempt to criminalise the past.

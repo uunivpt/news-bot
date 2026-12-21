@@ -1,0 +1,51 @@
+What changes during a national emergency in India?
+Federalism | house | constitution gazette lok rs court
+A proclamation under Article 352 can expand the Union’s authority and affect how certain rights are enforced. The reason for the emergency, its geographical reach and any separate presidential orders determine the consequences.
+
+## Start with the grounds in the proclamation
+In ordinary conversation an emergency might mean a flood, a shortage of hospital beds or civil unrest. Each can require urgent public action. India’s Constitution uses a much narrower test for a national emergency. Article 352 concerns a grave emergency threatening the security of India or any part of its territory by war, external aggression or armed rebellion.
+
+The proclamation can cover the whole of India or specify a part of its territory. It can also be issued before war, external aggression or armed rebellion actually occurs if the President is satisfied that there is imminent danger of it. A report about preparations for a possible crisis therefore raises two distinct questions. What facts are officials relying on, and has the constitutional procedure for a proclamation actually been completed?
+
+The grounds are important even after the proclamation takes effect. Some provisions concerning fundamental rights apply differently depending on whether war or external aggression is involved. India can also have separate proclamations on different grounds at the same time. Record the basis and geographical scope of each before drawing conclusions about a particular restriction.
+
+## Why the Cabinet must put its decision in writing
+Article 352 requires that the decision of the Union Cabinet to issue a proclamation be communicated to the President in writing. This applies to a proclamation declaring an emergency and one varying it. The article defines the Cabinet for this purpose as the Prime Minister and the other ministers of Cabinet rank appointed under Article 75.
+
+This safeguard directs attention to collective responsibility at the moment a government seeks extraordinary powers. A speech by a minister about the need for urgent action has a very different legal significance from the Cabinet’s written decision followed by a presidential proclamation. The actual instrument is the starting point for checking the time limits.
+
+Many of the present safeguards reflect the Constitution’s Forty-fourth Amendment. The emergency proclaimed in June 1975 relied on the former ground of internal disturbance. The amended text uses armed rebellion. A historical account that quotes the old expression may accurately describe the legal framework of the time. Applying that expression as today’s test would overstate the grounds presently available.
+
+## How Parliament can approve, extend or end an emergency
+The proclamation must be laid before each House. An initial proclamation ordinarily expires after one month unless both Houses approve it. If the Lok Sabha is dissolved at the relevant time and the Rajya Sabha has approved the measure, the Constitution makes provision for approval by the newly constituted Lok Sabha within 30 days of its first sitting.
+
+Each approval resolution must secure a majority of the total membership of the House and at least two thirds of the members present and voting. Consider a hypothetical House with a total membership of 240, where 180 members vote. Two thirds of 180 is 120. A vote of 120 in favour would meet that test but would fall one short of a majority of the total membership. Both thresholds must be crossed.
+
+Once approved, the proclamation ordinarily continues for six months from the date of the second approval resolution. Both Houses can authorise further six-month periods by the same special majority. The constitutional text includes arrangements for dissolution of the Lok Sabha during a continuation period. A new vote is required for each extension, so the date on a parliamentary report matters.
+
+The President can revoke an emergency by a subsequent proclamation. The Lok Sabha can also require revocation by passing a resolution disapproving the proclamation or its continuation. At least one tenth of the total membership of that House can give the prescribed written notice to the Speaker, or to the President when the House is out of session. A special sitting must then be held within 14 days to consider the resolution.
+
+## How the balance between governments shifts
+Article 353 extends the Union’s executive power to giving directions to states about the exercise of their executive power. Article 250 permits Parliament to legislate on State List subjects while the proclamation is in operation. In specified circumstances, where an emergency is geographically limited, Article 353 also addresses powers extending beyond that area because of a connected threat to security.
+
+Suppose a state normally regulates a particular aspect of the movement of local supplies. During the emergency Parliament may acquire legislative authority over that subject. Check what law Parliament actually makes and where it applies. A constitutional power becoming available does not itself tell a warehouse operator which paperwork is required or what penalties apply.
+
+State legislatures can continue to legislate. Under Article 251, an inconsistent state law can become inoperative to the extent of conflict while the parliamentary law made under the special power continues to have effect. A parliamentary provision relying solely on Article 250 generally ceases to have effect six months after the emergency ends, subject to protection for things previously done or omitted.
+
+Parliament may also extend the ordinary terms of the Lok Sabha and state Legislative Assemblies by law in increments of up to a year at a time. An extension cannot carry the term beyond six months after the proclamation ceases to operate. Look for the relevant legislation before assuming that any scheduled election has been postponed.
+
+## What happens to Article 19 freedoms
+Article 358 addresses the freedoms protected by Article 19, including expression, peaceful assembly and movement. Its special protection for state action applies during an emergency declared on grounds of war or external aggression. An emergency based on armed rebellion alone does not activate this provision.
+
+The modern constitutional text narrows the protection further. The relevant law must contain a recital stating that it relates to the proclamation in operation when it was made. Executive action seeking the protection must be taken under a law containing the required recital. A routine administrative decision does not automatically become immune from an Article 19 challenge simply because it was made during an emergency.
+
+When the emergency ends, a law that depended on this relaxation ceases to have effect to the extent of its constitutional incapacity, subject to the provision concerning past acts and omissions. This is a different timetable from the six-month period applicable to legislative competence under Article 250. A lawyer assessing a particular measure may need to examine both.
+
+## Why a separate Article 359 order matters
+Article 359 allows the President to issue an order suspending the right to move a court for enforcement of specified fundamental rights, with corresponding effects on pending proceedings. The order can operate for the emergency or a shorter period. Articles 20 and 21 are expressly excluded. These protect interests including safeguards in criminal punishment and the protection of life and personal liberty.
+
+The exact wording of an order determines which other rights are covered and where it extends. Article 359 also contains provisions concerning laws and executive action relating to the emergency, including conditions about the required recital. Reading only the text of Article 352 cannot establish what has happened to a particular remedy.
+
+For a concrete example, consider someone challenging a restriction on a public meeting. Identify the legislation or order that imposed the restriction, the right invoked, the constitutional ground for the emergency and the terms of any separate order on enforcement. There may also be an argument that an official acted beyond the authority granted by a statute. That issue requires its own analysis.
+
+A reliable timeline should therefore track several documents together. The proclamation defines the emergency, parliamentary records establish its continuation, legislation identifies the powers actually exercised and separate orders describe any limits on remedies. The end date of one instrument may leave another question open. That is why a single announcement rarely settles what citizens and public authorities can lawfully do on a given day.

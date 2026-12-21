@@ -1,0 +1,59 @@
+What happens if NOTA receives the most votes?
+Elections | vote | eci court acts results
+In ordinary Lok Sabha and assembly contests, the leading candidate wins even if more electors choose None of the Above. NOTA records a choice without creating a veto.
+
+## A result with three contestants and four rows
+
+Imagine an assembly constituency where Asha receives 32,000 votes, Bharat receives 29,000 and Charu receives 4,000. Another 35,000 electors select None of the Above, commonly abbreviated to NOTA. On a screen sorted by the number of votes, the row for NOTA appears first. Who becomes the MLA?
+
+Under the rules ordinarily used for Indian parliamentary and state assembly elections, Asha wins. She has the greatest number of votes among the contesting candidates. The returning officer does not have to organise a new election simply because the NOTA figure exceeds her tally. Nobody can occupy the assembly seat on behalf of the NOTA row.
+
+This example points to a distinction worth keeping throughout an election report. A voting option can be recorded, counted and published without being eligible to take office. A result screen designed to display every recorded choice may therefore need a different reading from a ranked list of candidates.
+
+The position described here concerns ordinary direct elections to the Lok Sabha and state legislative assemblies. Rules for other institutions, including some local authorities, can differ. Before applying a claim about a compulsory fresh poll, identify the election and the authority that issued the rule.
+
+## Why a separate option was introduced
+
+Before NOTA appeared on the machine, an elector could complete the identification process and then decide against recording a vote. Rule 49O of the Conduct of Elections Rules, 1961 describes a procedure for an elector deciding not to vote after the relevant formalities. The polling staff's involvement made that decision different from privately selecting a candidate inside the voting compartment.
+
+In People's Union for Civil Liberties v Union of India in 2013, the Supreme Court addressed the secrecy of a voter’s decision to reject the available candidates. It directed the Election Commission to provide a None of the Above option on ballots and electronic voting machines for the elections concerned. The judgment is an important source for understanding why privacy mattered alongside voter participation.
+
+The new option lets a person enter the compartment and make a recorded choice without having to announce dissatisfaction to polling staff or party agents. Officials can later publish the aggregate number who used it. The process does not produce an official list of the people who did so.
+
+An individual who stays home may also dislike every contestant, but the absence could equally reflect illness, travel, difficulty reaching a station or an outdated roll entry. NOTA gives a more specific aggregate measure of electors who participated and selected that option. It still cannot explain their private reasons.
+
+## Reading a ballot and the count
+
+In a direct contest where the option is provided, NOTA appears after the candidates and has a distinctive symbol. The elector uses the voting procedure for that poll. The electronic total or the applicable count of paper ballots records the selection for reporting purposes. An intentionally recorded NOTA choice should be distinguished from a postal ballot rejected because it fails the rules for acceptance.
+
+A voter who selects NOTA has participated. That is why participation figures and votes credited to contesting candidates need not have the same total. When a result report shows a percentage, look at whether the denominator includes NOTA and how it handles rejected ballots. Tables produced for different purposes can legitimately use different bases.
+
+In the opening example the leading candidate has 32 per cent of all 100,000 recorded selections. Among the 65,000 votes credited to the three candidates, she has just over 49 per cent. Neither percentage changes her lead of 3,000 over Bharat. An analysis that uses the first percentage for one seat and the second for another would make their performances difficult to compare.
+
+A separate calculation governs the loss of election deposits under Section 158 of the Representation of the People Act, 1951. For that calculation in these ordinary contests, the relevant valid votes are those cast for candidates. NOTA is excluded. A candidate's percentage on a public results graphic may consequently differ from the percentage relevant to deposit forfeiture.
+
+## Did NOTA change the winner?
+
+The most common headline about a close race compares NOTA with the winning margin. A journalist may report that the option attracted 4,500 votes where the winner led the runner-up by only 1,200. The comparison is a verifiable statement about scale. The harder question concerns what those 4,500 people would have done in a different election.
+
+Suppose the leading candidate received 51,200 and the runner-up received 50,000. If all the NOTA voters had supported the runner-up instead, that candidate would have won. If they had divided equally between the two leaders, the margin would have stayed exactly the same. If they had stayed home, the candidate totals would also have been unchanged.
+
+Even moving a large majority of those votes can have a narrower effect than expected. Giving 2,800 to the runner-up and 1,700 to the winner reduces the original margin by 1,100. The original leader still finishes ahead by 100. The decisive quantity in that hypothetical comparison is the difference between the additional votes obtained by the two candidates.
+
+There may also be other candidates, and some voters might have chosen a different person altogether. A secret ballot leaves those alternative preferences unobserved. Calling NOTA the reason a particular candidate lost requires evidence beyond the arithmetic comparison.
+
+## What a high share might mean
+
+A large figure can prompt useful reporting. A community may have publicly protested a local dispute, or campaigners may have urged voters to reject the slate. Interviews, contemporary notices and independent observation can help establish that a campaign took place. They cannot reveal how every individual actually voted.
+
+Changes over time require care. A constituency with twice as many participating voters could record a higher raw NOTA count even as its share declines. The number of contestants, the competitiveness of the race, changes in boundaries and the type of election can all affect comparisons. An assembly result in a particular area and a parliamentary result from the same place concern different offices and candidate lists.
+
+A percentage from a very small polling station can be particularly unstable. If four people out of forty use NOTA, the figure is ten per cent. The same four choices among four hundred participants produce one per cent. Publishing the underlying counts alongside the percentages helps readers understand the size of the observation.
+
+## Where the rule changes
+
+The Supreme Court in Shailesh Manubhai Parmar v Election Commission of India in 2018 addressed NOTA in elections to the Rajya Sabha. Those elections involve legislators voting through a system of proportional representation by the single transferable vote, with distinct ballot arrangements. The Court rejected the extension of NOTA to that process. A practice familiar from a direct public vote cannot automatically be transferred to an indirect election.
+
+Local elections fall under state laws and State Election Commission arrangements. Particular jurisdictions have issued directions giving NOTA different consequences in specified municipal or panchayat contests. A message describing one of those orders may be genuine and still be inapplicable to a Lok Sabha constituency. Check its date, scope and continuing validity.
+
+For a definitive account of a direct contest, use the returning officer's declaration and the detailed result sheet alongside the Election Commission’s results service. Report the elected candidate, the margin over the nearest actual rival and the NOTA total separately. That wording preserves the significance of the recorded rejection while making clear who has the legal authority to represent the seat.

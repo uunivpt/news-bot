@@ -119,9 +119,19 @@ def run(base: str, output: Path) -> None:
             require(page.locator('#dl a[href="/saved.html"]').count() == 1, 'Saved stories missing from menu')
             require(not page.locator('#app .edition-feature,#app .edition-focus,#homeNl').count(), 'Homepage must only show news')
             page.goto(base + '/explainers.html#house')
+            search = page.locator('#find-guide')
+            search.fill('fiscal deficit')
+            require(page.locator('.civics-grid a[href$="how-to-read-indias-fiscal-deficit.html"]').is_visible(),
+                    'Explainer search missed fiscal deficit')
+            search.fill('unmatched987654')
+            require(page.locator('.civics-grid article:visible,.civics-feature:visible').count() == 0,
+                    'Unmatched guides remain visible')
+            search.fill('')
             page.locator('.civics-feature .btn').click()
             page.locator('.civics-reference a').first.wait_for()
             require(page.locator('.civics-article img').first.evaluate('img=>img.naturalWidth>0'), 'Explainer image missing')
+            page.locator('.civics-contents a').nth(1).click()
+            page.wait_for_url('**#part-2')
             home()
         check('news and explainers have separate working routes', edition)
 

@@ -1,0 +1,52 @@
+Why do some Union territories have assemblies and others do not?
+Federalism | house | constitution acts gazette lok court
+The Constitution gives Parliament broad powers over Union territories. Special provisions and individual laws create elected assemblies in some territories and define the authority shared with their administrators.
+
+## Why an election result can leave questions about power
+A party wins an assembly election in a Union territory and promises to change policing priorities, increase the number of government clinics and revise rules governing local markets. Will the new ministers have authority over all three promises? The answer depends on the territory, the subject and the legislation already in place. The electoral result tells us who can form a ministry. The constitutional and statutory arrangements tell us what that ministry can do.
+
+Article 1 of the Constitution describes the territory of India as including the territories of the states, Union territories specified in the First Schedule and any territories that may be acquired. The First Schedule lists the states and Union territories separately. An elected assembly can operate in a territory that remains in the second category.
+
+Delhi, Puducherry and Jammu and Kashmir illustrate different routes to representative government within that category. Chandigarh and Lakshadweep illustrate how a territory can be administered without a territorial legislative assembly. To compare their governments, begin with the provisions applicable to each place rather than assuming that identical job titles carry the same powers.
+
+## The President and the administrator
+Under Article 239, except as Parliament otherwise provides by law, the President administers each Union territory through an administrator appointed with a designation specified by the President. In some territories that official is called a Lieutenant Governor. Elsewhere the designation may simply be Administrator. The President can also appoint the Governor of a state to administer an adjoining Union territory.
+
+When a Governor performs that second role, Article 239 says the Governor exercises the functions of the administrator independently of the state Council of Ministers. A resident may see the same person at official events in a state and a neighbouring territory. That does not give the state ministry control over the territory’s administration.
+
+In practice the allocation of business matters at least as much as the title at the top of an organisation chart. Departments, municipal bodies, development authorities and other agencies can each administer parts of a public service. A resident seeking a building permission needs to identify which authority administers the applicable planning law before deciding whom to approach about a delay.
+
+## Where Parliament gets its legislative power
+The familiar division of legislative subjects into Union, State and Concurrent Lists works differently for territories outside a state. Article 246(4) allows Parliament to make laws for any part of India’s territory outside a state on any matter, including matters in the State List. This provision gives Parliament room to legislate on subjects that ordinarily fall within a state legislature’s sphere.
+
+Article 240 separately allows the President to make regulations for the peace, progress and good government of specified territories. Its list and conditions matter. For Puducherry, for example, there are restrictions associated with the functioning of the territorial legislature and provisions dealing with dissolution or suspension. An administrator’s departmental circular is a different kind of instrument from a presidential regulation under this article.
+
+A valid Article 240 regulation can amend or repeal an Act of Parliament or other law applicable to the territory and has the same force and effect as an Act of Parliament applying there. To trace an older rule, it can be necessary to search both Acts and regulations in the Gazette. The latest local administrative handbook may give only the operational result.
+
+## The special arrangement for Delhi
+The Constitution’s Sixty-ninth Amendment introduced Articles 239AA and 239AB. Article 239AA gives Delhi the designation National Capital Territory, provides for a Lieutenant Governor and establishes a Legislative Assembly. It allows the Assembly to make laws on specified State and Concurrent List matters in so far as they apply to Union territories.
+
+There are important exclusions. Public order, police and land are outside the Assembly’s legislative field under Article 239AA, along with certain related entries to the extent they concern those excluded subjects. A promise about improving community safety could therefore involve several authorities. A government may be able to improve lighting on a road it manages while having no power to reorganise the police force.
+
+The Council of Ministers headed by the Chief Minister aids and advises the Lieutenant Governor within the constitutional framework. Article 239AA includes a procedure for differences of opinion and recognises circumstances where the Lieutenant Governor exercises discretion. Parliament retains power to legislate for the territory. Questions concerning which official must take a particular decision have also been litigated.
+
+When a dispute involves services or appointments, date the claim carefully. Consult the Government of National Capital Territory of Delhi Act, 1991 as amended for the period, relevant rules and any operative judicial orders. A judgment interpreting an earlier legal arrangement may explain the history without settling every point under a later amendment.
+
+## Puducherry and Jammu and Kashmir follow their own texts
+Article 239A authorises Parliament to create a legislature, a Council of Ministers or both for Puducherry by law. The Government of Union Territories Act, 1963 sets out much of the framework, including provisions for elected members and nominated members. Its rules on legislative competence, ministerial advice and the administrator’s functions deserve a separate reading from the provisions governing Delhi.
+
+The Jammu and Kashmir Reorganisation Act, 2019 created the Union territory of Jammu and Kashmir with a legislature and the Union territory of Ladakh without one. The Act applies the provisions of Article 239A to Jammu and Kashmir and sets out a legislative structure for it. Its distribution of powers excludes public order and police from the territorial Assembly’s legislative field.
+
+Notice the importance of checking the actual list of exclusions. Transferring Delhi’s land exclusion wholesale to every other territory with an assembly would give a misleading answer. A particular land decision may still be governed by an existing parliamentary statute, a special development authority or another statutory restriction. Legislative competence and the power to sign a particular order are separate questions.
+
+## How residents are represented without an assembly
+Residents of a territory without a legislative assembly can still participate in elections. Article 81 provides for representation of Union territories in the Lok Sabha in the manner Parliament provides by law. Parliamentary constituencies and seat allocations are available in election legislation and official electoral records. Representation in the Rajya Sabha follows a separate allocation under the Fourth Schedule.
+
+Local government can also provide elected representation. Articles 243L and 243ZB address the application of the constitutional provisions on panchayats and municipalities to Union territories, including the possibility of exceptions and modifications. A councillor may vote on a municipal budget or raise a sanitation issue under local law. That office carries a different mandate from an MLA voting on a territorial bill.
+
+Judicial arrangements vary too. Under Article 241, Parliament can constitute a High Court for a Union territory or declare a court there to be a High Court for constitutional purposes. Article 231 allows a common High Court for states and a Union territory. A litigant should check the court’s territorial jurisdiction even when the nearest administrative capital appears to be the obvious destination.
+
+## How to assess a promise about a particular service
+For a proposed clinic, find the body that owns the site, the authority responsible for health services and the source of the money. A territorial department might have a sanctioned budget and staff but still need another agency’s permission to use a parcel of land. A report about a delayed project should identify which approval is outstanding.
+
+A practical reading sequence starts with the First Schedule and Part VIII, moves to the law governing the territory and then to the service-specific rules or notifications. By the time you reach the last document, the broad question of who governs the territory becomes a much more useful one. Which office can actually resolve this part of the problem?

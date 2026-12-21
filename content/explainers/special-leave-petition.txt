@@ -1,0 +1,50 @@
+What happens when the Supreme Court hears a special leave petition?
+Judiciary | court | constitution court
+A special leave petition asks the Supreme Court for permission to appeal. A refusal of permission and a judgment deciding an appeal carry different legal consequences.
+
+## Two words that change the proceeding
+When a Supreme Court order begins with the words “Leave granted”, a procedural threshold has been crossed. Until then the applicant was asking the Court to take up an appeal. Once permission is given, the Court can exercise appellate jurisdiction in that matter. Sometimes the grant of leave and the decision on the appeal appear on the very same page.
+
+This distinction helps explain a familiar news story. Two High Courts have reached different answers on a legal issue. One party files a special leave petition, usually shortened to SLP. The Supreme Court declines to interfere in a short order. Did it resolve the disagreement for every court in India? To answer that question, find out whether leave was granted and what the judges actually said about the law.
+
+Article 136 of the Constitution gives the Supreme Court a discretionary power to grant special leave. The expression “special” matters because the Constitution leaves the Court a choice about which cases merit its attention. A person who has lost a case may request permission without acquiring an entitlement to another full hearing of the dispute.
+
+## Which decisions can come before the Court
+Article 136 refers broadly to a judgment, decree, determination, sentence or order in a cause or matter passed or made by a court or tribunal within India. It reaches civil and criminal proceedings and many kinds of specialist adjudication. Clause (2) excludes courts and tribunals constituted by or under laws relating to the Armed Forces from this particular jurisdiction.
+
+The difference between an administrative decision and an adjudicatory determination can therefore be important. A letter from an executive department refusing a request would usually call for an appropriate statutory challenge or judicial review. A subsequent High Court order dealing with that refusal could provide a judicial decision against which special leave is sought.
+
+In practice the Court generally expects parties to pursue ordinary remedies available under the governing law. It can pay particular attention to grave injustice, serious procedural unfairness and significant legal issues. A conflict between High Courts over the interpretation of legislation can make a case important beyond the parties. A manifestly unjust result affecting one individual can also raise a compelling concern.
+
+## What goes into the petition
+The Supreme Court Rules, 2013 contain distinct provisions for special leave petitions in civil and criminal proceedings. Orders XXI and XXII are useful places to start, alongside amendments and current filing directions. The petition identifies the decision under challenge, the relevant events, questions of law and grounds for intervention. Supporting documents allow the judges to understand the record on which the earlier court acted.
+
+A party disputing an eviction order might say the High Court applied a provision to premises expressly excluded from the statute. The relevant lease, statutory definition and findings about the property would help the Court see the claimed error. An argument that the landlord generally behaved badly could distract from the decisive legal point unless that conduct was itself material to the ruling.
+
+A petition may need accompanying applications concerning delay, exemption from a filing requirement or interim protection. Time limits and the rules for calculating them depend on the proceeding. Criminal cases involving a sentence of imprisonment raise particular questions of surrender and any request for exemption. Filing through an advocate on record is the ordinary route for represented parties. Eligible litigants can seek assistance from the Supreme Court Legal Services Committee.
+
+## The first hearing and the meaning of notice
+The Court can dismiss a petition at the initial hearing. It may also issue notice so the other side can respond. A respondent who has lodged a caveat in a matter where that procedure applies may be able to appear at an earlier stage. The order sheet shows who appeared and whether the judges restricted notice to a particular issue.
+
+For example, notice could be confined to the amount of compensation in a dispute where liability was already determined below. The order may also request records, permit a counter affidavit or list the matter with another case involving the same statutory provision. These directions tell readers what the judges want to examine next.
+
+Interim protection requires separate attention. The eviction order may remain executable despite the filing of the SLP or even the issue of notice. If the Court grants a stay subject to payment of monthly occupation charges, the precise condition, amount and starting date are crucial. A statement that the dispute is pending in Delhi gives neither party enough information about what can happen to the premises tomorrow.
+
+## Why a dismissal can have several meanings
+In Kunhayammed v State of Kerala, the Supreme Court explained the relationship between special leave, the doctrine of merger and the binding force of a declaration of law. Merger concerns which judicial decision ultimately governs once a higher forum has exercised appellate jurisdiction. The answer turns in part on which stage the Supreme Court reached.
+
+Where the Court refuses special leave without giving reasons, the challenged decision ordinarily continues to govern the parties. The refusal alone supplies no declaration that every proposition in the lower judgment is correct. Other courts considering a similar dispute must still identify the relevant binding authority.
+
+A reasoned refusal can have further consequences. The Court may state a legal principle that binds under Article 141, even though it has declined leave and the lower decision has not merged into an appellate judgment. Reasons bearing on the parties and the discipline of lower courts can also matter. A reader needs the exact language of the order to assess its reach.
+
+Once leave has been granted and the appeal is decided, merger ordinarily applies to the decision under appeal. A brief dismissal of the appeal can therefore have a different effect on the parties from a brief dismissal of the petition seeking permission. Whether the appellate order contains a rule for future cases remains a separate question.
+
+## What happens to a possible review
+A litigant may ask whether the High Court can still review its own decision after the Supreme Court refuses special leave. The absence of merger at the permission stage can leave room for review under the law governing that court. The Supreme Court discussed this issue again in Khoday Distilleries Ltd v Sri Mahadeshwara Sahakara Sakkare Karkhane Ltd.
+
+Any review still has to meet its own conditions. Time limits, prior proceedings, statements in a reasoned Supreme Court order and the grounds asserted for review all deserve attention. Withdrawing a petition can also carry consequences depending on the permission sought and recorded. A party contemplating successive remedies should disclose the full procedural history and obtain advice on the specific orders.
+
+## Reading the final result in context
+Return to the two High Courts that disagreed. If the Supreme Court simply refused leave in one case, a national legal controversy might still be open. If it granted leave and delivered a reasoned judgment settling the statutory question, the other High Court and courts elsewhere would have to apply the law declared by the Supreme Court to cases within its scope.
+
+The quickest reliable account of an SLP therefore includes the date and identity of the challenged decision, whether permission was granted, any limits on the issues heard and the final directions. When a short order appears online, check for a separate signed judgment or a linked case containing the reasons. A single line disposing of several connected petitions can make sense only when read alongside the principal decision.

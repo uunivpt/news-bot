@@ -1,0 +1,53 @@
+Why does voter turnout change after polling ends?
+Elections | vote | eci results acts
+Election-day turnout estimates draw on reports arriving from polling stations. A final comparison needs the number of electors, the votes included, the geographical area and the reporting time.
+
+## The last update on polling day is a snapshot
+At five in the afternoon, a news bulletin says 58 per cent of a constituency has voted. By late evening the figure rises to 64 per cent. A few days later a statistical release puts participation slightly higher again. The three figures may describe different stages of collecting information from the same election.
+
+A large constituency contains hundreds or even thousands of polling stations. Officials collect periodic information while voting continues. One station may report promptly, another may have an intermittent connection, and a third may be busy managing people who arrived together near the end of the day. The time shown on a dashboard tells you when the estimate was published or which reporting interval it concerns. It does not guarantee that every station supplied a complete return at that instant.
+
+Electors already in the queue at the appointed closing time must have an opportunity to vote under the prescribed arrangements. A line outside the gate can therefore produce votes recorded after the advertised closing hour. An observer who left at that hour saw only part of the station’s final activity.
+
+When a figure changes, ask what information was added, which stations were outstanding and whether the update uses the same definition. A change deserves an explanation, especially if it is large. The size of the change alone cannot identify its cause.
+
+## Which people form the denominator?
+For a simple turnout rate, divide the number who voted by the number of registered electors in the relevant population and multiply by 100. A constituency with 800,000 registered electors and 520,000 participants has turnout of 65 per cent. Each input needs a label because some election-day products cover only voting at polling stations, while a later publication may incorporate postal voting.
+
+A district’s population is a poor substitute for the electoral roll. Children are counted in a census. Some adult residents may be registered elsewhere. An elector can remain on a roll during an absence from the constituency. A percentage calculated against all adults living in an area would address a different question from official electoral turnout.
+
+The dates matter too. A draft roll, the roll after a revision and the electorate used for an actual poll can have different totals. If a report divides polling-day participation by a figure from an earlier registration campaign, it may disagree with the Election Commission’s percentage even when the vote count is identical.
+
+Suppose a town had 100,000 electors at one election and 70,000 voted. At the next election it has 120,000 electors and 78,000 vote. Participation in absolute numbers rose by 8,000, yet the rate fell from 70 to 65 per cent. The increase in the electorate outpaced the rise in votes. A claim that fewer people voted would be misleading in that example.
+
+## Where the polling station’s final account comes from
+The Conduct of Elections Rules, 1961 provide for a register of voters in Form 17A and an account of votes recorded in Form 17C at polling stations using voting machines. The presiding officer prepares the account when the poll closes. Under Rule 49S, polling agents present can receive an attested copy of the account.
+
+The register and the number of votes on the machine have related but distinct functions. Someone who completes the registration formalities can decide to leave without recording a vote. The prescribed account includes entries that allow relevant differences to be reconciled. Counting signatures alone is therefore a poor way to reconstruct a polling station’s recorded votes.
+
+At counting, the polling station records and the machine totals provide a basis for checking the result. The returning officer’s final result sheet in Form 20 records the constituency outcome in greater detail than a turnout tracker. For a claim about one polling station, establish the correct station number and whether a repoll changed which poll supplied the final figures.
+
+A local agent’s copy can help examine a specific concern. It cannot by itself provide all the returns in a parliamentary constituency. A reliable reconciliation needs coverage of the stations under discussion and clarity about the separate categories of votes included in each document.
+
+## How postal ballots and rejected votes affect comparisons
+A service voter may return a postal ballot from a distant posting. An election duty voter may already have voted at a facilitation centre. Some eligible absentee voters can participate through arrangements involving a home visit. An estimate based on voting machines at ordinary polling stations will miss those participants.
+
+Postal ballot totals have several stages. An issued ballot may never be returned. A returned packet can arrive too late or fail the required checks. A valid paper may record a choice for none of the above. For a particular published turnout figure, consult the notes explaining which of these categories are included.
+
+Adding the votes credited to the candidates alone can leave out participation recorded under other headings. A voter selecting NOTA has still taken part. Rejected papers may also be reported separately. If two totals differ, first make a list of the rows used in each calculation. It is often possible to locate a difference before making any assumption about the people who voted.
+
+## Why averaging percentages can mislead
+Consider two polling stations. At the first, 90 of 100 registered electors vote. At the second, 450 of 900 vote. The station turnout rates are 90 per cent and 50 per cent. Their simple average is 70 per cent, but the two stations together have 540 participants among 1,000 electors. The combined turnout is 54 per cent.
+
+The larger station carries more weight because more electors are registered there. To combine districts or phases of an election, add the underlying participant totals and elector totals before dividing. Multiplying a rounded percentage by an electorate may yield an approximate count, especially when many constituencies are involved. Use the actual counts when they are available.
+
+A rise from 54 to 60 per cent is six percentage points. Relative to the earlier rate, it is an increase of about 11.1 per cent. The two ways of describing the change use different denominators. Percentage points are generally easier for readers comparing turnout between elections.
+
+## What turnout can tell us about the result
+Suppose women’s turnout in a district exceeds men’s turnout by three percentage points. That does not establish that more women than men voted in absolute numbers. Check the registered totals in each group. A smaller group can have a higher participation rate and still contribute fewer votes.
+
+The same caution applies to claims about candidates. A polling station can register both a higher turnout and a larger total for one party than it did last time. The combined figures cannot reveal how the additional voters voted, whether previous participants changed sides or which electors moved into the area. Ballot secrecy limits the conclusions available from a table of neighbourhood totals.
+
+For a comparison across years, check whether delimitation changed the constituency, whether the election was a general election or a bypoll and whether exceptional events affected access to polling stations. Keep the publication date and the label attached to the figure. An election-night estimate can accurately describe what was known at that hour while a later statistical report gives the better measure of completed participation.
+
+If a discrepancy remains after matching the electorate, stations, postal categories and reporting stage, identify the exact numbers and ask the responsible election authority for its reconciliation. A precise question about an identifiable gap gives officials and readers a much better opportunity to establish what happened.

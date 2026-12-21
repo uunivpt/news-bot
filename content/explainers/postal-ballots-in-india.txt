@@ -1,0 +1,51 @@
+Who can cast a postal ballot in an Indian election?
+Elections | vote | eci acts results
+A postal ballot lets specified groups vote away from their usual polling station. The route depends on the voter’s eligibility, and a completed ballot must reach the returning officer in time.
+
+## Three voters away from their polling stations
+A teacher has been assigned to manage a polling station across the district. An armed forces member is posted far from home. An elderly voter with limited mobility would find it difficult to travel to the neighbourhood school on polling day. All three may be able to cast a paper ballot under special arrangements. They could receive and return their papers in quite different ways.
+
+In elections to the Lok Sabha and state legislative assemblies, voting away from the usual booth is an exception governed by law. Section 60 of the Representation of the People Act, 1951 provides for special procedures for specified classes of people. The Conduct of Elections Rules, 1961 explain the procedures in greater detail. Election Commission instructions and notifications identify arrangements applicable to particular groups and polls.
+
+Moving temporarily for work, attending university in another city or planning a holiday does not by itself create an entitlement to a postal ballot. A person in one of those situations should check their electoral registration well before the election. Starting with the constituency and the entry on the roll helps establish which election office is responsible.
+
+## A ballot can travel electronically in one direction
+Consider the armed forces member. People who qualify as service voters under the Representation of the People Act, 1950 have special registration provisions. The definition covers particular categories, including members of the armed forces of the Union and certain government personnel serving outside India. The technical term has a narrower meaning than anyone who works in a public service.
+
+Under the electronically transmitted postal ballot system, an election official can send the ballot materials through a secure electronic channel to an eligible service elector. The elector obtains the paper, records a choice in private and returns the completed materials physically. Describing this as an online election misses the distinction between delivering a blank ballot and accepting a completed vote.
+
+The system shortens the outward journey. The return journey still matters, especially when the voter is in a remote location. An elector should follow the instructions in the packet for attesting the declaration, using the covers and addressing the return. A photograph of the marked paper sent to an official by email would neither follow the prescribed procedure nor protect secrecy.
+
+Certain service voters can also use a separate proxy arrangement if they meet its conditions and complete the required process. In that case an appointed person casts the vote on the elector’s behalf. The distinction is important when a report refers loosely to every service voter as a postal voter.
+
+## What happens when the voter is running the election
+The teacher receives a duty order identifying where to report. The election team needs to know where the teacher is registered to vote as well as where the assignment is. An election duty certificate can be relevant where a person is deployed within the constituency in which they are entitled to vote and the prescribed conditions are met. It allows a different procedure at a polling station.
+
+For an election duty voter using a postal ballot, Form 12 is an important document. The relevant election office issues directions about the application and the facilitation centre where the voter can record a choice. Under Rule 18A, electors on election duty who opt for postal voting must cast their vote at the designated facilitation centre. Such arrangements can operate during training or other designated sessions.
+
+This explains a surprising feature of the figures announced at counting. Some votes classified as postal ballots were cast in a supervised centre a short distance from the counting venue. The word postal describes the legal category more broadly than the journey made by each envelope.
+
+## How a polling team can visit a home
+Special arrangements for absentee voters include categories of older electors and persons with benchmark disabilities. For example, in the 2024 Lok Sabha election the Election Commission offered eligible electors aged 85 or above and eligible electors with benchmark disabilities the option of voting at home. Check the rules and notified conditions for the election being reported, including the qualifying date and documentation.
+
+The process starts ahead of polling day. An eligible elector seeking the facility applies in the prescribed period using Form 12D, commonly with the assistance of a booth level officer. The returning officer examines eligibility. Once a postal ballot has been issued, the roll is marked to prevent a second vote at the ordinary polling station. A family should understand this consequence before treating the application as a backup travel plan.
+
+A polling team visits according to the notified arrangements. Officials establish identity and provide a private space for marking the ballot. Candidate representatives may be informed of the schedule and observe the procedure under the applicable instructions. The voter’s choice remains secret. A relative who helps someone arrange the visit has no general authority to decide whom that person votes for.
+
+There are also provisions for certain notified essential service personnel. Eligibility turns on the notification and the duty circumstances. Employment in a hospital or a transport organisation alone cannot establish that everyone working there qualifies for the facility in every election.
+
+## The declaration and the vote have different jobs
+A conventional postal ballot packet includes a declaration in Form 13A, a smaller cover in Form 13B for the ballot, a larger cover in Form 13C and instructions in Form 13D. The arrangement allows officials to examine the voter’s declaration separately from the marked paper.
+
+At scrutiny, an improperly completed declaration or a mismatch in the identifying particulars required by the rules can lead to rejection before the vote itself is examined. The rules provide for accepted declarations to be set apart before officials open the ballot covers. A clear vote can therefore fail to count if the accompanying paperwork fails a required check.
+
+The outer cover is especially important when parliamentary and assembly polls are held together. A voter may receive materials for two constituencies. Keeping the corresponding declarations and papers together helps each returning officer account for the correct election.
+
+A ballot paper can also be rejected on its own terms. A mark that makes it impossible to tell which candidate was chosen presents a different problem from a missing declaration. When a candidate challenges the number of rejected postal votes, ask which grounds were recorded and whether the objections concern the same set of papers.
+
+## From the receipt deadline to the final margin
+Rule 54A sets out the counting of votes received by post. The critical deadline concerns receipt by the returning officer before the hour fixed for the commencement of counting. A timely postmark cannot make a late arrival count. Envelopes arriving after the cutoff are dealt with separately under the rules.
+
+Imagine that a candidate leads by 220 votes in the voting machine totals. Of the accepted postal votes, that candidate receives 310 and the nearest opponent receives 570. The opponent has gained 260 votes relative to the leader, enough to finish 40 votes ahead if those are the only outstanding votes. The result depends on the difference between the two candidates’ postal tallies. The total number of envelopes received tells you little about that difference.
+
+For a close race, consult the returning officer’s final result sheet in Form 20 alongside the Election Commission’s constituency results. Check whether the public figures distinguish votes credited to candidates, choices for none of the above and rejected papers. A newspaper’s count of postal ballots issued can exceed the votes eventually credited because some voters never returned a packet, some packets came late and some failed scrutiny. Those are three different points at which a paper can leave the calculation.

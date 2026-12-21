@@ -1,0 +1,61 @@
+What is the basic structure doctrine in India?
+Law | court | constitution court
+Parliament can amend the Constitution, but an amendment cannot destroy its defining features. The Supreme Court developed this limit through a series of judgments.
+
+## The question behind the doctrine
+
+Imagine an amendment that keeps the words general election in the Constitution but lets the government decide, without any legal limit, whether voters will ever go to the polls again. Suppose it wins every vote required in Parliament and receives every necessary state ratification. Could the power to amend a democratic constitution extend to removing the very possibility of changing the government through elections?
+
+This hypothetical captures the concern behind the basic structure doctrine. Article 368 gives Parliament extensive power to change the constitutional text. The Supreme Court has interpreted that power as one of amendment within a continuing constitutional order. Some changes could be so destructive of that order that even a properly passed amendment exceeds the power available.
+
+The doctrine takes its name from the structure of the Constitution as a whole. There is no schedule listing protected features in numbered order. To understand how a particular feature acquired protection, it helps to follow the dispute in which judges had to decide what removing it would mean.
+
+## How a dispute about property reached a larger question
+
+Early constitutional litigation focused heavily on land reform. Legislatures sought to alter patterns of landholding, while affected owners invoked constitutional protections. Parliament responded partly through amendments designed to protect certain laws from legal challenges. Those disputes raised a question about Article 13, which limits laws inconsistent with fundamental rights.
+
+In Shankari Prasad and later Sajjan Singh, the Supreme Court accepted Parliament’s power to amend fundamental rights. In Golak Nath v State of Punjab in 1967, a majority took a different approach and restricted Parliament’s ability to abridge fundamental rights through future amendments. The use of prospective overruling helped avoid disturbing earlier amendments.
+
+Parliament then enacted the Twenty-fourth Amendment, expressly addressing its constituent power and the relationship between constitutional amendments and Article 13. Other changes dealt with property and measures intended to implement particular social objectives. By the time a challenge involving a religious institution in Kerala reached a large bench, the dispute concerned the reach of amending power across the entire Constitution.
+
+## What Kesavananda Bharati settled
+
+In 1973, thirteen judges decided Kesavananda Bharati v State of Kerala. The central conclusion associated with a seven to six majority was that Parliament could amend any part of the Constitution, including provisions on fundamental rights, while remaining unable to alter its basic structure in a destructive way. The judgment left considerable room for later interpretation.
+
+The separate opinions matter. Different judges described the protected features in different terms. Examples discussed included constitutional supremacy, the republican and democratic form of government, secularism, separation of powers and federal character. Quoting a list from a single opinion as a complete binding catalogue would give a misleading impression of how the case was decided.
+
+An amendment can change the details through which a principle operates. The relevant inquiry concerns the nature and effect of the alteration. A change to an electoral timetable presents a different constitutional question from a provision allowing incumbents to place themselves permanently beyond electoral accountability. Both may concern elections, but the effect on the underlying system differs sharply.
+
+## Why an election dispute became a test case
+
+In Indira Nehru Gandhi v Raj Narain in 1975, the Supreme Court considered a constitutional change affecting the legal treatment of an election dispute involving the Prime Minister. The Thirty-ninth Amendment had inserted Article 329A. Clause (4) attempted to deal with certain past elections in a way that displaced the ordinary legal framework and earlier adjudication.
+
+The Court struck down that clause. The judges’ reasoning touched on democratic government, equality, the rule of law and the constitutional roles of different institutions. The result showed the practical importance of examining how a provision resolves a specific dispute. A constitutional amendment can raise structural concerns even if its immediate operation is confined to a narrow class of people.
+
+For a reader comparing that case with a proposal today, specificity matters. Legislatures frequently change a law after a court has interpreted it. They may sometimes cure the legal defect identified in a judgment and change the law retrospectively within constitutional limits. Simply declaring the winner of a particular dispute while removing the applicable legal safeguards raises a different issue.
+
+## Can Parliament remove the limit itself?
+
+The Forty-second Amendment attempted, among other things, to insulate constitutional amendments from court challenges and declare that Parliament’s constituent power had no limitation. In Minerva Mills v Union of India in 1980, the Supreme Court invalidated the relevant additions to Article 368. Limited amending power was itself treated as part of the basic structure.
+
+The logic is easiest to see as a question about delegated authority. If an institution receives a power subject to limits, allowing it to abolish those limits by exercising that same power would make them ineffective. The ruling also underscored the significance of judicial review in a system governed by a supreme written Constitution.
+
+Minerva Mills also dealt with an expansion of Article 31C. The judgment emphasised the constitutional balance between fundamental rights in Part III and Directive Principles in Part IV. Both parts contribute to the constitutional project. Giving sweeping priority to one across the full range of the other raised concerns about destroying that balance.
+
+## What if a statute is placed in the Ninth Schedule?
+
+The Ninth Schedule contains laws given a form of protection through Article 31B. In I.R. Coelho v State of Tamil Nadu in 2007, a nine-judge bench examined the limits of that protection. The Court addressed constitutional amendments inserting laws into the Schedule after 24 April 1973, the date of the Kesavananda decision.
+
+Placing a law in the Schedule through such an amendment cannot provide absolute protection where the effect on rights damages the basic structure. The inquiry considers the impact of the protected measure on principles reflected in constitutional rights. Establishing an ordinary infringement of a right and establishing structural damage are distinct steps.
+
+This is also why the date and identity of the challenged measure matter. A lawyer may be questioning the constitutional amendment that conferred protection on a statute. A headline saying the court is reviewing a land law can miss the specific constitutional device being contested.
+
+## How to assess a new basic structure claim
+
+Start with the legal instrument. An ordinary statute is generally tested against constitutional provisions such as fundamental rights and the division of legislative competence. A broad appeal to basic structure does not ordinarily supply a standalone ground for striking down an ordinary law. Constitutional principles can still inform how a court interprets the relevant provisions.
+
+For an amendment, identify the claimed structural feature and the mechanism alleged to damage it. If the issue is judicial independence, for example, ask who acquires decision-making power, what safeguards remain and how the new arrangement affects independence in practice. In the National Judicial Appointments Commission case, the Court examined the actual design of the proposed appointments system when reviewing the Ninety-ninth Amendment.
+
+Finally, distinguish a party’s submission from a holding. A petition may describe a proposal as a threat to democracy. An interim order may leave the merits open. A final judgment may invalidate one provision and leave several others intact. Reading the operative order alongside the majority’s reasons helps establish both what changed and which constitutional principle did the work.
+
+There is room for disagreement about drawing these boundaries. Critics ask how unelected judges should identify limits absent from an explicit constitutional list. Defenders point to the danger of temporary parliamentary majorities disabling the institutions that hold them accountable. The strongest arguments on either side describe the precise change under review and explain why the remaining safeguards would or would not be adequate.

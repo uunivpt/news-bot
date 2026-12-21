@@ -1,0 +1,50 @@
+Can the Supreme Court review its own final judgment?
+Judiciary | court | constitution acts court
+Article 137 permits the Supreme Court to review its decisions on limited grounds. A curative petition is an exceptional safeguard against grave injustice after the review process.
+
+## How a concluded case returns to the same court
+Consider a judgment that dismisses an appeal on the ground that a document was never filed. The court record contains the document, complete with the filing endorsement, and the result appears to have turned on its absence. Now consider a different complaint. The judges read the document, discussed it at length and preferred an interpretation the losing party considers wrong.
+
+Those two complaints illustrate the difficulty of designing a review procedure. Courts need a way to correct an obvious mistake. Parties also need to know when they can rely on an adjudication and organise their affairs around it. Unlimited rehearings would undermine the value of a final decision, particularly for the party who has already spent years defending it.
+
+Article 137 of the Constitution empowers the Supreme Court to review a judgment it has pronounced or an order it has made. The power is subject to parliamentary legislation and rules made under Article 145. Order XLVII of the Supreme Court Rules, 2013 supplies important details. The jurisdiction belongs to the Supreme Court itself, so the applicant is asking the institution that decided the case to reconsider its own work.
+
+## Three grounds in civil proceedings
+For a civil proceeding, the Supreme Court Rules refer to the grounds in Order XLVII Rule 1 of the Code of Civil Procedure, 1908. One concerns discovery of new and important material which, despite due diligence, was outside the applicant's knowledge or could not be produced when the decision was made. The applicant should explain when the material became available, what searches had been made and why it could affect the result.
+
+Imagine an official register was inaccessible after a flood and the responsible office documented unsuccessful attempts to retrieve it. When a restored entry eventually emerges, an applicant can explain both the earlier obstacle and the significance of the entry. A paper found in an unchecked office drawer raises a harder question about whether reasonable efforts were made at the right time.
+
+Another ground is a mistake or error apparent on the face of the record. The distinction between an obvious error and an argument requiring extensive reasoning has occupied many courts. A clear discrepancy between an undisputed entry and a finding may support review. A demand to compare two plausible readings of lengthy testimony usually resembles an appeal.
+
+The civil rule also refers to any other sufficient reason. Judicial decisions have placed limits on how this provision operates. A useful discussion appears in Kamlesh Verma v Mayawati, where the Supreme Court collected principles about circumstances in which review may or may not be maintained. The judgment helps explain why repeating an argument the Court has already considered generally achieves little.
+
+## Criminal review and the special position of death sentences
+For criminal proceedings the Supreme Court Rules identify an error apparent on the face of the record as the ground for review. A claim must engage closely with the decision and the material before the Court. The gravity of the consequences makes the accuracy of the record particularly important.
+
+The ordinary method of deciding a review petition is circulation to judges, unless the Court orders otherwise. That means a decision can be made on the papers without oral argument in an open courtroom. As far as practicable the petition goes to the judges who delivered the judgment or order. Changes in judicial office can affect whether the same bench is available.
+
+Death sentence cases have a distinct safeguard. In Mohd Arif v Registrar, Supreme Court of India, a Constitution Bench in 2014 required an open court hearing by a bench of at least three judges for review petitions in death sentence cases. This explains why reports of an oral review hearing in that setting cannot be generalised to every criminal or civil review petition.
+
+## The filing clock and the effect of an application
+Order XLVII sets a period of thirty days from the judgment or order sought to be reviewed for filing a review petition. The applicable rules on computation and any application concerning delay deserve immediate attention. A party waiting for a public statement, a translated summary or a meeting with another affected person could lose valuable time.
+
+The petition must clearly state its grounds. The Supreme Court Rules include certification requirements for an advocate on record. A filing should distinguish the alleged error from earlier submissions, point the judges to relevant pages and explain the correction sought. An applicant who needs help with cost or representation can enquire about eligibility through the Supreme Court Legal Services Committee.
+
+Unless an operative order provides protection, an application for review does not automatically suspend the judgment. A direction to pay compensation within a set period may continue to run. If a court agrees to hear a review or issues notice, look for a separate direction about implementation. The original result changes only to the extent the Court actually orders.
+
+## Why a curative petition exists
+After a review has been disposed of, the rules preclude a further review application in the same matter. In Rupa Ashok Hurra v Ashok Hurra, decided in 2002, the Supreme Court recognised a very narrow power to prevent abuse of its process and cure a gross miscarriage of justice. Order XLVIII of the Supreme Court Rules addresses curative petitions.
+
+The judgment described serious defects that can justify consideration. A person whose interests were adversely affected might never have been joined or heard. A party might have been treated as served despite receiving no notice. Another concern arises when a judge fails to disclose a connection with a party or the subject that creates a reasonable apprehension of bias and the decision adversely affects the applicant.
+
+These examples concern the integrity of the adjudication. A losing party who believes a different judge would have valued property more generously faces a very different issue. Curative jurisdiction is deliberately exceptional because every successful application unsettles a decision that has already passed through review.
+
+## The additional scrutiny before another hearing
+The curative procedure requires close attention to the earlier review proceedings. The rules call for specific statements about the grounds previously raised and the disposal of the review, alongside certification by a senior advocate and an advocate on record. The procedure contemplates filing within a reasonable time after the review decision. The circumstances and current judicial directions should be checked where the earlier review was heard in open court.
+
+The initial circulation includes the three senior most judges and, where available, the judges who delivered the judgment complained of. A majority must conclude that a hearing is needed before the matter proceeds to that stage. This preliminary assessment helps explain how a curative petition can be disposed of without a fresh round of public arguments.
+
+## Which result should readers rely on?
+When a report announces a review, establish whether someone has merely proposed to file, whether papers have been registered, whether the Court has agreed to reconsider the decision or whether it has actually changed the result. Each is a separate event. A correction of a clerical slip can also follow a different procedure from reopening the reasoning on a substantive issue.
+
+If the Court allows a review in part, compare the original and later operative paragraphs. A judgment affecting several parties may be altered only for one applicant, or a modification may concern the time for compliance while the legal principle remains intact. The safest account of the outcome identifies exactly which sentence, direction or finding now governs and what the parties must do next.

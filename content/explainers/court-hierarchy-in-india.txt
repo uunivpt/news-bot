@@ -1,0 +1,52 @@
+How do the different courts in India fit together?
+Judiciary | court | constitution acts court
+India has an integrated judicial system. The subject of a dispute, the place it arose and the governing law help determine where it begins and how it can travel.
+
+## Three cases from the same intersection
+A delivery van hits a stationary scooter outside a shop. The injured rider seeks compensation. Police investigate an allegation of dangerous driving. The shopkeeper has a separate complaint about the municipal order that closed the pavement outside the shop. Each dispute involves the same few metres of road. Each could begin before a different decision maker.
+
+A motor accident compensation claim could go to a Motor Accidents Claims Tribunal established under the Motor Vehicles Act, 1988. A prosecution could be heard by a criminal court. A challenge to the municipal order might follow a local statutory remedy or, in appropriate circumstances, reach a High Court exercising its writ jurisdiction. The address alone cannot tell you where to look for the proceedings.
+
+Most diagrams of the Indian judiciary put the Supreme Court at the top, High Courts below it and district and other subordinate courts underneath. That picture explains important relationships of supervision and precedent. To trace a real dispute you also need to know which law gives each institution power to hear that kind of case.
+
+## Where judges first hear the evidence
+In an ordinary civil suit, one party asks a court for a remedy against another. A buyer might claim repayment for goods never delivered. A landowner might ask for a declaration of title and an injunction against interference. The court identifies the disputed issues, hears evidence where necessary and decides what relief, if any, follows.
+
+Section 9 of the Code of Civil Procedure, 1908 gives civil courts broad authority over suits of a civil nature unless jurisdiction is expressly or impliedly barred. Other provisions and local laws help determine which civil court should hear a particular suit. The value of the claim, location of property and connections of the parties or transaction to the territory can all matter.
+
+Criminal proceedings follow a different allocation of work. Under the Bharatiya Nagarik Suraksha Sanhita, 2023, judicial magistrates and Courts of Session have distinct roles. The classification of the offence and any special law help determine which court conducts the trial. A magistrate may handle important preliminary steps in a case that will eventually be tried by a Sessions Judge. Older pending proceedings can remain subject to the earlier procedural code under the transition provisions.
+
+## Why two names can appear on one courtroom door
+A board reading District and Sessions Judge reflects two possible capacities. The district judge exercises civil functions, while the sessions designation refers to criminal work. A judicial officer can hold both roles. The papers for a specific case will indicate the jurisdiction being exercised, the procedural law and the relief sought.
+
+Within a district there may be several establishments, additional judges, civil judges and magistrates working at different locations. Special courts can hear matters designated by legislation. A family court, for instance, can have jurisdiction over specified family disputes in an area for which it has been established. Its procedure may place particular emphasis on efforts at settlement.
+
+The district administration has its own officers with similar sounding names. A District Magistrate performs executive functions and can exercise statutory powers concerning public order. A District Judge belongs to the judiciary. If a report says the district has issued a prohibition order, identify the signatory before describing the order as a judicial ruling. The route for challenging it may depend on that distinction.
+
+## What the High Court adds
+Article 214 provides for a High Court for each state, and Article 231 allows a common High Court for two or more states or for states and a Union territory. A High Court can also sit at several benches. A bench outside the principal seat remains part of that High Court, with work allocated under the applicable arrangements.
+
+High Courts decide civil and criminal appeals where the law provides for them. Some also hear certain civil suits from the beginning under their original jurisdiction. Under Article 226 they can issue writs, including to enforce fundamental rights. Under Article 227 they exercise superintendence over courts and tribunals within their territories, subject to a constitutional exception concerning the Armed Forces.
+
+These powers serve quite different purposes. An appeal might permit a detailed examination of testimony and documents. Supervisory intervention generally addresses serious defects in the way a subordinate forum exercised its authority. The heading of a High Court order often identifies which power a party invoked. That heading can explain why the judges declined to rehear a factual dispute.
+
+## How tribunals fit into the map
+Legislatures have assigned particular disputes to specialist bodies dealing with matters such as taxation, public employment and environmental issues. A tribunal may include members with technical expertise alongside judicial members. Its founding statute defines the cases it can take, the remedies it can grant and the next forum available to a dissatisfied party.
+
+Consider an assessment made by a tax official. The first review of that decision may occur within the tax administration. A specialist appellate tribunal may then determine contested issues. A further statutory appeal to a High Court may depend on a substantial question of law. The relevant tax statute and the period of assessment are essential to identifying the exact path.
+
+Constitutional judicial review remains significant. In L. Chandra Kumar v Union of India, the Supreme Court examined the role of tribunals established under Articles 323A and 323B and preserved scrutiny by the High Courts. A report about a particular tribunal should still identify its own governing statute. Appeal routes across the tribunal system vary considerably.
+
+## When a dispute reaches the Supreme Court
+The Supreme Court has several entry points. It hears certain constitutional disputes between governments under Article 131 and petitions to enforce fundamental rights under Article 32. It hears appeals under constitutional and statutory provisions. Article 136 gives it a discretionary power to grant special leave to appeal, subject to the exception in that article.
+
+For the scooter rider, a statutory appeal from a compensation award might first lie to the High Court under Section 173 of the Motor Vehicles Act, subject to the conditions there. A later request for special leave would call for a separate judicial decision on whether the Supreme Court should hear the appeal. Many cases finish well before that stage.
+
+A case can influence the whole country without every similar dispute travelling to Delhi. Under Article 141, the law declared by the Supreme Court binds all courts within India. A local judge can apply a principle from an earlier Supreme Court ruling while determining the facts of a new claim.
+
+## Following the paper trail across courts
+Each forum can assign a fresh case number. Start with the latest signed order and look for a reference to the decision under challenge, including its date, issuing court and earlier case number. Those details are more reliable than a search for a party name that may be abbreviated or spelt differently in different records.
+
+Read the last paragraphs for the destination of the dispute. A court might affirm an earlier order, modify compensation, set aside a conviction or send a matter back for a fresh hearing. A remand can close the appeal on the higher court's list while reopening work below. In the intersection example, even a final compensation award would leave the separate prosecution and municipal dispute to follow their own courses.
+
+Where several proceedings concern one event, draw a separate line for each remedy. Mark the decision maker, the last order and any pending challenge on that line. This simple device helps explain how two courts can announce different outcomes on the same afternoon without contradicting one another.

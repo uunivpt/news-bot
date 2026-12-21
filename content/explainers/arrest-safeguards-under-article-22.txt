@@ -1,0 +1,57 @@
+What safeguards apply when the police arrest someone in India?
+Fundamental rights | court | constitution acts court nalsa
+Article 22 protects the right to know the grounds of an ordinary arrest, consult a lawyer and appear before a magistrate within a defined time. The criminal procedure law adds duties to document custody and inform a nominated person.
+
+## What changes when someone is arrested?
+
+Suppose a shopkeeper goes to a police station to answer questions about a missing delivery. At first she is asked to identify a signature on a receipt. Later an officer says she is under arrest. Her brother arrives that evening and learns that she will be taken to court the next day. What records should exist, and which legal protections apply from the moment of arrest?
+
+Article 21 requires a procedure established by law before a person can be deprived of life or personal liberty. Article 22 adds particular safeguards surrounding arrest and detention. For ordinary criminal proceedings, the Bharatiya Nagarik Suraksha Sanhita, 2023, commonly called the BNSS, contains detailed procedural requirements. It came into force on 1 July 2024 subject to the notified exceptions. Savings provisions can keep the older Code of Criminal Procedure relevant to earlier proceedings.
+
+A request to provide information, a formal notice to appear and an arrest have different consequences. The name written at the top of a document may leave a factual dispute about when a person actually lost the freedom to leave. An accurate timeline, including the time officers said the person was in custody and the time recorded in the arrest memorandum, helps a court examine that question.
+
+## When can the police arrest without a warrant?
+
+Section 35 of the BNSS identifies circumstances in which a police officer may arrest without a warrant. The conditions vary with the suspected offence and the information available. In an important category of cognizable offences punishable by up to seven years, the officer must have reason to believe the person committed the offence and must consider why arrest is necessary on one of the statutory grounds.
+
+Those grounds include preventing further offending, enabling proper investigation, preventing interference with evidence or witnesses and ensuring appearance before court where that would otherwise be uncertain. The section requires written reasons in the circumstances it specifies. A report naming a suspect by itself cannot answer the separate statutory question of necessity in cases governed by this test.
+
+Where arrest is unnecessary under Section 35(1), the officer must issue a notice directing the person to appear. A person who complies and continues to comply has protection against arrest for that offence unless the officer records reasons for concluding that arrest is required. The language of the notice, compliance with it and any subsequent recorded reasons can therefore be central to reviewing an arrest.
+
+## How the grounds should reach the arrested person
+
+Article 22(1) requires a person who is arrested to be informed as soon as may be of the grounds of arrest. Section 47 of the BNSS requires an officer or other person making an arrest without a warrant to communicate full particulars of the offence or other grounds forthwith. An arrest under a warrant has its own requirements, including notification of the substance of the warrant and showing it if required.
+
+The grounds matter because the arrested person needs to understand the factual basis of the action and make meaningful use of legal assistance. A list of statutory numbers may tell a lawyer the category of offence while leaving the accused unable to identify the alleged conduct. Language, comprehension, timing and the actual material communicated can all matter in a challenge.
+
+Supreme Court decisions have examined how written grounds must be supplied, including in cases involving special laws. Check the latest binding directions applicable to the arrest and any exceptional procedure they allow. A useful record will distinguish written grounds given to the arrested person, the internal reasons an officer recorded for making the arrest and the allegations in the initial police report. These documents serve different functions.
+
+## Who gets told and what should be recorded?
+
+Section 36 requires officers making an arrest to carry clear identification and prepare a memorandum of arrest. A family member or a respectable member of the locality where the arrest occurs should attest the memorandum, and the arrested person should countersign it. These requirements help establish who made the arrest and when the person came into custody.
+
+Under Section 48, information about the arrest and place of detention must be given forthwith to a relative, friend or other nominated person and to the designated police officer in the district. The person arrested must be informed of the right to have someone notified upon being brought to the station. The law also requires a record of whom the police informed. The magistrate has a duty to satisfy themselves that the relevant requirements were followed.
+
+For the shopkeeper’s brother, learning that she is safe at a particular station is one thing. Finding out the legal grounds for her arrest so that she can instruct counsel is another. A phone call to a family member cannot by itself establish that officers fulfilled the distinct duty of communicating the grounds to the arrested person.
+
+## Access to a lawyer and medical protection
+
+Article 22(1) protects the right to consult and be defended by a legal practitioner of one’s choice. Section 38 of the BNSS gives an arrested person the right to meet an advocate of their choice during interrogation, although it does not require the lawyer’s presence throughout the interrogation. Article 20(3) separately protects an accused person against being compelled to be a witness against themselves.
+
+A person in custody is among the categories eligible for legal services under Section 12 of the Legal Services Authorities Act, 1987, subject to the statutory framework. A family can approach the District Legal Services Authority for help locating legal assistance. The first appearance before a magistrate is an important occasion to raise a lack of access to counsel.
+
+The BNSS also addresses health and safety in custody. Section 53 provides for medical examination soon after arrest and recording injuries or marks of violence and their approximate age. A copy of the report must be furnished to the arrested person or the person nominated by them. A contemporaneous medical record can be critical if an allegation of mistreatment later arises.
+
+## The clock for production before a magistrate
+
+Article 22(2) requires production before the nearest magistrate within twenty-four hours of arrest, excluding the time necessary for the journey from the place of arrest to the magistrate’s court. Detention beyond the permitted period requires the authority of a magistrate. The clock runs from arrest. A change of calendar date or the beginning of the next office day does not start a fresh period.
+
+Imagine an arrest at 6 pm on Tuesday and a journey that genuinely takes one hour. For purposes of this simplified calculation, the constitutional outer limit would fall at 7 pm on Wednesday. The police are also required to proceed without unnecessary delay. The numerical limit is no general entitlement to hold a person for the entire period.
+
+At the hearing, a magistrate examines the request for further custody and the applicable legal requirements. A remand order concerns custody during proceedings. It leaves the question of guilt to the proper adjudicatory process. Bail has its own rules. Section 47 also requires information about the right to bail in the circumstances it covers for bailable offences.
+
+## Which cases require a different legal framework?
+
+Article 22(3) sets out exceptions to the first two clauses for enemy aliens and people arrested or detained under laws providing for preventive detention. Preventive detention has a distinct constitutional framework, including provisions on communication of grounds, representation and review. Children alleged to be in conflict with law come under a separate juvenile justice process with additional protections.
+
+In a real case, the most useful starting materials for qualified legal counsel are the custody timeline, the law invoked, the grounds furnished, the arrest memorandum, notification details and the first judicial order. Those records allow each safeguard to be examined separately and promptly, without confusing an accusation with a conviction.

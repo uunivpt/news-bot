@@ -1,0 +1,63 @@
+How does India amend its Constitution?
+Law | house | constitution lok rs gazette
+Most constitutional changes need special majorities in both Houses. A defined group of changes also needs ratification by at least half the state legislatures.
+
+## Why a vote tally can be misleading
+
+A television graphic says that a constitutional amendment won 300 votes in favour and 160 against in a House with a total membership of 540. The supporters outnumber the opponents by a comfortable margin. Yet on those hypothetical figures an amendment under Article 368 would fail. To understand why, a reader needs to know how many people belong to the House and how many actually voted.
+
+Constitutions face a practical problem. Rules that can never change may become unworkable, while rules that any passing majority can rewrite may offer little security. India uses different procedures for different subjects. The appropriate route depends on which constitutional provisions a proposal affects. The political importance of a proposal alone cannot tell you which majority applies.
+
+Begin by finding the bill as introduced and the text finally put to the vote. A broad promise to reform elections or change the structure of government could involve ordinary legislation, constitutional amendment or a combination of both.
+
+## Identify the legal route first
+
+Article 368 sets out Parliament’s constituent power and the procedure for using it. Through this process Parliament may add to, vary or repeal provisions of the Constitution within the limits recognised by constitutional law. A bill for this purpose can begin in either the Lok Sabha or the Rajya Sabha. It can be introduced by a minister or by a private member.
+
+Some provisions expressly permit a change through legislation outside Article 368. Article 4, for instance, deals with laws made under Articles 2 and 3 involving states and territory. Such laws can make necessary amendments to the First and Fourth Schedules and include related provisions without being treated as amendments for the purposes of Article 368.
+
+That route has its own conditions. Under Article 3 a bill needs the President’s recommendation and certain proposals must be referred to the affected state legislature for its views. Asking a legislature for views under that provision differs from obtaining formal ratification under Article 368. Headlines about a state rejecting a proposal can obscure this distinction.
+
+## Apply both majority tests in each House
+
+For an Article 368 amendment, the number voting in favour must exceed half the total membership of the House. It must also reach at least two thirds of the members present and voting. Both tests apply independently to each House. Passing one test by a large margin cannot compensate for failing the other.
+
+Return to the imagined House of 540. More than half requires at least 271 affirmative votes. With 460 members voting, two thirds comes to just over 306, so 307 affirmative votes are needed. The 300 supporters clear the first threshold and miss the second. Rounding a fraction down would wrongly treat a figure below two thirds as sufficient.
+
+Now imagine that only 360 members vote, with 260 in favour and 100 against. Two thirds of 360 is 240. Supporters clear that threshold but fall short of the required majority of the total membership. Members who abstain can affect the number counted as present and voting without reducing the total membership test.
+
+A live attendance figure therefore tells only part of the story. Look for the division record, the relevant House’s total membership and the stage at which the vote occurred. A vote on taking up a proposal, an amendment to a clause and the final passage of a bill can produce different numbers.
+
+## What happens when the Houses disagree
+
+Each House must pass the same constitutional amendment text by the prescribed majorities. The joint sitting mechanism associated with certain ordinary bills cannot resolve a deadlock under Article 368. A strong majority in the larger House gives the government no way to combine the two voting totals and declare success.
+
+Suppose the second House supports a proposal only after removing a particular clause. Agreement on the overall policy leaves work still to do. The changed text must secure the necessary approval from the first House as well. Follow the formal messages between the Houses and check the version transmitted after the vote.
+
+There is a political consequence to this design. Negotiations with parties represented strongly in the Rajya Sabha can shape the terms of a constitutional change even when the government commands a comfortable majority in the Lok Sabha. The voting records provide a way to trace where a compromise entered the text.
+
+## When states have a formal vote
+
+The proviso to Article 368(2) lists changes requiring ratification by resolutions of at least half the state legislatures before the bill goes to the President. The list includes the election of the President, the extent of Union and state executive power under specified articles, certain provisions concerning the higher judiciary, the distribution of legislative powers, the Seventh Schedule lists and the representation of states in Parliament.
+
+The amendment procedure itself also receives this protection. Article 279A, which concerns the Goods and Services Tax Council, appears in the list. Read the current text of the proviso for its precise coverage. A proposal that affects state budgets in a general economic sense does not necessarily change one of the constitutional provisions identified there.
+
+The threshold counts states rather than population. A resolution from a smaller state contributes as much to the count as one from a larger state. A statement by a Chief Minister supporting the proposal is politically significant, but the formal evidence of ratification is a legislative resolution. Where the state legislature has two Houses, check the proceedings of both.
+
+State legislatures cannot initiate an Article 368 bill themselves or insert their preferred wording into Parliament’s bill through a ratification resolution. They can press for changes through political negotiations before Parliament settles the text.
+
+## Read the Act after assent
+
+Once the required procedure has been completed, Article 368 directs that the President shall give assent. The published Constitution Amendment Act supplies the legal wording. Its number can differ from the number on the bill introduced in Parliament because all introduced proposals do not become Acts. Search by subject and year as well as by number.
+
+The Constitution (One Hundred and First Amendment) Act, 2016 illustrates why reading beyond the headline matters. The amendment established the constitutional framework for goods and services taxation. It added provisions including Article 246A on legislative competence and Article 279A on the Council. Separate legislation and implementation steps were needed to operate the tax system.
+
+An amendment may itself contain a commencement provision or allow different provisions to start on appointed dates. If the question is when a new institution acquired power, look for the relevant commencement notification and any implementing law rather than relying solely on the date of assent.
+
+## The further question of constitutional limits
+
+A procedurally successful amendment can still face judicial review. In Kesavananda Bharati v State of Kerala, the Supreme Court recognised that Parliament’s amending power cannot destroy the Constitution’s basic structure. This is a substantive question distinct from whether the required votes and state resolutions were obtained.
+
+A challenge can also concern procedure, for example whether a proposal needed state ratification because of the change it actually made. Read the court’s reasoning and operative directions before concluding that the entire amendment stands or falls. A judgment can address only particular clauses.
+
+For a specific proposal, a useful working file contains the final parliamentary text, both division results, any required state resolutions, the Gazette publication and subsequent orders affecting operation. Those records allow a reader to distinguish a proposal with broad political backing from a change that has cleared every applicable legal step.

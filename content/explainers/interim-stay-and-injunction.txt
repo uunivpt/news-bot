@@ -1,0 +1,49 @@
+What changes when a court grants a stay or temporary injunction?
+Justice system | court | acts court constitution
+Interim relief can pause enforcement, restrain a particular act or preserve a disputed situation while a court hears the case. The wording of the order determines who must do what and for how long.
+
+## A mango orchard at the centre of a dispute
+Two cousins claim the same strip of farmland. One plans to cut down a row of mature mango trees and sell the timber. The other produces a deed and asks a civil court to prevent the cutting until it can decide where the boundary lies. Survey records, witness evidence and the history of the property may take months to examine. A tree can come down in an hour.
+
+A temporary order can protect the practical value of the eventual decision. If the trees disappear and the claimant later succeeds, a declaration of title will have little effect on the next harvest. Yet stopping all cultivation for years could destroy income for a family that is ultimately found entitled to the land. A judge has to consider the risks of acting and of waiting.
+
+This example captures the central tension in interim relief. A court may need to make a consequential decision with incomplete evidence. It can limit the act prohibited, impose safeguards and return to the issue as better information becomes available. An early order protecting the orchard leaves room for either cousin to prevail at trial.
+
+## Identify exactly what has been paused
+A stay commonly suspends a proceeding, the operation of a decision or a step in its enforcement. An injunction directs a person to refrain from doing something or, in appropriate circumstances, to take a specified action. Headlines often use the terms interchangeably. The legal effects follow from the directions themselves and the jurisdiction in which they were issued.
+
+Consider an appeal against a money decree. A stay of execution may prevent the decree holder from taking steps to recover the sum through the executing court for the time being. The finding that led to the decree may remain on the record. A court setting the decree aside would take a different step. The Supreme Court explained the distinction between staying the operation of an order and quashing it in Shree Chamundi Mopeds v Church of South India Trust Association.
+
+In the orchard case, a prohibition on cutting the identified trees could leave both parties free to present their claims, permit an inspection by a surveyor and allow routine maintenance. An order directing parties to maintain the existing state of possession could have a different reach. Locate the land description, date and particular activity covered before reporting that work on the whole property has stopped.
+
+## What a judge asks before protecting the property
+In ordinary civil litigation, Order XXXIX of the Code of Civil Procedure, 1908 deals with temporary injunctions and interlocutory orders. Rules 1 and 2 identify circumstances in which protection may be sought, including certain risks to disputed property and threatened injury. Courts commonly examine a prima facie case, the balance of convenience and the risk of irreparable injury.
+
+A prima facie case calls for a credible issue requiring investigation. The claimant might show the deed, a map and recent photographs of preparations to fell the trees. The other cousin could respond with a later survey or an agreement permitting removal of diseased trees. The judge considers whether the claim warrants protection while the contested facts are examined.
+
+The balance of convenience compares the harm likely to follow from granting or refusing relief. Healthy fruit trees left standing for a few weeks could preserve income for whoever wins. A dangerously unstable tree leaning over a neighbour’s house raises another concern. A limited order allowing supervised removal of that tree could protect both the neighbour and the disputed orchard.
+
+Irreparable injury usually concerns harm for which money would be an inadequate remedy. A missed sale of standard goods might be measurable through invoices and market prices. Replacing a mature orchard could involve years of uncertain yields, changes to the land and the loss of particular varieties. The applicant needs to explain these practical consequences. Merely repeating the three legal expressions tells a court little about the risk.
+
+## What happens when only one party is heard
+Under Order XXXIX Rule 3, the ordinary course is to give the other side notice before granting an injunction. Delay can sometimes defeat the very purpose of the application. A judge shown credible evidence that a cutting crew is already at the orchard may consider temporary protection before the other cousin can be heard. Such an order is commonly described as ex parte.
+
+The rule requires reasons to be recorded for proceeding without notice and provides for prompt supply of the relevant papers to the other side, along with an affidavit of compliance. Those requirements give the affected party a chance to see what persuaded the judge and to challenge the account on which urgent relief was granted.
+
+Rule 3A requires the court to endeavour to dispose of the injunction application within thirty days after granting an injunction without notice. If unable to do so, the court must record its reasons. That provision concerns disposal of the application. A reader should be wary of assuming that every such injunction automatically vanishes on the thirtieth day.
+
+Rule 4 allows a dissatisfied party to apply to discharge, vary or set aside an injunction, subject to the conditions it specifies. A respondent who has evidence of a serious omission in the original application can raise it through the court process. Acting unilaterally on a belief that the original order was mistaken can have serious consequences.
+
+## An appeal and a stay application do different jobs
+Order XLI Rule 5 of the Code addresses stay in the context of civil appeals from decrees. Filing an appeal alone ordinarily leaves the decree capable of execution. A party seeking a stay needs an order to that effect. The rule identifies considerations including substantial loss, absence of unreasonable delay and security for performance of the eventual order.
+
+The appellate court might require a deposit, security or an undertaking. Check whether protection begins immediately, is conditional on compliance by a date or lapses on default under the express terms. An order extending the time for a deposit may change the practical position again. The appeal number alone tells none of this story.
+
+Different statutes can impose their own conditions on appeals and interim powers. Constitutional proceedings, criminal matters and specialist tribunals may follow different rules. A reader following a challenge to a tax demand or a criminal investigation should establish the relevant provision before borrowing the civil injunction framework from a property dispute.
+
+## Read the timeline as carefully as the command
+Write down the person bound, the conduct covered, the condition attached and the event that ends protection. “Until the next date”, “until further orders” and “during the pendency of the suit” raise different questions. Obtain the order passed at the next hearing. It may expressly continue protection, modify a restriction or dispose of the application.
+
+In a direction to maintain status quo, identify what the court says must stay unchanged. Possession of the land, the nature of the property and the ownership entry in an official register describe different things. If the existing condition itself is disputed, photographs, inspection reports and the court’s earlier findings may matter. A party facing genuine uncertainty should seek legal advice about clarification promptly.
+
+For the two cousins, a report can now say exactly what remains possible. A court has temporarily barred felling of trees on the disputed strip, permitted routine care and fixed a hearing for the other side. It has yet to decide the boundary. That account lets a buyer, worker or neighbour understand the immediate restriction without mistaking temporary protection for an award of ownership.
