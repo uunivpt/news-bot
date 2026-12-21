@@ -1,0 +1,26 @@
+.story-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-block-start: 1.25rem;
+}
+.story-tools > :is(a, button) {
+  padding: .45rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  color: var(--ink);
+  background: var(--card);
+  font-size: .875rem;
+}
+.story-tools > :is(a, button):hover { text-decoration: underline; }
+.art [id^="story-"] { scroll-margin-top: 1rem; }
+
+@media print {
+  #hd, footer, .story-tools, .article-share, .privacy-consent, .skip-link, .ins.adsbygoogle,
+  body > aside, body > dialog, [data-ph-share] { display: none !important; }
+  html, html body, main, article.art { color: #000 !important; background: #fff !important; }
+  main.wrap, article.art { width: auto !important; max-width: none !important; padding: 0; margin: 0; }
+  .art a { color: #000 !important; text-decoration: underline; }
+  .art img { max-height: 65vh; object-fit: contain; }
+  .art figure { break-inside: avoid; }
+}

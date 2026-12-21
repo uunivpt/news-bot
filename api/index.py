@@ -1003,6 +1003,14 @@ def _article_html(row):
  repeated_lead=re.sub(r"\s+"," ",body).strip()==re.sub(r"\s+"," ",summary).strip()
  lead_html="" if repeated_lead else '<p class="dek">'+render_inline_markdown(summary)+'</p>'
  paras="".join(f"<p>{render_inline_markdown(p.strip())}</p>" for p in re.split(r"\n+",body) if p.strip())
+ word_count=len(body.split())
+ minutes=max(1,(word_count+199)//200)
+ reading_time=f'<span>{minutes} min read</span>' if word_count else ''
+ jumps=['<a href="#story-text">Read story</a>']
+ if visual_html:jumps.append('<a href="#story-data">Charts and data</a>')
+ if history_html:jumps.append('<a href="#story-updates">Updates and corrections</a>')
+ if source_url:jumps.append('<a href="#story-source">Original source</a>')
+ jump_links="".join(jumps)
  photo_html=""
  if photo_url:
   caption=""
@@ -1030,25 +1038,26 @@ def _article_html(row):
 <meta property="og:url" content="{html.escape(canonical)}"><meta property="og:image" content="{html.escape(image)}">{image_size}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(summary[:200])}"><meta name="twitter:image" content="{html.escape(image)}">
 <meta property="article:section" content="{html.escape(category)}">{og_published_meta}{og_modified_meta}
-<link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/home-critical.css?v=reader4"><link rel="stylesheet" href="/assets/share.css?v=phshare2">
+<link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/home-critical.css?v=reader4"><link rel="stylesheet" href="/assets/share.css?v=phshare2"><link rel="stylesheet" href="/assets/story-tools.css?v=1">
 <script type="application/ld+json">{json_ld}</script>
 {'<link rel="stylesheet" data-article-data-style href="/assets/article-data.css?v=4"><script type="module" src="/assets/article-data.js?v=4"></script>' if visual_html else ""}
 <script src="/assets/ui.js?v=civics1" defer></script><script src="/assets/share.js?v=phshare2" defer></script></head><body>
 <header id="hd"><div class="top"><button class="ib burger" id="bg" aria-label="Open menu">☰</button><a class="logo" href="/" aria-label="PoliticsHub.in — home"><img id="lg" src="/favicon.svg" alt=""><span>Politics<span>Hub</span><small>.in</small></span></a></div></header>
 <main class="wrap"><article class="art" data-k="{html.escape(category.lower())}">
 <div class="ah"><span class="chip">{html.escape(category)}</span><h1>{html.escape(title)}</h1>{lead_html}
-<div class="by"><small>News No. {html.escape(news_number(row))}</small><span>{"Reviewed by" if ads_eligible else "Compiled by"} <a href="/author/politicshub-news-desk">{EDITORIAL_DESK}</a></span>{date_html}<span>{html.escape(source)}</span></div></div>
+<div class="by"><small>News No. {html.escape(news_number(row))}</small><span>{"Reviewed by" if ads_eligible else "Compiled by"} <a href="/author/politicshub-news-desk">{EDITORIAL_DESK}</a></span>{date_html}{reading_time}<span>{html.escape(source)}</span></div>
+<nav class="story-tools" aria-label="In this story">{jump_links}<button type="button" data-print-story hidden>Print / Save PDF</button></nav></div>
 {photo_html}
-{visual_html}
-<div class="body">{paras}</div>
-{history_html}
+{('<div id="story-data" tabindex="-1">'+visual_html+'</div>') if visual_html else ""}
+<div id="story-text" class="body" tabindex="-1">{paras}</div>
+{('<div id="story-updates" tabindex="-1">'+history_html+'</div>') if history_html else ""}
 <div class="src"><strong>Content type:</strong> {"PoliticsHub editorial copy. Readers can check the cited sources and correction history." if row.get("source_type")=="manual" else "Source-linked brief based on the originating publisher. This is not an independently reported PoliticsHub article; consult the original link for full context."}</div>
-<div class="src">Source: {html.escape(source)}. {"<a href='"+html.escape(source_url,quote=True)+"' rel='nofollow noopener noreferrer' target='_blank'>Read the original report</a>" if source_url else ""}</div>
+<div id="story-source" class="src" tabindex="-1">Source: {html.escape(source)}. {"<a href='"+html.escape(source_url,quote=True)+"' rel='nofollow noopener noreferrer' target='_blank'>Read the original report</a>" if source_url else ""}</div>
 <div class="src"><strong>Follow this subject:</strong> <a href="/topics/?topic={topic_key}">Related headlines and publication timeline</a> · <a href="/guides/reading-breaking-news.html">How to verify evolving claims</a>. Topic grouping is based on headlines, not a fact-check.</div>
 <button type="button" class="article-share" data-share-title="{html.escape(title,quote=True)}" data-share-url="{html.escape(canonical,quote=True)}" aria-haspopup="dialog"><span>↗</span><b>Share this story</b></button>
 </article></main>
 <footer><div class="wrap"><div><img src="/favicon.svg" alt="PoliticsHub.in"><p class="ser">Source-linked news. Clearly.</p></div><div><h4>Navigate</h4><ul><li><a href="/">Home</a></li><li><a href="/archive/">News Archive</a></li><li><a href="/about.html">About</a></li><li><a href="/editorial-policy.html">Editorial Policy</a></li><li><a href="/corrections.html">Corrections</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/cookies.html">Cookies</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/newsletter.html">Newsletter</a></li><li><a href="/settings.html">Settings</a></li></ul></div><div><h4>Contact</h4><ul><li><a href="mailto:politicshub.in@gmail.com">politicshub.in@gmail.com</a></li></ul></div></div></footer>
-<script src="/assets/story-page.js?v=phview1" defer></script>
+<script src="/assets/story-page.js?v=reader-tools1" defer></script>
 </body></html>"""
 
 def _og_image(item_id):
