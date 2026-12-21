@@ -31,10 +31,18 @@
    ?'<figcaption class="ph14-photo-credit">'+(i.image_source==='wikimedia-commons'?'Archive photo — not this event':'Source photo')+' · '+esc(String(i.image_credit).slice(0,140))+' · '+esc(i.image_license||'Licensed')+'</figcaption>':'';
   return '<figure class="'+kind+'"><img data-news-photo src="'+esc(photo)+'" alt="'+esc(alt)+'" loading="'+(lead?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer">'+credit+'</figure>';
  }
+ let selectedPublisher = '';
+ let currentDesk = '';
+ let headlinesOnly = false;
  home=function(c){
   document.documentElement.lang=c==='hindi'?'hi':'en';
   setActive(c);document.title=(c==='all'?'':(CATS.find(function(x){return x[0]===c})||['',''])[1]+' — ')+'PoliticsHub.in';
-  var list=phSorted(S.items.filter(function(i){return inCat(i,c)})),lead=list[0],briefs=list.slice(1,4),rows=list.slice(4,24),remaining=list.slice(24);
+  const deskStories = S.items.filter(item => inCat(item,c));
+  const publishers = [...new Set(deskStories.map(item => item.source).filter(Boolean))].sort();
+  if (currentDesk !== c || !publishers.includes(selectedPublisher)) selectedPublisher = '';
+  currentDesk = c;
+  const list = phSorted(deskStories.filter(item => !selectedPublisher || item.source === selectedPublisher));
+  const lead = list[0], briefs = list.slice(1,4), rows = list.slice(4,24), remaining = list.slice(24);
   var found=CATS.find(function(x){return x[0]===c}),label=found?found[1]:'Home',day=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'});
   var ui=window.PHNewsroomUI;
   const nav=$('nav.main');
@@ -57,12 +65,36 @@
   const tape=$('#tick');
   $('#app').innerHTML=start+`<div class="ph14-hero">
    <section class="ph14-side"><div class="edition-heading"><h2>${c==='all'?'Latest news':esc(label)}</h2><a href="/archive/">View all　→</a></div>
+    <div class="feed-options">
+     <label>Publisher <select id="feedPublisher"><option value="">All publishers</option></select></label>
+     <button type="button" id="headlinesOnly" aria-pressed="${headlinesOnly}">Headlines only</button>
+     <span role="status">${list.length} ${list.length === 1 ? 'story' : 'stories'}</span>
+    </div>
     ${topNews}</section></div>
    <div class="ph14-section-head edition-heading"><h2>More stories</h2>${density}</div>
    <section class="ph14-feed" aria-label="Latest reports" data-density="comfortable"><div>${rowHtml}</div></section>
    </div>`;
   const root=$('#app .ph-ui-home');
-  if(tape){root.querySelector('.ph14-section-head').before(tape);tape.hidden=!lead}
+  const publisher = root.querySelector('#feedPublisher');
+  for (const name of publishers) publisher.add(new Option(name, name));
+  publisher.value = selectedPublisher;
+  publisher.addEventListener('change', () => {
+   selectedPublisher = publisher.value;
+   home(c);
+   document.getElementById('feedPublisher').focus({preventScroll:true});
+  });
+  const toggle = root.querySelector('#headlinesOnly');
+  root.classList.toggle('headlines-only', headlinesOnly);
+  toggle.addEventListener('click', () => {
+   headlinesOnly = !headlinesOnly;
+   toggle.setAttribute('aria-pressed', String(headlinesOnly));
+   root.classList.toggle('headlines-only', headlinesOnly);
+  });
+  if (!rows.length) {
+   root.querySelector('.ph14-section-head').hidden = true;
+   root.querySelector('.ph14-feed').hidden = true;
+  }
+  if(tape){root.querySelector('.ph14-section-head').before(tape);tape.hidden=!lead || !!selectedPublisher}
   if(remaining.length){
    var listEl=$('#app .ph14-feed > div:first-child');
    if(listEl){

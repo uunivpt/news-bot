@@ -38,3 +38,9 @@
   .art img { max-height: 65vh; object-fit: contain; }
   .art figure { break-inside: avoid; }
 }
+@media screen {
+ body.reading-focus :is(#hd,footer,.edition-related,.article-share) {display:none!important}
+ body.reading-focus main.wrap {max-width:760px;margin-inline:auto}
+ body.reading-focus .art .body {max-width:66ch;line-height:1.85}
+ .story-tools button[aria-pressed=true] {background:var(--ink);color:var(--bg)}
+}
