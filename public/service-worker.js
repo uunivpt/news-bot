@@ -1,4 +1,4 @@
-const CACHE="politicshub-shell-v37";
+const CACHE="politicshub-shell-v38";
 const MAX_ENTRIES=80;
 const SHELL=[
  "/","/offline.html","/saved.html","/manifest.webmanifest","/favicon.svg",
@@ -6,7 +6,7 @@ const SHELL=[
  "/assets/newsroom-ui.css?v=civics1","/assets/newsroom-ui.js?v=edition4","/assets/editorial-home.js?v=civics1",
  "/assets/editorial.css?v=edition4","/assets/polish.css?v=reader4","/assets/ui.js?v=civics1",
  "/assets/reading-list.js?v=edition3","/assets/reader.js?v=edition3",
- "/assets/article-data.js?v=4","/assets/article-data.css?v=4"
+ "/assets/story-tools.css?v=2","/assets/share.css?v=phshare2","/assets/article-data.js?v=4","/assets/article-data.css?v=4"
 ];
 async function remember(req,response){
  const cache=await caches.open(CACHE);await cache.put(req,response);
