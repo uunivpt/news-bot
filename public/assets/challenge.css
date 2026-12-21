@@ -1,0 +1,29 @@
+#challenge {
+  margin: 2rem auto;
+  max-width: 46rem;
+  scroll-margin-top: 7rem;
+  padding: clamp(16px,4vw,32px);
+  background: #122c30;
+  color: #fffaf0;
+  border-top: 4px solid #edb952;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#challenge :is(strong,small,a) {color:#ffda91}
+#challenge small {display:block;margin-top:1rem}
+#challenge h2 {font: bold clamp(23px,4vw,32px)/1.15 Georgia,serif;color:inherit;margin:1rem 0}
+#challenge button {
+  display:block;
+  width:100%;
+  margin-top:12px;
+  background:#faf6ed;
+  color:#122c30;
+  padding:14px 18px;
+  text-align:left;
+  border:0;
+  border-radius:5px;
+  cursor:pointer;
+  font:inherit;
+}
+#challenge button:is(:hover,:focus-visible) {background:#ffda91}
+#challenge a {display:inline-block;margin-right:1rem;text-decoration:underline}

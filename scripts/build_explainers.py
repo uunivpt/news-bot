@@ -137,6 +137,12 @@ def article(guide, catalog):
 <header class="civics-heading"><p class="civics-topic">{escape(guide["topic"])} · {ceil(words / 200)} min read</p>
 <h1>{escape(guide["title"])}</h1><p class="civics-intro">{escape(guide["intro"])}</p></header>
 {figure(guide, wide=True)}
+<link rel="stylesheet" href="/assets/challenge.css">
+<aside id="challenge" data-next="{path(neighbours[0])}#challenge" hidden>
+<strong class="civics-topic">Civic challenge · {start} / {len(catalog)}</strong>
+<div tabindex="-1"></div>
+</aside>
+<script src="/assets/challenge.js" defer></script>
 <div class="civics-body">
 <nav class="civics-contents" aria-label="On this page"><strong>In this explainer</strong><ol>{"".join(contents)}</ol></nav>
 {(ROOT / "scripts/vote_lab.html").read_text() if guide["slug"] == "how-a-bill-becomes-law" else ""}{chr(10).join(sections)}
@@ -167,7 +173,7 @@ def index(catalog):
                 continue
             anchor = f' id="{guide["anchor"]}"' if guide.get("anchor") else ""
             cards.append(f'<article{anchor}>{figure(guide) if guide.get("anchor") else ""}<h3><a href="{path(guide)}">{escape(guide["title"])}</a></h3>'
-                         f'<p>{escape(guide["intro"])}</p></article>')
+                         f'<p>{escape(guide["intro"])}</p><a href="{path(guide)}#challenge">Play challenge →</a></article>')
         sections.append(f'<section id="topic-{i}"><h2>{escape(topic)}</h2><div class="civics-grid">{"".join(cards)}</div></section>')
     content = f"""<main class="civics civics-index">
 <header class="civics-heading"><h1>Explainers</h1><p class="civics-topic">{len(catalog)} guides · {len(topics)} subjects</p><p class="civics-intro">{description}</p></header>
@@ -175,6 +181,7 @@ def index(catalog):
 <div><p class="civics-topic">{lead["topic"]}</p><h2><a href="{path(lead)}">{escape(lead["title"])}</a></h2>
 <p>{escape(lead["intro"])}</p><a class="btn" href="{path(lead)}">Read explainer →</a></div></div>
 <p><a class="btn" href="{path(lead)}#vote-lab">Vote Lab · Can one abstention change the result? →</a></p>
+<p><strong>{len(catalog)} civic challenges</strong> · Match the headline, restore a missing word and find the evidence. <a href="{path(lead)}#challenge">Start the series →</a></p>
 <div class="civics-search" hidden><label for="find-guide">Find an explainer</label>
 <input type="search" id="find-guide" placeholder="Search by title, topic or keyword" autocomplete="off">
 <p role="status"></p></div>
