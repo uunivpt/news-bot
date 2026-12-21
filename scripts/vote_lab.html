@@ -1,0 +1,20 @@
+<aside id="vote-lab" aria-labelledby="vote-question" hidden>
+<p class="civics-topic">Vote Lab · Parliament</p>
+<h2 id="vote-question">Can one abstention change the result?</h2>
+<p>Try moving one No vote to Abstain. Watch what happens to the amendment even though the Yes count stays the same.</p>
+<div class="vote-board">
+<div class="vote-seats" aria-hidden="true"></div>
+<div>
+<label>● Yes <output id="vote-yes-count"></output><input type="range" id="votes-yes" min="0" max="99" aria-label="Yes votes"></label>
+<label>■ No <output id="vote-no-count"></output><input type="range" id="votes-no" min="0" max="99" aria-label="No votes"></label>
+<p>Abstain <strong id="vote-abstain"></strong> · <span id="vote-count"></span></p>
+<small>Grey seats abstain. Yes and No together can reach 99.</small>
+</div></div>
+<div class="vote-buttons"><button id="vote-switch">Move one No to Abstain</button><button id="vote-reset">Reset</button><button id="vote-tie">Try a tie</button><button id="vote-floor">Try 50 Yes</button></div>
+<div class="vote-results" aria-live="polite" aria-atomic="true">
+<div>Ordinary bill<strong id="ordinary-result"></strong><small id="ordinary-rule"></small></div>
+<div>Constitutional amendment<strong id="amend-result"></strong><small id="amend-rule"></small></div>
+</div>
+<small>This example models one House with all 100 members present, including the chair who sits out the initial vote. Each House must pass an Article 368 amendment separately. Some amendments also require ratification by at least half the states. See <a href="https://www.constitutionofindia.net/articles/article-100-voting-in-houses-power-of-houses-to-act-notwithstanding-vacancies-and-quorum/">Article 100</a> and <a href="https://www.constitutionofindia.net/articles/article-368-power-of-parliament-to-amend-the-constitution-and-procedure-therefor/">Article 368</a>.</small>
+</aside>
+<script defer src="/assets/vote-lab.js?v=1"></script>
