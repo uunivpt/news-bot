@@ -55,6 +55,26 @@
   const saved=list.read().some(x=>x.url===current.url);
   button.textContent=saved?'Saved ✓':'Save story';button.setAttribute('aria-pressed',String(saved));
  }
+ let clipAssets;
+ function loadClipScript(file){
+  return new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='/assets/'+file;
+   script.onload=resolve;script.onerror=reject;
+   document.head.append(script);
+  });
+ }
+ async function clipStory(button,article,path){
+  button.disabled=true;
+  try{
+   clipAssets??=Promise.all([loadClipScript('qr-generator.js'),loadClipScript('clipping.js')]);
+   await clipAssets;
+   if(article.isConnected&&current?.url===path)window.PHClip(article,'https://politicshub.in'+path);
+  }catch(_){
+   clipAssets=null;
+   if(article.isConnected)notice('Could not create a clipping. Try again or use Copy reference.');
+  }finally{button.disabled=false}
+ }
  function enhanceArticle(){
   const article=$('article.art'),heading=article?.querySelector('h1');if(!heading)return;
   const url=location.href;
@@ -63,7 +83,9 @@
   if(!current||article.querySelector('.reader-tools'))return;
   const words=(article.querySelector('.body')?.textContent||'').trim().split(/\s+/).filter(Boolean).length;
   const tools=document.createElement('div');tools.className='reader-tools';tools.setAttribute('aria-label','Reading tools');
-  tools.innerHTML='<span>'+Math.max(1,Math.ceil(words/220))+' min read</span><button type="button" data-reader-save aria-pressed="false">Save story</button><a href="/saved.html">Saved stories</a><label>Text size <select data-reader-size aria-label="Article text size"><option value="normal">Standard</option><option value="large">Large</option><option value="larger">Extra large</option></select></label><button type="button" data-reader-reference>Copy reference</button><button type="button" data-reader-print>Print</button>';
+  tools.innerHTML='<span>'+Math.max(1,Math.ceil(words/220))+' min read</span><button type="button" data-clip>Make clipping</button><button type="button" data-reader-save aria-pressed="false">Save story</button><a href="/saved.html">Saved stories</a><label>Text size <select data-reader-size aria-label="Article text size"><option value="normal">Standard</option><option value="large">Large</option><option value="larger">Extra large</option></select></label><button type="button" data-reader-reference>Copy reference</button><button type="button" data-reader-print>Print</button>';
+  const storyPath=current.url;
+  tools.querySelector('[data-clip]').onclick=event=>clipStory(event.currentTarget,article,storyPath);
   (article.querySelector('.ah')||heading).insertAdjacentElement('afterend',tools);
   const size=readingSize();article.setAttribute('data-reader-size',size);tools.querySelector('[data-reader-size]').value=size;sync();
  }
