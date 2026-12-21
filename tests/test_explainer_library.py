@@ -13,7 +13,10 @@ class ExplainerLibraryTests(unittest.TestCase):
         catalog = load_catalog()
         urls = {path(item) for item in catalog}
         index = BeautifulSoup((PUBLIC / INDEX[1:]).read_text(), "html.parser")
-        self.assertEqual({a["href"] for a in index.select('a[href^="/explainers/"]')}, urls)
+        index_links = {a["href"] for a in index.select('a[href^="/explainers/"]')}
+        self.assertEqual({link.split("#")[0] for link in index_links}, urls)
+        self.assertEqual({link for link in index_links if link.endswith("#challenge")},
+                         {url + "#challenge" for url in urls})
         listing = json.loads(index.select_one('script[type="application/ld+json"]').string)["mainEntity"]
         self.assertEqual(listing["numberOfItems"], len(urls))
         self.assertEqual({item["url"] for item in listing["itemListElement"]}, {ORIGIN + u for u in urls})
@@ -22,6 +25,7 @@ class ExplainerLibraryTests(unittest.TestCase):
         for guide in catalog:
             with self.subTest(slug=guide["slug"]):
                 page = BeautifulSoup((PUBLIC / path(guide)[1:]).read_text(), "html.parser")
+                self.assertIn(page.select_one("#challenge")["data-next"], index_links)
                 self.assertEqual(page.h1.get_text(), guide["title"])
                 self.assertTrue(page.select_one('meta[name="robots"]')["content"].startswith("index,follow"))
                 self.assertTrue(page.select_one('a[href="/explainers.html"]'))
