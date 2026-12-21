@@ -1464,6 +1464,13 @@ def seo_article(category,item_id,slug=None):
  item_id=_resolve_news_id(item_id)
  row=_public_row_by_id(item_id)
  if not row:
+  # A feed-only deployment deliberately has no database. A miss after
+  # checking the live feed and durable archive is not a database outage.
+  if (os.getenv("POLITICSHUB_GITHUB_FEED_ONLY")=="1" and not hosted_enabled()
+      and _snapshot_rows("all") and public_archive._load()
+      and (category!="hindi" or _hindi_rows())):
+   return Response('<title>Story not found</title><h1>Story not found</h1><a href="/">Latest news</a>',
+                   status=404,mimetype="text/html",headers={"Cache-Control":"no-store"})
   # During a database outage, historical items absent from the bounded
   # snapshot are temporarily inaccessible, not permanently deleted.
   try:

@@ -10,7 +10,7 @@ from xml.sax.saxutils import escape
 from app.news_numbers import news_number
 from app.category_routing import normalize_category
 
-SITE_ORIGIN = "https://www.politicshub.in"
+SITE_ORIGIN = "https://politicshub.in"
 CATEGORIES = {
     "general": "india", "india": "india", "politics": "politics", "world": "world",
     "business": "business", "technology": "technology", "sports": "sports",
@@ -230,9 +230,8 @@ def google_news_sitemap_xml(rows, now=None):
     )
 
 def sitemap_index_xml(page_count=1):
-    files = ["/static-sitemap.xml", "/news-sitemap.xml"]
+    files = ["/static-sitemap.xml", "/explainers-sitemap.xml", "/news-sitemap.xml"]
     files.extend(f"/news-sitemap-{i}.xml" for i in range(2, page_count + 1))
     files.append("/google-news.xml")
     entries = "".join("<sitemap><loc>" + escape(SITE_ORIGIN + file) + "</loc></sitemap>" for file in files)
-    entries += "<sitemap><loc>https://politicshub.in/explainers-sitemap.xml</loc></sitemap>"
     return '<?xml version="1.0" encoding="UTF-8"?>' + '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + "</sitemapindex>"
