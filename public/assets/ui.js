@@ -148,7 +148,7 @@
   document.querySelectorAll('form p.msg').forEach(el => {el.setAttribute('role','status'); el.setAttribute('aria-live','polite');});
   // Load local reading tools after the shared chrome; dependency order is explicit.
   const storeScript=document.createElement('script');storeScript.src='/assets/reading-list.js?v=edition3';
-  storeScript.onload=()=>{const readerScript=document.createElement('script');readerScript.src='/assets/reader.js?v=clip1';document.head.append(readerScript)};
+  storeScript.onload=()=>{const readerScript=document.createElement('script');readerScript.src='/assets/reader.js?v=rewind1';document.head.append(readerScript)};
   document.head.append(storeScript);
   // Site-preference consent for non-SPA pages; advertising consent is separately
   // handled by the Google-certified CMP, not by these buttons.
