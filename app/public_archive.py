@@ -9,11 +9,13 @@ import json
 from .news_numbers import news_number, number_index
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 ARCHIVE_PATH = Path(__file__).parent / "data" / "public-archive.json.gz"
 _identity_cache = (None, {})
+_archive_lock = Lock()
 FIELDS = ("id", "title", "summary", "bot_summary", "bot_article", "source_name",
           "source_type", "url", "published_at", "published_at_site", "category",
           "image_url", "image_source", "image_license", "image_license_url", "image_source_url", "image_credit", "public_source", "legacy_ids", "news_number", "phone_public_id", "canonical_public_id", "editorial_featured", "editorial_featured_at")
@@ -32,11 +34,25 @@ def timestamp(row):
 
 
 @lru_cache(maxsize=1)
-def _load():
+def _load_cached():
     if not ARCHIVE_PATH.exists():
         return ()
     with gzip.open(ARCHIVE_PATH, "rt", encoding="utf-8") as stream:
         return tuple(json.load(stream))
+
+
+def _load():
+    # functools caches results, but concurrent cold misses can all decompress
+    # the archive while the first caller is still building its result.
+    with _archive_lock:
+        return _load_cached()
+
+
+def clear_cache():
+    global _identity_cache
+    with _archive_lock:
+        _load_cached.cache_clear()
+        _identity_cache = (None, {})
 
 
 def rows(search=None):
@@ -52,13 +68,14 @@ def rows(search=None):
 def by_id(item_id):
     global _identity_cache
     records = _load()
-    if _identity_cache[0] is not records:
-        identities = {str(row['id']): row for row in records}
-        identities.update({str(alias): row for row in records for alias in row.get('legacy_ids', [])})
-        identities.update({news_number({'id':alias}): row for row in records for alias in row.get('legacy_ids', [])})
-        identities.update(number_index(records))
-        _identity_cache = (records, identities)
-    row = _identity_cache[1].get(str(item_id))
+    with _archive_lock:
+        if _identity_cache[0] is not records:
+            identities = {str(row['id']): row for row in records}
+            identities.update({str(alias): row for row in records for alias in row.get('legacy_ids', [])})
+            identities.update({news_number({'id':alias}): row for row in records for alias in row.get('legacy_ids', [])})
+            identities.update(number_index(records))
+            _identity_cache = (records, identities)
+        row = _identity_cache[1].get(str(item_id))
     return dict(row) if row is not None else None
 
 
@@ -104,5 +121,5 @@ def retain_public_records(incoming, path=ARCHIVE_PATH):
         temporary = path.with_suffix(".tmp")
         temporary.write_bytes(compressed)
         temporary.replace(path)
-    _load.cache_clear()
+    clear_cache()
     return len(result)

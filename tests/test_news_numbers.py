@@ -19,7 +19,7 @@ class NewsNumberTests(unittest.TestCase):
    public_archive.retain_public_records([row],file)
    public_archive.retain_public_records([dict(row,id=200)],file)
    with patch.object(public_archive,'ARCHIVE_PATH',file),patch.object(api,'db',side_effect=RuntimeError('offline')),patch.object(api,'_hindi_rows',return_value=[]),patch.object(api,'_snapshot_rows',return_value=[]):
-    public_archive._load.cache_clear()
+    public_archive.clear_cache()
     saved=public_archive.by_id(100)
     self.assertEqual(saved['id'],200)
     self.assertEqual(public_archive.by_id(news_number(row))['id'],200)
@@ -30,7 +30,7 @@ class NewsNumberTests(unittest.TestCase):
     page=client.get(old.headers['Location'])
     self.assertEqual(page.status_code,200)
     self.assertIn('News No. '+news_number(saved),page.text)
-   public_archive._load.cache_clear()
+   public_archive.clear_cache()
  def test_ambiguous_number_prevents_publication(self):
   with patch('app.news_numbers.news_number',return_value='123456789012'):
    with self.assertRaises(ValueError):number_index([{'id':1,'url':'https://a.test'},{'id':2,'url':'https://b.test'}])

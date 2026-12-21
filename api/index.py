@@ -1444,13 +1444,17 @@ def _resolve_news_id(value):
  for load_rows in (lambda: _snapshot_rows('all'), _hindi_rows, _official_exam_rows):
   for row in load_rows():
    if str(row.get('id'))==str(value) or news_number(row)==str(value):return int(row['id'])
+ # Public news numbers have exactly twelve digits. Other numeric inputs
+ # can only be raw IDs, so do not scan the database for a hash match.
+ if len(str(value))!=12:
+  return int(value)
  try:
   database=db()
   try:
    matches=[int(r['id']) for r in database.conn.execute('SELECT id FROM news_items').fetchall() if news_number(dict(r))==str(value)]
    if len(matches)==1:return matches[0]
   finally:database.close()
- except RuntimeError:pass
+ except (RuntimeError, PostgresError):pass
  return int(value)
 
 @app.get("/api/seo-article/<category>/<int:item_id>-<slug>")
@@ -1844,6 +1848,7 @@ def _figure_csv_response(content, identity):
  return Response(content,mimetype='text/csv',headers={
   'Content-Disposition':'attachment; filename="'+filename+'"',
   'Cache-Control':'private,no-store',
+  'X-Robots-Tag':'noindex',
  })
 
 @app.get('/api/data-desk/<dataset_id>/csv')
