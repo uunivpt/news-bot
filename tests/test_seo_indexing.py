@@ -89,8 +89,9 @@ class SEOIndexingTests(unittest.TestCase):
     def test_static_sitemaps_use_only_www_canonical(self):
         index=ET.fromstring(sitemap_index_xml())
         static=ET.fromstring(static_sitemap_xml())
-        self.assertEqual(len(index),3)
-        for loc in [x[0].text for x in index]+[x[0].text for x in static]:
+        self.assertEqual(len(index),4)
+        self.assertEqual(index[-1][0].text,"https://politicshub.in/explainers-sitemap.xml")
+        for loc in [x[0].text for x in index[:-1]]+[x[0].text for x in static]:
             self.assertTrue(loc.startswith("https://www.politicshub.in/"),loc)
         self.assertIn("https://www.politicshub.in/",[x[0].text for x in static])
         self.assertIn("https://www.politicshub.in/topics/",[x[0].text for x in static])
@@ -102,8 +103,8 @@ class SEOIndexingTests(unittest.TestCase):
         served=Path("public/static-sitemap.xml").read_text(encoding="utf-8").strip()
         generated=static_sitemap_xml()
         self.assertEqual(served,generated)
-        self.assertEqual(len(ET.fromstring(served)),15)
-        self.assertIn(SITE_ORIGIN+"/explainers.html", [node[0].text for node in ET.fromstring(served)])
+        self.assertEqual(len(ET.fromstring(served)),14)
+        self.assertNotIn(SITE_ORIGIN+"/explainers.html", [node[0].text for node in ET.fromstring(served)])
 
     def test_active_category_landings_are_discoverable_but_retired_desks_are_not(self):
         from app.seo_indexing import STATIC_PAGES
@@ -382,3 +383,30 @@ class SEOIndexingTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+
+class CivicsPublishingTests(unittest.TestCase):
+    def test_generated_pages_are_current_and_discoverable(self):
+        from scripts.build_explainers import documents
+        for path, expected in documents().items():
+            self.assertEqual(path.read_text(), expected, str(path))
+        client = api.app.test_client()
+        with client.get("/explainers-sitemap.xml") as response:
+            self.assertEqual(response.status_code, 200)
+            urls = [node[0].text for node in ET.fromstring(response.data)]
+        self.assertEqual(len(set(urls)), 14)
+        for url in urls:
+            with client.get(url.removeprefix("https://politicshub.in")) as response:
+                self.assertEqual(response.status_code, 200)
+                page = response.get_data(as_text=True)
+                self.assertIn(f'rel="canonical" href="{url}"', page)
+                if "/explainers/" in url:
+                    self.assertIn('property="og:image"', page)
+                    self.assertIn('Official references', page)
+                    self.assertIn('"@type": "Article"', page)
+
+    def test_section_uses_saved_feed_on_database_error(self):
+        with patch.object(api, "hosted_enabled", return_value=False), \
+             patch.object(api, "db", side_effect=api.PostgresError("offline")), \
+             patch.object(api, "_snapshot_rows", return_value=[{"id": 1, "title": "Saved report"}]):
+            self.assertEqual(api._public_rows_for_section()[0]["title"], "Saved report")

@@ -17,8 +17,8 @@ test('public Reading Room and numerical counts are not rendered by homepage', ()
   for (const source of [js, css, homepage, staticHome]) {
     assert.doesNotMatch(source, /THE READING ROOM|A little context\. A clearer picture\.|ph-ui-dashboard|ph-ui-stats|ph-ui-desks-tab|ph-ui-overview-tab/i);
   }
-  assert.doesNotMatch(homepage, /ui\.dashboard|Named sources|list\.length\+' reports in '/);
-  for (const preserved of ['ph14-hero','ph14-feed','data-news-density','Load more stories','homeNl',"ui.bind","ui.icon('search')"])
+  assert.doesNotMatch(homepage, /homeNl|edition-feature|edition-focus|ui\.dashboard|Named sources|list\.length\+' reports in '/);
+  for (const preserved of ['ph14-hero','ph14-feed','data-news-density','Load more stories',"ui.bind","ui.icon('search')"])
     assert.ok(homepage.includes(preserved), preserved);
 });
 

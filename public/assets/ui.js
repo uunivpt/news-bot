@@ -31,7 +31,7 @@
     return desks.map(([key,label,url]) => {
       const exact = current === url;
       const related = (url !== '/' && current.startsWith(url)) ||
-        (key === 'explainers' && current.startsWith('/guides/'));
+        (key === 'explainers' && /^\/(guides|explainers)\//.test(current));
       const marker = exact ? ' aria-current="page"' : related ? ' aria-current="location"' : '';
       return '<a href="'+url+'" data-k="'+key+'"'+marker+'>'+label+'</a>';
     }).join('');

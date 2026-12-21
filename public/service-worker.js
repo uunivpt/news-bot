@@ -1,10 +1,10 @@
-const CACHE="politicshub-shell-v34";
+const CACHE="politicshub-shell-v35";
 const MAX_ENTRIES=80;
 const SHELL=[
  "/","/offline.html","/saved.html","/manifest.webmanifest","/favicon.svg",
- "/assets/site.css?v=edition4","/assets/site.js?v=reader4","/assets/home-critical.css?v=reader4",
- "/assets/newsroom-ui.css?v=edition4","/assets/newsroom-ui.js?v=edition4","/assets/editorial-home.js?v=edition3",
- "/assets/editorial.css?v=edition4","/assets/polish.css?v=reader4","/assets/ui.js?v=reader4",
+ "/assets/site.css?v=edition4","/assets/site.js?v=civics1","/assets/home-critical.css?v=reader4",
+ "/assets/newsroom-ui.css?v=civics1","/assets/newsroom-ui.js?v=edition4","/assets/editorial-home.js?v=civics1",
+ "/assets/editorial.css?v=edition4","/assets/polish.css?v=reader4","/assets/ui.js?v=civics1",
  "/assets/reading-list.js?v=edition3","/assets/reader.js?v=edition3",
  "/assets/article-data.js?v=4","/assets/article-data.css?v=4"
 ];
@@ -24,7 +24,8 @@ self.addEventListener("activate",event=>{
 self.addEventListener("fetch",event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=="GET"||url.origin!==self.location.origin||url.pathname.startsWith("/api/")||url.pathname.startsWith("/admin")||url.pathname.startsWith("/newsroom-console")||url.pathname.startsWith("/newsletter/")||url.pathname==="/debug.html"||url.searchParams.has('token')||url.pathname==="/news-data.json"||url.pathname==="/hindi-news.json")return;
- event.respondWith(fetch(req).then(response=>{
+ event.respondWith(fetch(req).then(async response=>{
+  if([502,503,504].includes(response.status))return (await caches.match(req))||response;
   if(response.ok&&!response.redirected&&!/no-store|private/i.test(response.headers.get('Cache-Control')||'')&&(req.mode==="navigate"||url.pathname.startsWith("/assets/")||url.pathname==="/favicon.svg"||url.pathname==="/manifest.webmanifest")){
    event.waitUntil(remember(req,response.clone()).catch(()=>{}));
   }
