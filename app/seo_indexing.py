@@ -90,8 +90,12 @@ def is_indexable(row, now=None):
             return False
     except ValueError:
         return False
-    title, lead, article = _article_text(row)
-    if not title or not (article or lead):
+    # Eligibility only checks for nonempty text. Full-report checks normalize
+    # whitespace separately when they measure content and compare passages.
+    if not str(row.get("title") or "").strip() or not (
+        str(row.get("bot_summary") or row.get("summary") or "").strip()
+        or str(row.get("bot_article") or row.get("article") or "").strip()
+    ):
         return False
     published = _date(row.get("published_at_site") or row.get("published_at_iso") or row.get("published_at"))
     if not published:

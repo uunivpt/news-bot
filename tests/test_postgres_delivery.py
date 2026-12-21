@@ -53,6 +53,13 @@ class PostgresDeliveryTests(unittest.TestCase):
         self.assertEqual({row['id'] for row in rows}, {99999, 99990})
         self.assertEqual(next(row['status'] for row in rows if row['id'] == 99990), 'pending')
 
+    def test_large_archive_identity_lookup_includes_unpublished_and_url_matches(self):
+        candidates = [{"id": number, "url": ""} for number in range(1, 501)]
+        candidates.append({"id": 100001, "url": "https://example.org/audit/99990"})
+        rows = self.database.archive_overrides(candidates)
+        self.assertEqual({row["id"] for row in rows}, set(range(1, 501)) | {99990})
+        self.assertEqual(next(row["status"] for row in rows if row["id"] == 99990), "pending")
+
     def test_web_connections_are_reused_and_bounded_under_concurrency(self):
         def read(_):
             database = NewsDatabase(database_url=URL, use_pool=True, initialize_schema=False,
