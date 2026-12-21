@@ -856,8 +856,11 @@ def _archive_row(item_id,database=None):
 
 def _hosted_article_row(item_id):
  """Use edited cloud copy while retaining current source and archive URLs."""
- candidates=_snapshot_rows('all')+_hindi_rows()+_official_exam_rows()
- snapshot=next((row for row in candidates if str(row.get('id'))==str(item_id)),None)
+ snapshot=None
+ for load_rows in (lambda: _snapshot_rows('all'), _hindi_rows, _official_exam_rows):
+  snapshot=next((row for row in load_rows() if str(row.get('id'))==str(item_id)),None)
+  if snapshot is not None:
+   break
  database=None
  try:
   database=db()
@@ -1013,7 +1016,7 @@ def _article_html(row):
    alt="Photo: "
    caption=alt+html.escape(str(row.get("image_credit") or row.get("source_name") or "Public domain"))
    caption+=" · "+html.escape(str(row.get("image_license") or ""))
-  photo_html="<figure class='ahero'><img data-news-photo src='"+html.escape(photo_url,quote=True)+"' alt='"+alt+html.escape(title,quote=True)+"' loading='eager' decoding='async'><figcaption class='ph-photo-credit'>"+caption+"</figcaption></figure>"
+  photo_html="<figure class='ahero'><img data-news-photo src='"+html.escape(photo_url,quote=True)+"' alt='"+alt+html.escape(title,quote=True)+"' loading='eager' decoding='async' fetchpriority='high'><figcaption class='ph-photo-credit'>"+caption+"</figcaption></figure>"
 
  return f"""<!doctype html>
 <html lang="{language}"><head>
@@ -1027,10 +1030,10 @@ def _article_html(row):
 <meta property="og:url" content="{html.escape(canonical)}"><meta property="og:image" content="{html.escape(image)}">{image_size}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(summary[:200])}"><meta name="twitter:image" content="{html.escape(image)}">
 <meta property="article:section" content="{html.escape(category)}">{og_published_meta}{og_modified_meta}
-<link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/site.css?v=edition4"><link rel="stylesheet" href="/assets/share.css?v=phshare2">
+<link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/home-critical.css?v=reader4"><link rel="stylesheet" href="/assets/share.css?v=phshare2">
 <script type="application/ld+json">{json_ld}</script>
 {'<link rel="stylesheet" data-article-data-style href="/assets/article-data.css?v=4"><script type="module" src="/assets/article-data.js?v=4"></script>' if visual_html else ""}
-<link rel="stylesheet" href="/assets/polish.css?v=reader4"><script src="/assets/ui.js?v=civics1" defer></script><script src="/assets/share.js?v=phshare2" defer></script></head><body>
+<script src="/assets/ui.js?v=civics1" defer></script><script src="/assets/share.js?v=phshare2" defer></script></head><body>
 <header id="hd"><div class="top"><button class="ib burger" id="bg" aria-label="Open menu">☰</button><a class="logo" href="/" aria-label="PoliticsHub.in — home"><img id="lg" src="/favicon.svg" alt=""><span>Politics<span>Hub</span><small>.in</small></span></a></div></header>
 <main class="wrap"><article class="art" data-k="{html.escape(category.lower())}">
 <div class="ah"><span class="chip">{html.escape(category)}</span><h1>{html.escape(title)}</h1>{lead_html}
@@ -1045,7 +1048,7 @@ def _article_html(row):
 <button type="button" class="article-share" data-share-title="{html.escape(title,quote=True)}" data-share-url="{html.escape(canonical,quote=True)}" aria-haspopup="dialog"><span>↗</span><b>Share this story</b></button>
 </article></main>
 <footer><div class="wrap"><div><img src="/favicon.svg" alt="PoliticsHub.in"><p class="ser">Source-linked news. Clearly.</p></div><div><h4>Navigate</h4><ul><li><a href="/">Home</a></li><li><a href="/archive/">News Archive</a></li><li><a href="/about.html">About</a></li><li><a href="/editorial-policy.html">Editorial Policy</a></li><li><a href="/corrections.html">Corrections</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/cookies.html">Cookies</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/newsletter.html">Newsletter</a></li><li><a href="/settings.html">Settings</a></li></ul></div><div><h4>Contact</h4><ul><li><a href="mailto:politicshub.in@gmail.com">politicshub.in@gmail.com</a></li></ul></div></div></footer>
-<script src="/assets/story-page.js?v=phview1"></script>
+<script src="/assets/story-page.js?v=phview1" defer></script>
 </body></html>"""
 
 def _og_image(item_id):
