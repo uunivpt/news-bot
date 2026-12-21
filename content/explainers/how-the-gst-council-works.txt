@@ -1,0 +1,47 @@
+Who changes GST rates and when does a new rate apply?
+Public finance | house | constitution acts gazette gst
+The GST Council recommends rate changes. To work out what applies to a particular supply, find the legal notification, its effective date and the entry covering the goods or services.
+
+## A press release meets a shop invoice
+A customer reads that the tax on a household product has been cut. The next morning the shop issues an invoice showing the old rate. Before assuming the shop made a mistake, the customer needs three pieces of information. What exactly did the GST Council recommend? Has the appropriate government issued a notification bringing the change into operation? Does the particular item fall within the description in that notification?
+
+The questions arise because India’s Goods and Services Tax is administered across a federation. A single announcement can set in motion several legal changes. Some take effect on a specified date. Others need amendments to legislation or detailed rules. A proposal to simplify the filing of returns may have an entirely different timetable from a change to the rate on a product discussed at the same meeting.
+
+A useful starting point is the official release carrying the meeting number and date. Pay attention to the verbs in each paragraph. A recommendation to lower a rate, a decision to request a study and a referral to a group of ministers are at different stages. A report combining all three under a headline about tax cuts can run ahead of the legal position.
+
+## Why the Union and states share a table
+Article 246A of the Constitution gives Parliament and state legislatures power over GST within the constitutional scheme. Parliament has exclusive power to make GST laws for supplies taking place in the course of inter-state trade or commerce. Article 269A deals with the levy, collection and apportionment of GST on such supplies. This division makes coordination central to the system.
+
+For an ordinary taxable supply within a state, the invoice may show Central GST and State GST. A supply classified as inter-state generally attracts Integrated GST. Union territory arrangements also exist. Determining which category applies requires the statutory rules about the location of the supplier and the place of supply. Where a buyer happens to be standing when placing an online order may tell only part of the story.
+
+Article 279A provides for the GST Council. Its members include the Union Finance Minister as chairperson, the Union Minister of State in charge of Revenue or Finance and a minister nominated by each state government as specified in the Constitution. The state representatives choose one of their number as vice-chairperson. The constitutional provisions also explain the position of Union territories with legislatures.
+
+## How the voting arithmetic works
+One half of the total membership constitutes a quorum for a meeting. Article 279A provides that a decision at a meeting requires a majority of at least three quarters of the weighted votes of members present and voting. The Union government has one third of the total weight. The votes of all state governments together carry two thirds.
+
+Consider a hypothetical meeting at which the quorum is satisfied, the Union votes in favour and 24 state governments cast votes. If 15 states support the proposal, the states contribute 15 divided by 24 of their collective two thirds. That works out to five twelfths. The Union adds four twelfths. The final nine twelfths equal three quarters, reaching the threshold exactly.
+
+If only 14 of those 24 states support the measure, the total falls short. If all the participating states vote in favour but the Union votes against, the state bloc alone contributes two thirds, again below the threshold. These examples explain the incentives for negotiation. They do not establish that a formal division took place at a particular meeting. Check the minutes for the actual process and any recorded reservations.
+
+## What a recommendation can change
+The Council’s remit extends beyond headline tax rates. It can recommend exemptions, model laws, principles for determining the place of supply, thresholds and special rates for a specified period to raise additional resources during a natural calamity or disaster. An agenda can therefore combine questions about the design of the tax with administrative difficulties faced by a particular industry.
+
+The Supreme Court discussed the constitutional status of Council recommendations in Union of India v Mohit Minerals in 2022. The judgment explains why the Council’s recommendations have persuasive value within a system of cooperative federalism and why the legislatures retain their constitutional powers. There is a further distinction where Parliament or a state legislature has made an executive power conditional on a recommendation in a statute. The executive must operate within the authority the statute grants.
+
+For someone checking a rate, Section 9 of the Central Goods and Services Tax Act, 2017 illustrates the connection. It provides for rates notified by the government on the Council’s recommendations within the statutory framework. The corresponding integrated tax provision and relevant state law may also matter. Read the actual instrument issued under the applicable law to establish the change that reached taxpayers.
+
+## Read an amendment alongside the earlier schedule
+An amending notification may run to just a few lines. It might direct readers to substitute a phrase against a particular serial number in a schedule issued years earlier. Download both instruments. Find the original entry, apply any intervening amendments in date order and read the revised wording with the column headings intact. Check for a later corrigendum.
+
+Goods are often identified through tariff headings and descriptions. A broad commercial label on a shop shelf may cover products classified differently because of their composition, packaging or intended use. For services, an entry may carry conditions about the availability of input tax credit. Reading only the percentage column can obscure the condition on which that percentage depends.
+
+Take an invented example in which a notification reduces a central rate from 6 per cent to 4 per cent for qualifying goods from the first day of a future month. If the corresponding state component changes by the same amount, a qualifying intra-state purchase with a taxable value of ₹1,000 would attract ₹40 under each component instead of ₹60 each. The combined difference is ₹40. This example assumes a constant pre-tax value and no other charges. A change in the final retail price also depends on what happened to that value.
+
+## What if the supply straddles the change?
+Section 14 of the Central GST Act addresses changes in rate. The dates of supply, invoice and receipt of payment can matter together. A single date printed on a receipt may be insufficient. Consider orders placed before the change, delivered afterwards and paid for in instalments. Record the actual sequence before consulting the relevant statutory provision and any applicable guidance.
+
+An exemption also works differently from a lower positive rate. An exempt supply may have consequences for credits on inputs used to make it. A zero-rated supply is a separate statutory category under the integrated tax law, with rules of its own. These distinctions can affect a business even where the immediate tax collected from a customer appears similar.
+
+For the shopper in the opening example, the practical record consists of the invoice, a precise description of the item, the notification number and its effective date. The GST Council website is useful for the background and the meeting record. The Gazette and the relevant tax administration’s notifications establish the legal wording. If classification or timing remains uncertain, seek a reasoned explanation from the supplier or a qualified tax professional before treating the difference as evidence of wrongdoing.
+
+A clear account of the change should let another reader follow that same trail from recommendation to entry to invoice. It should also distinguish the day a decision became news from the day it could change the amount of tax due.

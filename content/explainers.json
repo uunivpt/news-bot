@@ -6,12 +6,11 @@
     "title": "How does a bill become law in India?",
     "intro": "An ordinary bill usually has to pass both Houses of Parliament in the same form and receive presidential assent. The resulting Act may come into force on a different date.",
     "photo": "house",
-    "sections": [
-      ["Introduction and scrutiny", "A minister or private member can introduce an ordinary bill in either House. Members discuss its principles. A committee may examine its clauses, take evidence and recommend changes."],
-      ["Approval by both Houses", "Members can consider amendments and vote on the text. The other House must agree to the same version. Article 108 permits a joint sitting for certain deadlocks. Money Bills and constitutional amendments follow separate procedures."],
-      ["Assent and commencement", "The President may return an ordinary bill for reconsideration. If both Houses pass it again, the President must give assent. The Act’s commencement clause tells you when it starts or who can set that date. Check the Gazette for any commencement notification."]
-    ],
-    "sources": ["constitution", "lok", "gazette"]
+    "sources": [
+      "constitution",
+      "lok",
+      "gazette"
+    ]
   },
   {
     "slug": "how-laws-are-implemented",
@@ -19,12 +18,11 @@
     "title": "How are laws implemented in India?",
     "intro": "Start with the Act’s commencement clause. Then look for any Gazette notifications, rules and orders that set dates or explain how the law operates.",
     "photo": "house",
-    "sections": [
-      ["Find the commencement date", "Some Acts apply on assent or a date stated in the text. Others let the government bring provisions into force by notification. Different sections may start on different dates. Check whether the provision and territory you care about are covered."],
-      ["Read the rules alongside the Act", "Where the Act delegates power, ministries or state governments may make rules covering forms, procedures and deadlines. The relevant authority comes from the Act. A draft rule or policy announcement may still be awaiting the required steps."],
-      ["Identify the implementing authority", "The Act can assign duties to a department, regulator or local body. These bodies administer the law within their powers. Courts may interpret the law and review whether rules and decisions stay within those powers. Search India Code for the Act and the relevant Gazette for official notifications."]
-    ],
-    "sources": ["acts", "gazette", "constitution"]
+    "sources": [
+      "acts",
+      "gazette",
+      "constitution"
+    ]
   },
   {
     "slug": "how-indian-government-works",
@@ -32,12 +30,11 @@
     "title": "How does the Government of India work?",
     "intro": "India has Union and state governments, elected legislatures and an independent judiciary. The Constitution divides powers and sets out how each institution is accountable.",
     "photo": "house",
-    "sections": [
-      ["Parliament and the Union executive", "Parliament consists of the President and two Houses. It legislates on matters within its competence and scrutinises government spending. The Union Council of Ministers, headed by the Prime Minister, aids and advises the President and is collectively responsible to the Lok Sabha."],
-      ["States and local government", "The Seventh Schedule lists subjects under Union, State and Concurrent lists. State legislatures and governments handle state matters within constitutional limits. Panchayats and municipalities exercise local powers assigned under state law."],
-      ["Courts and accountability", "Courts interpret the Constitution and laws, decide disputes and review action within their jurisdiction. Elections, legislative questions, committees, budget votes and audits provide different forms of public accountability."]
-    ],
-    "sources": ["constitution", "lok", "rs"]
+    "sources": [
+      "constitution",
+      "lok",
+      "rs"
+    ]
   },
   {
     "slug": "lok-sabha-vs-rajya-sabha",
@@ -45,12 +42,11 @@
     "title": "What is the difference between Lok Sabha and Rajya Sabha?",
     "intro": "The Lok Sabha is directly elected. Most Rajya Sabha members are elected indirectly. Both Houses scrutinise legislation, with different powers over Money Bills and confidence in the Union government.",
     "photo": "house",
-    "sections": [
-      ["How members are chosen", "Voters elect Lok Sabha members from constituencies. Elected members of state legislative assemblies elect state representatives to the Rajya Sabha through proportional representation by single transferable vote. The President also nominates twelve Rajya Sabha members with specified expertise."],
-      ["How long the Houses last", "The Lok Sabha normally lasts five years from its first meeting unless dissolved sooner. The Rajya Sabha is a continuing House, with about one-third of its members retiring every two years."],
-      ["Where powers differ", "Ordinary bills generally need both Houses. A Money Bill starts in the Lok Sabha and the Rajya Sabha may recommend changes within 14 days. The Council of Ministers is collectively responsible to the Lok Sabha."]
-    ],
-    "sources": ["constitution", "lok", "rs"]
+    "sources": [
+      "constitution",
+      "lok",
+      "rs"
+    ]
   },
   {
     "slug": "how-india-chooses-the-prime-minister",
@@ -58,12 +54,10 @@
     "title": "How is the Prime Minister chosen in India?",
     "intro": "The President appoints the Prime Minister. The person appointed normally leads a party or coalition able to command the confidence of the Lok Sabha.",
     "photo": "house",
-    "sections": [
-      ["What voters decide", "At a general election, voters elect MPs from their constituencies. There is no separate nationwide vote for the office of Prime Minister. A party or coalition identifies its leader after, or in anticipation of, those results."],
-      ["Appointment and a hung House", "Under Article 75 the President appoints the Prime Minister and appoints other ministers on the Prime Minister’s advice. Where support is unclear, the key question is who can demonstrate confidence on the floor of the Lok Sabha."],
-      ["Membership and responsibility", "A Prime Minister can be a member of either House. A minister who is outside Parliament for six consecutive months ceases to be a minister. The Council as a whole is responsible to the Lok Sabha."]
-    ],
-    "sources": ["constitution", "lok"]
+    "sources": [
+      "constitution",
+      "lok"
+    ]
   },
   {
     "slug": "money-bill-vs-ordinary-bill",
@@ -71,12 +65,11 @@
     "title": "How does a Money Bill differ from an ordinary bill?",
     "intro": "Article 110 defines a Money Bill by its subject matter. A bill involving money does not automatically meet that definition.",
     "photo": "house",
-    "sections": [
-      ["What qualifies", "A Money Bill contains only provisions on matters listed in Article 110, such as specified taxation or appropriation from the Consolidated Fund, and matters incidental to them. The Speaker certifies a Money Bill."],
-      ["How it moves through Parliament", "A Money Bill can be introduced only in the Lok Sabha on the President’s recommendation. The Rajya Sabha can recommend amendments within 14 days. The Lok Sabha may accept or reject them. If the bill is not returned within that period, it is deemed passed in the form approved by the Lok Sabha."],
-      ["Why the distinction matters", "Ordinary bills can generally start in either House and require both Houses to agree. Other financial bills have distinct rules under Article 117. Check the bill’s text, the constitutional provision and Parliament’s record."]
-    ],
-    "sources": ["constitution", "lok", "rs"]
+    "sources": [
+      "constitution",
+      "lok",
+      "rs"
+    ]
   },
   {
     "slug": "ordinances-in-india",
@@ -84,12 +77,11 @@
     "title": "What is an ordinance in India and when does it expire?",
     "intro": "An ordinance has temporary legal force. The Constitution allows it where the relevant legislature is unable to act in session and immediate action is necessary.",
     "photo": "house",
-    "sections": [
-      ["When an ordinance can be made", "Article 123 authorises a presidential ordinance when both Houses are not in session together and immediate action is necessary. Article 213 makes related provision for governors and state legislatures, subject to its conditions."],
-      ["What happens when Parliament returns", "A presidential ordinance must be laid before both Houses. It ordinarily ceases six weeks after reassembly unless replaced, withdrawn, or disapproved sooner. If the Houses reassemble on different dates, count from the later date."],
-      ["How to check its current status", "Locate the Gazette text and date. Then look for the replacement Act, any withdrawal or disapproval, and the reassembly dates. The ordinance’s announcement alone cannot establish its current effect."]
-    ],
-    "sources": ["constitution", "gazette", "acts"]
+    "sources": [
+      "constitution",
+      "gazette",
+      "acts"
+    ]
   },
   {
     "slug": "how-the-union-budget-is-passed",
@@ -97,12 +89,11 @@
     "title": "How is India’s Union Budget passed?",
     "intro": "The budget sets out estimated receipts and expenditure. Parliament authorises withdrawals through appropriation and considers tax proposals through finance legislation.",
     "photo": "house",
-    "sections": [
-      ["The annual financial statement", "Article 112 provides for a statement of estimated receipts and expenditure to be laid before both Houses. The statement distinguishes expenditure charged on the Consolidated Fund from expenditure submitted to a vote."],
-      ["Demands for grants and appropriation", "The Lok Sabha votes on demands for grants. Expenditure charged on the Consolidated Fund can be discussed but is not put to that vote. An Appropriation Bill authorises withdrawal for the voted grants and charged expenditure."],
-      ["Revenue measures and interim needs", "A Finance Bill carries tax proposals. Parliament can also approve a vote on account for spending for part of a year before the full process concludes. The official budget portal publishes the statement, expenditure documents and bill texts."]
-    ],
-    "sources": ["constitution", "budget"]
+    "sources": [
+      "constitution",
+      "budget",
+      "lok"
+    ]
   },
   {
     "slug": "no-confidence-motion",
@@ -110,12 +101,10 @@
     "title": "What is a no-confidence motion in the Lok Sabha?",
     "intro": "A no-confidence motion tests whether the Union Council of Ministers still has the support of the Lok Sabha.",
     "photo": "house",
-    "sections": [
-      ["Who moves it", "A Lok Sabha member gives notice under Rule 198. At least 50 members must rise in support for leave to move the motion. That threshold admits the motion for consideration. It does not decide the result."],
-      ["What happens after admission", "The Speaker sets time for discussion under the rule. Members debate and the House votes. If the motion carries, the Council of Ministers has lost the House’s confidence and is expected to resign."],
-      ["Why the vote is in the Lok Sabha", "Article 75 makes the Council collectively responsible to the Lok Sabha. The Rajya Sabha can question and scrutinise ministers, but the Union government’s confidence vote is in the Lok Sabha."]
-    ],
-    "sources": ["constitution", "lok"]
+    "sources": [
+      "constitution",
+      "lok"
+    ]
   },
   {
     "slug": "what-mps-and-mlas-do",
@@ -123,12 +112,10 @@
     "title": "What do MPs and MLAs do in India?",
     "intro": "An MP sits in Parliament. An MLA sits in a state legislative assembly. Both debate laws, scrutinise spending and raise public concerns within different jurisdictions.",
     "photo": "vote",
-    "sections": [
-      ["What MPs do", "MPs debate and vote on bills in their House, question Union ministers and examine policy and expenditure through committees. Lok Sabha MPs also vote on demands for Union grants."],
-      ["What MLAs do", "MLAs represent assembly constituencies. They debate state laws and budgets, raise local matters in the assembly and hold the state government to account. Legislative competence depends on the Constitution and the subject involved."],
-      ["Who handles a public service", "A representative can raise an issue, but the department or local body responsible for the service handles orders and implementation. For a road, water connection or benefit, first identify the relevant authority and then check whether a representative can help escalate it."]
-    ],
-    "sources": ["constitution", "lok"]
+    "sources": [
+      "constitution",
+      "lok"
+    ]
   },
   {
     "slug": "what-happens-after-polling",
@@ -137,12 +124,11 @@
     "title": "What happens to your vote after polling ends?",
     "intro": "Polling officials close and seal voting equipment, record votes cast and move the equipment to a secured strong room. Results are determined at counting.",
     "photo": "vote",
-    "sections": [
-      ["Close the poll and record the account", "The presiding officer closes the poll and prepares the account of votes recorded. Polling agents present can receive a copy of the account under the election procedure."],
-      ["Secure the machines and count", "Sealed equipment is taken to designated storage. At counting, authorised officials check seals and recorded totals. The Election Commission issues instructions for counting and verification, including VVPAT verification procedures."],
-      ["Check the declared result", "A trend or a round update can change. Use the returning officer’s declaration or the Election Commission’s official results service when checking the final result."]
-    ],
-    "sources": ["eci", "results"]
+    "sources": [
+      "eci",
+      "results",
+      "acts"
+    ]
   },
   {
     "slug": "when-can-you-approach-the-supreme-court",
@@ -151,12 +137,10 @@
     "title": "When can you go directly to the Supreme Court?",
     "intro": "Article 32 gives people the right to move the Supreme Court to enforce fundamental rights. Which forum is appropriate depends on the claim and relief sought.",
     "photo": "court",
-    "sections": [
-      ["What Article 32 covers", "The Supreme Court can issue directions, orders or writs to enforce the fundamental rights in Part III of the Constitution. Its writ powers include habeas corpus and mandamus."],
-      ["When High Courts hear writs", "Article 226 empowers High Courts to issue writs for fundamental rights and for other purposes. Ordinary disputes and appeals often begin in a lower court or an appropriate tribunal."],
-      ["How to go further", "Check the constitutional text and the relevant court’s rules. The Supreme Court also hears cases under other jurisdictions, including certain appeals, each with its own requirements."]
-    ],
-    "sources": ["constitution", "court"]
+    "sources": [
+      "constitution",
+      "court"
+    ]
   },
   {
     "slug": "who-runs-mumbai",
@@ -165,11 +149,11 @@
     "title": "Who runs Mumbai? A guide to the city’s civic bodies",
     "intro": "Mumbai’s civic services are split among its municipal corporation, state and regional agencies. The responsible body depends on the service and location.",
     "photo": "city",
-    "sections": [
-      ["The municipal role", "The Brihanmumbai Municipal Corporation handles civic services such as water supply, solid waste and many local roads. Ward offices are a place to start for municipal matters."],
-      ["Regional and state responsibilities", "The Mumbai Metropolitan Region Development Authority plans and coordinates development across the larger metropolitan region. It also implements specific infrastructure projects. Other services and roads may fall under different state agencies or public bodies."],
-      ["Find the authority for your issue", "Check who owns the road, water connection or work site. For projects in progress, use its official notice, agency page or on-site information board to find the implementing body and contact channel."]
-    ],
-    "sources": ["constitution", "municipal", "mmrda"]
+    "sources": [
+      "constitution",
+      "municipal",
+      "mmrda",
+      "maharashtra"
+    ]
   }
 ]

@@ -1,0 +1,51 @@
+How can a party win more votes but fewer seats in India?
+Elections | vote | constitution acts eci results
+Lok Sabha and state assembly elections decide a separate winner in each constituency. The location of a party’s votes can matter as much as its total support when those victories are added up.
+
+## Begin with one seat and four candidates
+Imagine a constituency where four candidates receive 38,000, 34,000, 19,000 and 9,000 votes respectively. For simplicity, assume exactly 100,000 valid votes for candidates. The candidate with 38,000 wins. The nearest competitor finishes 4,000 behind. Even though 62,000 people chose other candidates, the rules do not call for a second round to find a winner acceptable to more than half the voters.
+
+This is a plurality election, often called first past the post. The phrase suggests a finishing line, but the necessary number of votes changes with the distribution of support among competitors. A tally that wins comfortably in a crowded contest could lose badly in a seat with two closely matched candidates.
+
+Articles 81 and 170 of the Constitution provide for direct elections from territorial constituencies for the Lok Sabha and state legislative assemblies. The Representation of the People Act, 1951 and the Conduct of Elections Rules, 1961 govern how those elections are conducted and how the result is declared. In an ordinary single-member contest the candidate with the largest tally wins the seat.
+
+## What happens to the other votes
+Every valid vote for a candidate goes into that candidate’s tally. A second-place finish, however close, earns no fraction of a seat. A winner also receives just one seat whether the margin is 40 votes or 400,000. There is no national pool that collects the runner-up’s votes and exchanges them for extra Lok Sabha seats.
+
+Consider the claim that the four candidates in the example should face a runoff because a majority voted against the winner. The count tells us whom each voter selected. It reveals little about how those who chose the third and fourth candidates would have voted if only the first two had stood. Some might have chosen the winner. Others might have stayed home. Adding all the other votes together assumes a common preference that the ballot never recorded.
+
+The option of choosing none of the above, or NOTA, allows a voter to record a rejection of the listed choices. In Lok Sabha and assembly elections, even if the NOTA total is higher than every candidate’s tally, the leading candidate still wins under the applicable system. The Election Commission’s candidate totals and the NOTA figure should therefore be identified separately when explaining the result.
+
+## A five-seat election you can calculate yourself
+Imagine a small region containing five constituencies with exactly 100,000 votes each, all cast for one of two parties. Call them River and Hill. River wins the first two seats with 80,000 votes in each. Hill receives the remaining 20,000 votes in each of those constituencies.
+
+In each of the other three seats, River receives 48,000 votes and Hill receives 52,000. Hill wins all three. Across the region, River has 160,000 votes from its two victories plus 144,000 from its three defeats. That brings it to 304,000 votes, or 60.8 per cent of all 500,000 votes.
+
+Hill has just 196,000 votes, or 39.2 per cent. Yet Hill holds three of the five seats. It won by relatively modest margins in three places and lost heavily in two. River’s large leads in those two constituencies increased its overall vote share without giving it a third representative.
+
+The example holds turnout and constituency sizes constant so that the effect of geography is easy to see. Actual constituencies can have different numbers of electors and different participation rates. A candidate can win a seat with fewer votes than a losing candidate receives somewhere else. Both results follow the same rule within their respective boundaries.
+
+## Why national vote shares need context
+A party may contest every seat in a state. Another may stand in a handful under an agreement with allies. A third might concentrate almost all of its support in a particular district. Their statewide vote shares answer a useful question about the proportion of the total vote they received, but the figures alone give an incomplete picture of how competitive they were where they stood.
+
+Suppose a party fields candidates in ten of a state’s forty constituencies and receives 45 per cent of the votes in those ten combined. If all forty seats recorded equal votes and the party fielded nobody elsewhere, its statewide share would be 11.25 per cent. Quoting the 45 per cent figure as its support across the state would confuse the area contested with the area being described.
+
+A separate statistic is the strike rate, usually calculated by dividing seats won by seats contested. Winning eight of ten seats yields an 80 per cent strike rate. That figure says nothing directly about how many votes the party received in its two defeats. A party that contests only places where it has strong organisation can achieve a high strike rate while representing a small part of the state.
+
+When comparing alliances, look for changes in which partner contested each seat. If a party withdrew in favour of an ally, a decline in its own vote total there is built into the choice of candidates. Whether its earlier supporters switched to the ally is a separate empirical question.
+
+## Why a uniform swing is only a model
+Election analysts sometimes take the change in vote share across a state and apply it to every constituency in the previous election. This exercise can show how sensitive the seat tally might be to changes in close contests. Its main assumption is also its principal weakness. Voters in different places rarely move in perfect step.
+
+Return to the five-seat illustration. If 3,000 voters in each of the three close constituencies switch from Hill to River, River moves from 48,000 to 51,000 in each. Hill falls from 52,000 to 49,000. All three seats change hands after 9,000 people switch sides across the region. That represents just 1.8 per cent of the half-million voters.
+
+If those same 9,000 switches took place in the two constituencies that River already won, the seat tally would stay unchanged. The parties would have the same new regional vote totals in both scenarios. This is why a poll estimating a statewide percentage can be reasonably accurate about votes and still produce a poor seat forecast.
+
+## What the final result sheet can settle
+Use the Election Commission’s constituency results and the returning officer’s final result sheet to identify the largest and second-largest candidate totals. Subtract them to calculate the margin in votes. For a percentage-point margin, divide that difference by the stated vote denominator and multiply by 100. A report comparing constituencies should use the same denominator throughout.
+
+For a national percentage, sum the party’s votes across all seats and divide by the combined denominator. Simply averaging constituency percentages gives a small electorate and a very large one identical weight. Unless the totals in every constituency are equal, the two calculations can give different answers.
+
+A true tie for the lead after counting has a specific legal consequence. Section 65 of the Representation of the People Act, 1951 provides for the returning officer to decide by lot where an additional vote would entitle one of the tied candidates to be declared elected. A close result alone does not activate that procedure.
+
+Finally, keep the constituency result distinct from the formation of a government. Winning the largest number of individual seats may leave a party short of the support needed to command confidence in the House. Parties can negotiate coalitions or seek support from other members. The election count establishes who can sit and vote in the legislature. The subsequent test concerns how those elected representatives align when the government needs their confidence.

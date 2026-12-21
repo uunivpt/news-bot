@@ -1,0 +1,51 @@
+How can a Supreme Court or High Court judge be removed in India?
+Judiciary | court | constitution acts lok rs gazette
+Removal for proved misbehaviour or incapacity requires a special majority in each House of Parliament and a presidential order. A notice signed by MPs begins a process with several independent decisions.
+
+## What a group of signatures can achieve
+Imagine that 110 Lok Sabha members sign a notice seeking the removal of a High Court judge. Reporters photograph the document before it reaches the Speaker. A headline says that Parliament has begun impeachment. A second report suggests that the judge must now step down. Which official event has actually occurred?
+
+The signatures can satisfy the statutory minimum for giving notice in the Lok Sabha. The Speaker must still decide whether to admit the motion. If it is admitted, an investigation follows under the Judges (Inquiry) Act, 1968. Even an adverse report leaves Parliament with a decision to make. The judge continues to hold constitutional office unless a legally effective event changes that position.
+
+Political discussion often uses the word impeachment for judicial removal. The Constitution describes the process for judges in terms of an address by Parliament and an order of the President. It uses the language of impeachment expressly for the President under Article 61. Looking for the terms “removal of a judge” and “address to the President” can help locate the relevant parliamentary records.
+
+## Why removal requires more than a disagreement
+Article 124(4) protects the tenure of a Supreme Court judge by limiting removal to proved misbehaviour or incapacity through a specified procedure. Article 124(5) allows Parliament to regulate presentation of the address and investigation and proof of the allegations. Article 217 and Article 218 extend the relevant constitutional safeguards and procedure to High Court judges.
+
+These requirements serve judicial independence. A government regularly appears as a party before courts. A ministry that loses an important case might control a working majority in the Lok Sabha. Removing a judge simply because that majority rejects the reasoning would expose later decisions to a powerful political threat.
+
+Someone who believes a judgment contains an error normally looks to the remedies available in that proceeding, such as an appeal or review where permitted. A complaint about improper conduct raises a separate question. An inquiry into misconduct does not automatically reopen a concluded civil dispute or set aside a criminal conviction. The two processes can have different decision makers, evidence and deadlines.
+
+Incapacity concerns the ability to discharge judicial duties. The Act contains provisions addressing medical examination where physical or mental incapacity is alleged. A judge’s age, a period of absence or speculation about health cannot establish the constitutional ground. Sensitive information about a person’s condition requires particular care in any public account.
+
+## Who receives the notice and decides admission
+Section 3 of the Judges (Inquiry) Act requires a notice signed by at least 100 members for a motion in the Lok Sabha or at least 50 members for one in the Rajya Sabha. The relevant presiding officer is the Speaker of the Lok Sabha or the Chairman of the Rajya Sabha. A citizen’s complaint to a public authority cannot by itself serve as this parliamentary notice.
+
+The presiding officer may consult people considered appropriate and consider material that may be available before admitting the motion or refusing to admit it. A signed document released by a political party therefore establishes less than an official communication recording admission. Check which House received it, whether it was formally presented and how the presiding officer dealt with it.
+
+The statute anticipates notices concerning the same judge in both Houses. Special arrangements apply when notices are given on the same day, including joint constitution of the committee where both motions are admitted. If notices arrive on different dates, the legislation gives significance to which came first. Two reported sets of signatures need not result in parallel investigations.
+
+## How the inquiry tests the allegations
+On admission, the motion is kept pending and a three-member committee is constituted under the Act. One member is chosen from among the Chief Justice and other judges of the Supreme Court, one from among the Chief Justices of High Courts and one from among distinguished jurists. These categories are designed to bring judicial and legal experience to the examination of evidence.
+
+The committee frames definite charges and communicates the grounds and supporting material through the statutory procedure. The judge has an opportunity to present a written defence. The inquiry can involve witnesses, documents and cross-examination. The judge can contest the evidence with the assistance of legal representation. The committee must state its findings separately on the charges and give reasons.
+
+Consider a complaint that relies on a disputed financial record. First the committee might have to establish who authorised a transaction. Then it could consider the rule governing that transaction, the surrounding correspondence and any explanation the judge supplies. A report finding that one payment lacked adequate paperwork may reach a different conclusion on an allegation of deliberate personal benefit. A summary should preserve those distinctions.
+
+If the report clears the judge of the alleged misbehaviour or incapacity, Section 6 provides that the process goes no further on that motion. If the committee finds the relevant ground established, the motion and report move to parliamentary consideration. The finding does not itself remove the judge.
+
+## Work out both majority tests
+Article 124(4) requires support in each House from a majority of the total membership of that House and a majority of at least two thirds of members present and voting. These conditions apply together. A large majority among the people voting may still fall short if too few members support the address overall.
+
+Use a hypothetical chamber with a total membership of 300 to see the effect. If 210 members cast votes, two thirds of those voting is 140. A majority of the total membership requires 151. An outcome of 145 in favour and 65 against clears the two-thirds test but fails the total membership test. The motion needs at least 151 affirmative votes in this example.
+
+Now imagine 270 members vote. Two thirds of 270 is 180. A total of 160 affirmative votes would exceed half of the full membership but fall short of the higher requirement based on actual votes. If the two-thirds calculation gives a fraction, the minimum number of affirmative votes must reach the next whole vote.
+
+Members who abstain are excluded from the count of members present and voting, while the requirement tied to total membership remains. A report should distinguish absences, abstentions and votes against. They can affect the arithmetic differently even when the motion ultimately fails.
+
+## What completes the process
+Both Houses must support the address under the required majorities and present it to the President in the same session. Each House makes its own decision. A joint sitting cannot combine votes to overcome the failure of one House to meet the threshold. The constitutional process culminates in a presidential order of removal.
+
+Look for the official division records, the proceedings concerning presentation of the address and the order itself. An adverse inquiry report, an internal judicial examination of allegations or an administrative decision concerning assignment of cases has a different legal effect. The office may also become vacant through resignation or retirement, which should be described accurately if either occurs while allegations are pending.
+
+Return to the 110 signatories. The first report can responsibly identify the allegations as allegations, state who submitted the notice and explain the Speaker’s next decision. Later reports can add the admitted charges, individual findings and votes of each House as those records become available. Following that sequence protects the public’s ability to scrutinise serious complaints while preserving the distinction between a demand for removal and a completed constitutional act.

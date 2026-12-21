@@ -1,0 +1,51 @@
+When must India hold a by-election to fill an empty seat?
+Elections | vote | constitution acts eci results
+A casual vacancy can trigger a fresh election for the remainder of a legislative term. A six-month rule applies to many vacancies, with two important statutory exceptions.
+
+## A seat changes hands between general elections
+A state assembly is elected in May. Two years later, one of its members resigns after winning a Lok Sabha seat. Within months, voters in the assembly constituency are invited back to the polling station. Their neighbours across the constituency boundary have the same state government and read the same campaign headlines, but they have no vote in this contest.
+
+The election is a by-election, also called a bypoll. Its purpose is to fill a specific vacancy in an existing legislative body. The rest of the assembly continues to sit. Voters in the affected constituency can choose a representative for the remaining life of that House, including someone from a different party.
+
+The distinction matters when estimating the political effect. A party could win every bypoll held on a particular day and still have fewer seats in the assembly than its main rival. The only seats open to change are the ones listed in the election notification. To understand what has changed, start with the strength of each party before the vacancies arose and identify who previously held those seats.
+
+## When does a vacancy legally begin?
+A death, an accepted resignation or a disqualification can leave a seat vacant. An elected person may also have to give up a seat because of rules against holding multiple memberships. The circumstances determine which legal provisions apply and how to establish the date of the vacancy.
+
+Articles 101 and 190 of the Constitution address vacation of seats in Parliament and state legislatures respectively. A member who wishes to resign submits a signed written resignation to the appropriate presiding officer. If the presiding officer concludes, after considering the information available and making any necessary inquiry, that the resignation is involuntary or lacks genuineness, the Constitution directs that it should be refused.
+
+A video of an MLA handing over a letter therefore leaves an important fact unsettled. Look for the decision accepting the resignation and the official legislative bulletin recording the vacancy. A party’s statement that it has expelled a member raises a different issue. Loss of party membership does not automatically establish the date on which a legislative seat fell vacant.
+
+A court order may also affect the position. If a dispute concerns a disqualification, read the exact relief granted and the date from which it operates. An order staying a particular decision, an appeal that has merely been filed and a final judgment can have quite different implications for the election calendar.
+
+## The six-month rule and its exceptions
+Sections 147 to 151 of the Representation of the People Act, 1951 deal with by-elections to specified legislative bodies. Section 151A generally requires a by-election for a vacancy covered by those sections to be held within six months from the date the vacancy occurs. The clock concerns the vacancy itself. It does not begin when a party announces its candidate or when the Election Commission publishes the polling schedule.
+
+The first exception applies where the remainder of the term of the member in relation to the vacancy is less than one year. Imagine an assembly whose ordinary term is due to end in eight months. If a member resigns now and the seat becomes vacant, the statutory six-month obligation is subject to this exception. An election that might otherwise be expected soon may never take place separately from the general election.
+
+The wording is precise. A year and two months remaining is longer than the statutory threshold, even if political commentators believe an early dissolution is likely. A report should distinguish a prediction about the government’s intentions from an actual decision dissolving the House.
+
+The other exception applies where the Election Commission, in consultation with the Central Government, certifies that it is difficult to hold the by-election within the period. A general report describing bad weather or administrative difficulties cannot establish that such a certificate exists. Seek the Commission’s stated position before drawing conclusions about a delayed poll.
+
+## Why a bypoll does not start another five years
+The normal duration of the Lok Sabha or a state legislative assembly is tied to the House, subject to the constitutional rules governing its term and any earlier dissolution. Articles 83 and 172 provide the starting point. A person entering the House through a by-election joins that existing term.
+
+Suppose a state assembly first met in July of an illustrative year. A representative elected through a bypoll three years later takes a seat alongside colleagues already well into their term. If the assembly is dissolved the following spring, the new member’s tenure ends along with theirs. That constituency participates again when the new assembly is elected.
+
+This can influence the issues raised during a campaign. A candidate promising a five-year programme may have only a few months in the current House to pursue it. Residents can ask which steps require legislation, which require funds already available and which would have to wait for the next term.
+
+A casual vacancy in the Rajya Sabha has a related but distinct setting. The Council of States is a continuing House with staggered retirements. The person chosen to fill a casual vacancy ordinarily serves the unexpired portion of the predecessor’s term. For an elected state seat, the relevant elected MLAs participate in the election. Residents do not return to their local booths for that parliamentary contest.
+
+## What voters need to check when the schedule appears
+The Election Commission’s announcement identifies the seat and specifies a timetable for nominations, scrutiny, withdrawal, polling if necessary and counting. Confirm the constituency number as well as its name. A parliamentary seat and an assembly seat can share a place name and cover different areas.
+
+Anyone who has changed address should verify the current electoral roll and polling station details through the authorised election service. A voter may remember voting in a particular school at the last general election, yet polling arrangements or the voter’s registration may have changed in the meantime. The relevant roll controls participation in the pending election.
+
+It is also possible for an election to conclude without a poll. Under Section 53 of the 1951 Act, if the number of contesting candidates equals the number of seats to be filled, the returning officer declares the candidates elected in the prescribed manner. In a single-seat bypoll this can happen if just one candidate remains after withdrawals. A missing turnout figure in that situation requires explanation rather than an assumption that nobody voted.
+
+## Measuring what the result changes
+Imagine a party held 102 seats in a 200-member assembly before two of its members resigned. During the vacancies it has 100 members. It then wins one bypoll and loses the other. Its tally rises by one compared with the vacancies period, yet it has lost one seat compared with its position before the resignations.
+
+Both comparisons are arithmetically correct. The first helps a reader understand the current floor strength. The second measures whether the party defended its previous position. Changes of alliance, other vacancies and the rules for a particular vote can also matter when assessing the government’s support.
+
+A by-election might draw unusual attention from party leaders, feature a prominent local candidate or attract a different mix of voters from a general election. Compare the vote totals, turnout and list of contestants for that constituency before extending the result to an entire state. The election establishes who will represent a particular seat for the time remaining. Any forecast about the next general election depends on evidence beyond that one result.

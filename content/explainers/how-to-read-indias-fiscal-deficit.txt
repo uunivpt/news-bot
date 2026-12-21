@@ -1,0 +1,47 @@
+What does India’s fiscal deficit actually measure?
+Public finance | house | budget rbi constitution
+The fiscal deficit measures how much spending remains to be financed after the government counts its revenue and non-debt capital receipts. The percentage in the headlines also depends on the size of the economy.
+
+## The missing line in a budget headline
+Imagine reading that the Union government plans to spend ₹50 lakh crore in a year and expects receipts of exactly ₹50 lakh crore. A few lines later, the report mentions a substantial deficit. Both statements can be true. Someone has included borrowing among the receipts that balance the accounts. The question a fiscal deficit answers is how large a gap would remain if the government could not count money it borrowed as income.
+
+Start with Budget at a Glance, one of the shorter documents published with the Union Budget. Find total expenditure, revenue receipts and non-debt capital receipts for the same year and column. Add the two kinds of receipts and subtract their sum from expenditure. The amount left is the fiscal deficit. In this calculation the published expenditure aggregate already excludes the routine repayment of loan principal. Adding all maturing bonds to that number would answer a different question about financing.
+
+The units matter. A lakh crore is one hundred thousand crore. A summary table in lakh crore can conceal a large change when it rounds both years to one decimal place. For close comparisons, use the detailed table in crore and round only your final answer.
+
+## Work through a set of numbers
+Take an illustrative government with expenditure of ₹50 lakh crore. It expects ₹30 lakh crore in tax receipts after transferring the states’ share and ₹5 lakh crore in non-tax revenue. The second category can include dividends, fees and interest received. Its revenue receipts therefore total ₹35 lakh crore. A further ₹1 lakh crore comes from the recovery of earlier loans and the sale of some government shareholdings. Those transactions bring in cash without creating new debt.
+
+The government has ₹36 lakh crore available against ₹50 lakh crore of expenditure. Its fiscal deficit is ₹14 lakh crore. If it receives an unexpectedly large dividend worth another ₹1 lakh crore and leaves every spending plan unchanged, the gap falls to ₹13 lakh crore. The arithmetic alone cannot tell us whether the same dividend will arrive next year.
+
+Now change the example. A department advances money to a public enterprise under a loan agreement. That is expenditure in the government accounts even though there is an asset on the other side. When the enterprise repays principal later, the recovery is a non-debt capital receipt. Its interest payments enter revenue receipts. Following each side of the transaction helps explain why two policies that cost the same amount today may have different consequences for future budgets.
+
+## Why the rupee figure and the percentage can disagree
+A deficit expressed as a share of gross domestic product compares the annual financing gap with the estimated value of production in the economy. Both figures must cover the same period and use current prices. A ₹14 lakh crore deficit divided by nominal GDP of ₹350 lakh crore gives 4 per cent. Using inflation-adjusted GDP from a different series would distort that comparison.
+
+Suppose the next year’s gap rises to ₹15 lakh crore while nominal GDP grows to ₹400 lakh crore. The ratio falls to 3.75 per cent even though the government needs an additional ₹1 lakh crore. A headline about a smaller deficit ratio and one about a bigger financing requirement can describe precisely the same budget.
+
+The denominator can move even after the financial year closes. Statistical revisions may change nominal GDP. If a later document gives a different ratio for the same rupee deficit, check which estimate of GDP was available on each publication date. An improvement of a quarter of a percentage point also differs from a fall of a quarter in the original ratio. In this example the relative decline is only 6.25 per cent.
+
+## Separate current spending from earlier commitments
+The revenue deficit compares revenue expenditure with revenue receipts. Imagine that ₹39 lakh crore of the original ₹50 lakh crore goes towards revenue expenditure, including salaries, pensions, interest and grants. With ₹35 lakh crore of revenue receipts, the revenue deficit is ₹4 lakh crore. The balance of the fiscal gap also reflects capital expenditure and non-debt capital receipts.
+
+It is tempting to sort all spending into useful investment and disposable consumption using only these labels. Consider a hospital. A government may buy a building under a capital head and pay nurses and purchase essential medicines under revenue heads. Without those recurring payments, the building does little for patients. A grant to another government to create a physical asset may also appear as revenue expenditure in the granting government’s books.
+
+The primary deficit removes interest payments from the fiscal deficit. If interest accounts for ₹10 lakh crore in our first example, the primary deficit is ₹4 lakh crore. This measure helps distinguish the cost of servicing accumulated borrowing from the remaining gap in the year’s accounts. It says little on its own about when outstanding bonds mature or what refinancing them will cost.
+
+## Follow the borrowing programme separately
+Consider a government that needs to repay ₹6 lakh crore of old securities during the year. Even if all of its ₹14 lakh crore fiscal gap were financed through fresh market debt and nothing else changed, it might need gross issuance of ₹20 lakh crore to refinance the maturities and raise the extra funds. Gross issuance and the fiscal deficit can therefore differ considerably.
+
+In practice governments use several channels. Small savings, external assistance, changes in cash balances and other financing items can all affect the amount raised in the domestic securities market. Read the financing table in the budget alongside the Reserve Bank’s borrowing calendar. One describes the expected composition of funding for a financial year. The other helps market participants understand the timing and type of securities offered in a particular period.
+
+Public debt is a stock measured at a point in time. The deficit is a flow over a period. A comparison of debt balances across two dates can include changes in valuation, cash and the coverage of liabilities. Check whether a reported debt figure refers to the Union alone or to a wider group of governments before drawing a conclusion about the annual Union deficit.
+
+## Compare the promise with the result
+Budget estimates record a plan. Revised estimates incorporate information available later in the year. Actuals record outcomes and may be published initially as provisional figures before final accounts are available. On a budget day, a table often puts all three kinds of figures next to one another for different years. For a comparison of promises with outcomes, collect the original estimate and the eventual actual for one financial year.
+
+A midyear report that the deficit has reached half its annual target does not establish that the government is on track. Tax instalments, dividend transfers and infrastructure payments follow different calendars. Compare cumulative figures for the same month across years, then check whether a large receipt or payment moved from one month to another. A delayed contractor payment can temporarily improve the cash position without reducing the ultimate cost of a project.
+
+For a more complete assessment, read the statements issued under the Fiscal Responsibility and Budget Management Act alongside the receipts and expenditure tables. Look for assumptions about tax growth, the durability of non-tax income and significant government guarantees. A guarantee is a potential obligation whose cost depends on what happens to the borrower. Treating its full face value as spending today would misstate the deficit.
+
+Finally, ask how the gap changed. A decline driven by stronger recurring receipts while a project proceeds as planned has a different significance from a decline caused by postponing that project. The single percentage is useful because it compresses a complicated budget into a comparable number. The receipts, expenditure and financing tables explain what that number cost and how it was achieved.

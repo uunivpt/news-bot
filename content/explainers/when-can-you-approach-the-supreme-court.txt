@@ -1,0 +1,45 @@
+## Start with the right and the remedy
+Imagine a family learns that a relative has been taken away by people claiming to be police officers. Nobody will say where the relative is being held. Compare that with a family trying to recover a deposit from a landlord. Both problems can be urgent. The reason the first might justify a direct constitutional petition lies in the liberty at stake and the power a court can exercise to protect it.
+
+Article 32 of the Constitution guarantees the right to move the Supreme Court by appropriate proceedings to enforce the rights in Part III. It gives the Court power to issue directions, orders and writs for that purpose. The provision gives people a way to seek enforcement even before there is a decision by a lower court to challenge.
+
+A useful first description of a potential case identifies the act complained of, who did it, the particular right affected and the order that would help. A claim that something is unfair leaves a judge with quite a different question from a claim that a public authority excluded eligible applicants on a constitutionally forbidden ground. Documents showing the eligibility conditions and the exclusion could make the second claim concrete.
+
+## Who can bring a petition
+Some constitutional guarantees extend to every person. Others, including the freedoms in Article 19, are expressed in terms of citizens. That distinction matters when the person affected is a foreign national or when an organisation wants to invoke a right belonging to its members. The wording of the guarantee helps identify the proper claimant.
+
+The identity of the respondent matters too. Many rights constrain the State, a term Article 12 defines for Part III to include more than government departments. Whether a particular body falls within that definition can require a close look at its functions, financing and control. Some guarantees, including the prohibition of forced labour under Article 23, reach conduct by private parties as well.
+
+Ordinarily the person affected can ask for relief. Sometimes the very circumstances that require protection prevent that person from filing anything. A relative might seek an order concerning a detainee. In public interest cases the Court has also allowed a person acting in good faith to raise violations affecting people who face serious barriers to approaching a court. The applicant should explain how they know the facts and why they are speaking for others.
+
+## Five writs, five different questions
+Habeas corpus asks for an account of the authority under which someone is being held. The court can require production of the person and order release if detention is unlawful. A petition may concern private custody as well as state detention. Where a competent court has already ordered custody, the available challenge depends on the order and the alleged defect.
+
+Mandamus can direct an authority to perform a legal public duty. Think of officials who refuse even to consider an application they are legally obliged to decide. An order to decide the application may leave the officials free to reach either result in accordance with law.
+
+Prohibition can stop a lower court or tribunal from continuing proceedings beyond its lawful authority. Certiorari can quash a decision infected by a jurisdictional error or another recognised ground of judicial review. These remedies can turn on whether the decision maker gave a required hearing or assumed a power the legislation never conferred.
+
+Quo warranto asks by what authority someone occupies a public office. A dispute over an express statutory qualification for the office is quite different from a disagreement about which qualified candidate was the best choice. For all five writs the Supreme Court route under Article 32 still requires a connection to enforcement of a fundamental right.
+
+## Why a High Court may hear the case first
+Article 226 gives High Courts a broader range of purposes for issuing writs. They can enforce fundamental rights and address other legal wrongs within their public law jurisdiction. A refusal to perform a statutory duty may fit there even where a claimant cannot establish a violation of Part III.
+
+There are practical reasons to begin locally. Records might be held by a district office and the public authorities involved might all be in one state. A High Court could call for those records and examine local legislation. Under Article 226(2), the place where the cause of action arose, wholly or in part, can matter even if the authority sits elsewhere.
+
+Article 32 contains no general rule requiring a High Court judgment before a petition can be presented. The Supreme Court may nevertheless ask why that remedy was bypassed and direct a petitioner to the High Court in an appropriate case. A petition involving contested accounts of a transaction may also require evidence best taken in an ordinary trial. Calling the dispute constitutional will not resolve those conflicts in the evidence.
+
+## Other ways a case can reach the Court
+A direct writ petition is easy to confuse with a special leave petition. Under Article 136 the Court can grant permission to appeal from a qualifying decision of a court or tribunal. That route ordinarily starts with an existing decision. Permission is discretionary, and the Constitution excludes decisions of courts or tribunals constituted under laws relating to the Armed Forces from this particular power.
+
+Some legislation provides a specific appeal to the Supreme Court. The statute will describe the decisions covered and may narrow the grounds on which the Court can intervene. A litigant should check the precise appeal provision before assuming that the constitutional writ route is appropriate.
+
+Article 131 deals with a different kind of original case. It covers certain disputes between governments involving a question on which the existence or extent of a legal right depends. A resident who disagrees with both governments over a boundary or a water project does not acquire their standing under this provision. The claim must have its own legal foundation.
+
+## What a petition and a news report should disclose
+The Supreme Court Rules, 2013, as amended, set out procedures for petitions under Article 32 in Order XXXVIII. Check the current rules and filing directions for the relevant proceeding. Petitioners usually present a chronology, the grounds for relief, supporting material and the precise orders requested. Prior proceedings involving the same issue should be disclosed, together with their outcomes. An earlier final decision on the merits can have serious consequences for a later attempt to pursue the same claim.
+
+A request for immediate protection should explain what is likely to happen before a full hearing. An impending demolition, for example, calls for a date, an identifiable notice and an explanation of whose interests would be affected. An interim order preserving the property may run only until a specified event. Its existence does not settle the legality of the demolition.
+
+In the ordinary course an advocate on record handles filing and acting for a represented party in the Supreme Court. The Court also has procedures for people seeking to appear in person. Eligible applicants can enquire about assistance through the Supreme Court Legal Services Committee. In a matter involving immediate danger or loss of liberty, prompt professional assistance may be critical.
+
+Finally, distinguish the act of filing from the Court's response. A diary number records receipt. An order issuing notice generally calls for a response. A judgment granting a writ should say who must do what, and sometimes by when. If a report says a citizen has gone directly to the Supreme Court, the most revealing detail may be the sentence in the order explaining what the judges have actually agreed to examine.

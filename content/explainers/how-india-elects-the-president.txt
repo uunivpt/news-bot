@@ -1,0 +1,53 @@
+How is the President of India elected?
+Government | vote | constitution eci acts
+Elected MPs and eligible elected MLAs rank candidates on secret ballots. Their votes carry different values to balance state representation with Parliament.
+
+## Why a count of legislators can give the wrong prediction
+A candidate for President might have the backing of more legislators than a rival and still lose. The Constitution assigns a value to each eligible legislator’s vote. The value varies among state assemblies. The vote of an eligible MP has a common value across both Houses. A forecast that simply adds every supporter as one vote overlooks a central feature of the election.
+
+Articles 54 and 55 define the electoral college and the method of election. The design seeks a degree of uniformity in the representation of different states and parity between all the states together and the Union. Citizens participate indirectly through the representatives they elect. A general election for the Lok Sabha and a presidential election can therefore reflect different combinations of political support.
+
+The Presidential and Vice-Presidential Elections Act, 1952 and the rules made for these elections supply the procedural detail. The Election Commission of India supervises the poll and publishes the election programme, including deadlines for nominations, scrutiny, withdrawal, polling and counting.
+
+## Who gets a ballot?
+The electoral college includes elected members of the Lok Sabha and Rajya Sabha and elected members of state Legislative Assemblies. For this purpose the Constitution expressly includes the National Capital Territory of Delhi and the Union territory of Puducherry in its definition of state. A reader should check the constitutional text before assuming that every territory with an assembly is automatically covered.
+
+Nominated members of Parliament are excluded. Members of state Legislative Councils are also excluded, whether elected or nominated. A councillor who represents a large electorate in a city has no separate presidential vote. These distinctions become important when a party publishes a total strength figure covering several categories of public office.
+
+An elected Rajya Sabha member participates even though that member reached Parliament through an indirect election. An elected MLA who belongs to a party with no MPs still participates through the assembly. The two groups are counted separately when calculating the values assigned to ballots.
+
+Vacancies can occur while the election approaches. Article 71 protects the election from challenge merely on the ground that a vacancy existed in the electoral college. For a current calculation use the Commission’s published material for the election in question, including the applicable membership and vote values.
+
+## Calculating the value of an MLA’s vote
+Article 55 starts with the population of the state divided by the total number of elected members of its assembly. Each complete thousand in the resulting figure gives one unit of vote value. A remainder of at least five hundred adds one more unit. States with more people represented per elected assembly seat therefore generally have a higher individual MLA vote value.
+
+Take a fictional state with a relevant population of 12,760,000 and 100 elected assembly members. Dividing gives 127,600 people per member. There are 127 complete thousands and a remainder of 600. Each MLA would have a vote worth 128. The combined value of those 100 ballots would be 12,800 if all were cast validly.
+
+Another fictional state might have a population of 6,240,000 and the same number of elected assembly members. Its result is 62,400. The remainder falls below 500, giving each MLA a value of 62. A candidate supported by ten members in each state would receive 1,280 units from the first group and 620 from the second.
+
+Population here is a constitutional term. Article 55 retains the 1971 census basis until the relevant figures of the first census taken after 2026 have been published. Simply reaching a calendar year or finding a newer population estimate does not change the applicable figures. This rule explains why calculating with a contemporary population projection can produce an apparently plausible but incorrect value.
+
+## How Parliament’s share is determined
+Add the values assigned to all eligible assembly members across the covered states and territories. Divide that sum by the total number of elected members of both Houses of Parliament. Article 55 directs that a fraction exceeding one half is counted as one and other fractions are disregarded. The treatment of an exact half differs from the rounding step for MLAs.
+
+Suppose the total assembly vote value in a miniature example were 20,010 and the number of elected MPs were 100. Each MP would receive a value of 200 after disregarding the fraction. The combined parliamentary value would be 20,000. Rounding explains why the two sides of the electoral college may come close to equality without matching perfectly.
+
+This calculation gives an MP from one state the same individual value as an MP from another state. Party totals published before polling are estimates based on the members expected to support a candidate. A coalition’s strength in the Lok Sabha alone supplies only one part of the calculation.
+
+## Getting on the ballot and marking preferences
+Article 58 sets core qualifications. A candidate must be a citizen of India, at least 35 years old and qualified for election as a member of the Lok Sabha. Restrictions on holding an office of profit apply, with constitutional exceptions for certain offices. The nomination law also requires support from at least fifty electors as proposers and fifty as seconders, along with a prescribed deposit.
+
+The election uses proportional representation by means of the single transferable vote and voting is secret. For a single office the practical effect is a preferential contest. Electors indicate a first preference and can rank additional candidates in order. Election officials provide the prescribed instructions and marking instrument. An invalid first preference can leave the ballot without any value in the count.
+
+A political party can declare support for a candidate, but the secret presidential ballot follows a different regime from a division on a government motion in the House. A party whip cannot bind these electors in the same way. This is one reason an endorsement list may diverge from the final result and cannot establish how a particular legislator voted.
+
+## What happens when nobody reaches the quota immediately?
+Counting begins with the value of valid first preferences. The quota for the single seat is obtained by dividing total valid vote value by two, ignoring any remainder and adding one. If valid ballots carry a combined value of 10,000, the quota is 5,001. Rejected ballots are excluded from that starting total.
+
+Imagine three candidates receive 4,500, 4,000 and 1,500 units respectively. The lowest candidate is excluded. If ballots carrying 1,200 units have the second candidate as the next available preference and the other 300 transfer to the first, the second candidate reaches 5,200 and wins. The initial leader finishes with 4,800.
+
+Some papers may contain no usable further preference and become exhausted. The counting rules address exclusions, ties and the situation where only one continuing candidate remains. In a real election the returning officer’s official declaration settles the result. A calculation made from tentative party arithmetic cannot replace that declaration.
+
+Article 71 places disputes arising out of the presidential election within the jurisdiction of the Supreme Court. A result table is best read alongside the number of valid and rejected ballots, the vote values and any transfers. Those details explain how a candidate converted support across Parliament and state assemblies into the right to take office.
+
+There is one final distinction between election and tenure. Under Article 56 the five-year term runs from the date the President enters office. When comparing a poll date with a future vacancy, check the oath and assumption of office as well as the day on which counting concluded.

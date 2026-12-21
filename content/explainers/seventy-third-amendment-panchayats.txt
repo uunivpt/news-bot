@@ -1,0 +1,61 @@
+What did the 73rd Amendment change for village government?
+Local government | house | constitution panchayat acts
+The amendment put regular panchayat elections, representation and local finance reviews into the Constitution. State laws still determine many everyday powers.
+
+## Why village elections became a constitutional question
+
+A state could give a village council a long list of responsibilities and still leave it without elected members for years. Before the constitutional reforms of the early 1990s, states had created panchayats under their own laws, with considerable differences in continuity, money and authority. Article 40 already directed the state to organise village panchayats and give them powers of self-government. It supplied a principle without a common election timetable or a detailed institutional design.
+
+The Constitution (Seventy-third Amendment) Act, 1992 came into force on 24 April 1993. It inserted Part IX, covering Articles 243 to 243O, and added the Eleventh Schedule. These provisions give rural local government a constitutional framework. They also leave room for state choices about the size of constituencies, committee arrangements, taxes and the transfer of functions.
+
+A useful way to measure the reform is to ask which decisions now require a constitutional change and which can still be made in a state capital. A state ordinarily cannot decide that its covered panchayats will have ten-year terms. It can decide, within constitutional limits, which level of panchayat will maintain a particular rural water scheme.
+
+## Three levels and a meeting of voters
+
+Article 243B provides for panchayats at village, intermediate and district levels. A state with a population of twenty lakh or less may omit the intermediate level. Local names vary. In Maharashtra a reader may encounter a gram panchayat, a panchayat samiti and a zilla parishad. The relevant state legislation explains their territories and relationships.
+
+A village for these purposes can include a group of settlements. The local body may therefore cover more than the settlement where its office stands. A hamlet far from the office can still be part of the same electoral and planning unit. The notification defining the village and the map of territorial constituencies help establish where residents are represented.
+
+Part IX also recognises the Gram Sabha. Its membership comes from the electoral rolls relating to the village within the panchayat area. A gram panchayat is the representative institution. The Gram Sabha brings voters themselves into the process. Article 243A leaves the powers and functions of that assembly to state legislation, with additional safeguards applying under special laws in certain areas.
+
+## How seats are filled and reserved
+
+Under Article 243C, seats in a panchayat are filled by direct election from territorial constituencies. State law can also provide for representation of specified officeholders and legislators at particular levels. The chairperson of a village panchayat is chosen in the manner state law prescribes. At intermediate and district levels, the elected members choose the chairperson from among themselves.
+
+Article 243D sets a population-based rule for seats reserved for Scheduled Castes and Scheduled Tribes in the panchayat area. At least one third of the seats reserved for those communities must be reserved for women belonging to them. Women must also have at least one third of all directly elected seats, including the seats for women in those communities. These categories overlap.
+
+Take a hypothetical council with 30 directly elected seats. The constitutional minimum for women would be ten. If three seats within the community reservations are already reserved for women, they count towards those ten. A state may provide a higher share. The actual allocation for a particular election also depends on applicable rules and the published reservation order.
+
+Chairperson offices have their own reservation arrangements. A seat being open to all candidates does not by itself decide who can hold the chairperson's office that term. Readers checking a local dispute should find both orders and see which one the dispute concerns.
+
+## A clock that continues after dissolution
+
+Article 243E gives a panchayat five years from the date appointed for its first meeting unless dissolved earlier under law. The election to constitute its successor must ordinarily be completed before the term ends. After early dissolution, the Constitution generally requires an election within six months. There is an exception when the remaining term is less than six months.
+
+A replacement elected after premature dissolution serves the balance of the original term. Imagine a council dissolved two years before its normal expiry. If its successor first meets four months later, the original expiry date still controls the remainder. Treating every replacement as the start of a fresh five years would change the election cycle dramatically.
+
+The State Election Commission oversees electoral rolls and the conduct of panchayat elections under Article 243K. Where a result is contested, Article 243O directs election challenges through the election petition mechanism provided under state law. A complaint made during polling and a petition challenging the election can have different purposes and deadlines.
+
+## What the list of 29 subjects actually does
+
+The Eleventh Schedule lists 29 matters, including minor irrigation, rural housing, roads, health, sanitation and the maintenance of community assets. Article 243G enables state legislatures to endow panchayats with powers to prepare plans and implement schemes for economic development and social justice. The schedule gives those choices a common reference point.
+
+Consider a government primary school. Its building may appear in a village development plan. The district body may manage repairs, while a state department sets recruitment rules and a separate programme supplies textbooks. Saying that education appears in the Eleventh Schedule cannot tell a parent who can appoint a teacher or authorise emergency roof repairs.
+
+An activity map or departmental order can be more revealing. Look for the body that approves a proposal, controls the staff, releases funds and signs the completion certificate. Substantive decentralisation depends on how far those responsibilities travel together. A council that can propose repairs but has no engineers or spending authority must rely on other offices to finish the job.
+
+## Finding the money behind a local decision
+
+Article 243H allows state law to authorise local taxes and fees, assign revenues collected by the state, provide grants and establish panchayat funds. A local charge needs a legal basis and the applicable rate decision. A grant may carry conditions that prevent its use for an otherwise popular village project.
+
+Article 243I requires the Governor to constitute a Finance Commission at intervals of five years after the first one. It reviews panchayat finances and recommends arrangements for sharing resources and strengthening financial capacity. The recommendations and an explanatory memorandum on action taken must be laid before the state legislature. A recommendation, a budget provision and money reaching a local account are distinct events.
+
+For a proposed water tank, start with the Gram Sabha record and the panchayat plan. Then check the sanction, funding conditions and expenditure statement. A village may have selected the site while another authority must approve the design. The papers together show whether the bottleneck concerns money, engineering or a decision still awaiting consent.
+
+## Where the ordinary framework changes
+
+Article 243M contains exceptions covering particular states and territories, including Scheduled Areas and tribal areas under Article 244. Parliament later extended Part IX to Fifth Schedule areas with modifications through the Panchayats (Extension to the Scheduled Areas) Act, 1996. Other excluded areas can have different institutions and legal histories.
+
+Before applying a general rule to a particular settlement, establish its notified status. Then read the applicable part of the Constitution alongside the state panchayat law, special legislation and the orders in force for the period. This sequence can explain why two neighbouring villages have quite different rights over a development proposal even though both appear on the same district map.
+
+The Ministry of Panchayati Raj provides a useful starting point for comparing state arrangements. For a decision affecting one village, obtain the relevant notification and its effective date before drawing conclusions from a national summary.

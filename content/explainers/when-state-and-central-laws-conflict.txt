@@ -1,0 +1,53 @@
+What happens when a state law conflicts with a central law?
+Federalism | court | constitution court acts gazette
+Article 254 addresses repugnancy in the Concurrent List. Courts examine the precise conflict, the scope of each law and any relevant presidential assent.
+
+## When two rules land on the same desk
+Imagine that Parliament enacts a law requiring a particular type of business to keep records for at least three years. A state law requires those records to be kept for five years. An owner asks whether the central law cancels the extra two years. The answer depends on what the parliamentary rule permits, prohibits and intends to cover.
+
+A business that retains records for five years could meet both minimum periods. Now change the central provision so that it expressly requires destruction immediately after three years and permits no exception for the state obligation. Keeping the same records for five years would then breach one requirement, while destroying them after three would breach the other. That difference illustrates one obvious form of legal incompatibility.
+
+The examples are hypothetical. Real disputes involve definitions, exceptions, overriding clauses and questions about the power of each legislature. A court may also need to determine whether Parliament intended its law to occupy the entire relevant field. Comparing two isolated numbers or quotations rarely supplies the whole answer.
+
+## Check legislative competence before comparing provisions
+Articles 245 and 246 and the Seventh Schedule distribute legislative power. If a state legislature acts in a field exclusively reserved to Parliament, the first problem is whether the state had power to enact the provision at all. Article 254 cannot automatically supply a power missing from the constitutional allocation.
+
+The ordinary repugnancy inquiry under Article 254 concerns laws operating in the Concurrent List field. Both Parliament and state legislatures can legislate there. Contracts, marriage and divorce, labour welfare and forests are among the subjects in List III. The entries have their own qualifications and can interact with subjects appearing elsewhere.
+
+Courts look at the substance of a law when deciding its legislative field. A state law governing local public health may affect a business also regulated under a parliamentary law on a different subject. The fact that one business faces both requirements does not by itself put both enactments in the same constitutional field.
+
+The legal form of the disputed measure matters too. A government circular, an administrative instruction and a rule issued under delegated authority present questions about the source and limits of executive power. An official cannot resolve a statutory conflict merely by sending a letter announcing that the department prefers one interpretation.
+
+## The tests that can reveal repugnancy
+Article 254(1) gives priority to a competent parliamentary law or an applicable existing law in the relevant circumstances. A repugnant state provision is void to the extent of the repugnancy, subject to the exception in clause (2). The phrase about extent can preserve substantial parts of the state enactment.
+
+Direct collision is one route. Suppose two enactments govern the identical transaction, the same parties and the same period. One requires a completed transfer to be registered exclusively with authority A. The other forbids registration anywhere except authority B. If the requirements genuinely exclude each other, compliance with both may be impossible.
+
+A second question is whether Parliament intended a complete and exhaustive scheme that leaves no room for an additional state regime on the same subject. This can require attention to the structure of the Act, its purpose, the remedies supplied and the role Parliament expressly leaves to states. The existence of a detailed central law by itself should not end that inquiry.
+
+In M. Karunanidhi v Union of India in 1979, the Supreme Court discussed principles for identifying repugnancy and the possibility that two enactments can coexist. A useful way to read a judgment in this area is to compare the elements of the duties or offences under each law. Similar names can cover different conduct. Distinct requirements may serve related purposes without colliding.
+
+## How presidential assent changes the position
+Article 254(2) deals with a state law on a Concurrent List matter that is repugnant to an earlier parliamentary law or an existing law on that matter. If the state law has been reserved for consideration of the President and has received presidential assent, the state law can prevail within that state despite the earlier conflicting law.
+
+Ordinary assent by the Governor and presidential assent after reservation are distinct events. Look at the official publication of the state Act, its legislative history and any relevant record of reservation. A report saying that a bill has been sent to the President proves little about whether assent has actually been received.
+
+The scope of assent can itself be disputed. Kaiser-I-Hind Pvt Ltd v National Textile Corporation in 2002 examined the significance of the material placed before the President and the repugnancy for which assent was sought. A general reference to presidential approval can leave unanswered whether it covered the particular inconsistency being argued about.
+
+A state law benefiting from Article 254(2) operates with that priority in the state concerned. A similar state law elsewhere needs its own analysis. Presidential assent under this provision does not excuse an unrelated violation of fundamental rights or cure every possible defect in the legislature’s competence.
+
+## What if Parliament legislates again?
+The proviso to Article 254(2) preserves Parliament’s authority to enact a later law on the same matter. Parliament may add to, amend, vary or repeal the state law. The position established by presidential assent can therefore change when Parliament revises its scheme.
+
+Build a timeline before assuming that the newest date printed on an online copy settles the issue. Identify when each Act received assent, which provisions were brought into force, what each amendment changed and whether the relevant section applied to the transaction at the time. A website may display a consolidated text containing amendments made years after the disputed event.
+
+A later parliamentary amendment to definitions in one chapter may leave a different subject untouched. A broader replacement Act may contain a saving clause for pending applications or earlier orders. Look for transitional arrangements, repeal provisions and special treatment of existing rights. They can determine whether the current rules decide an older dispute.
+
+There are other constitutional routes for temporary priority. Article 251 addresses state laws inconsistent with parliamentary laws made under Articles 249 and 250. It speaks of the state law being inoperative to the extent of the inconsistency while the parliamentary law continues to have effect. The constitutional basis of the parliamentary enactment can therefore change the answer about duration.
+
+## Reading a judgment without overstating its reach
+A court might read one expression narrowly so both laws can operate. It might find that the disputed requirement applies only to one category of establishments. It could also hold one provision void to the extent of its collision with the central scheme. Each outcome can produce a headline saying a court has settled a clash between governments.
+
+Read the operative order alongside the reasoning. Record which provision was challenged, which version the court considered and whether the ruling concerned the entire Act or a particular application. An interim stay, a final declaration and a dismissal on procedural grounds have different consequences. Check for a later appellate order before treating an earlier ruling as the final position.
+
+For the business keeping records, the practical question is which records, for which transactions and under which current provisions. A comparison table with the trigger, duration, exceptions and penalty under each law can identify the actual point of disagreement. If destruction would be irreversible or a deadline is approaching, obtain qualified advice on the applicable orders before choosing between apparently incompatible duties.

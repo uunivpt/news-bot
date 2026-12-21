@@ -1,0 +1,59 @@
+How does delimitation change India’s electoral map?
+Elections | vote | constitution acts eci census gazette
+Delimitation sets the territory of electoral seats. Changing state seat allocations, redrawing boundaries within a state and identifying reserved constituencies are separate decisions.
+
+## When one seat grows much faster than another
+
+Picture two parliamentary constituencies, each initially home to one million people. Twenty years later a new industrial corridor has doubled the population of the first. The second has grown by only a tenth. Each still sends one member to the Lok Sabha. Residents in the fast-growing constituency now share their parliamentary representative with many more people.
+
+Delimitation is the legal process for defining the territorial extent of constituencies. It can respond to changes like these by moving a group of villages or urban neighbourhoods between seats. In some exercises the number of seats available to distribute can also change. The legal authority for a particular exercise determines which adjustments are possible.
+
+A common source of confusion is the use of three different population measures in public debate. The census counts people, including children. The electoral roll records eligible people enrolled as voters. Turnout records participation in a particular election. A chart comparing the number of enrolled voters per MP can reveal a practical disparity, but the constitutional rules on representation use population as specially defined for that purpose.
+
+## The national question and the state question
+
+Article 81 addresses the allocation of Lok Sabha seats among states and the division of each state into parliamentary constituencies. The aim, subject to constitutional qualifications, is broadly comparable population per seat between states and broadly comparable population per constituency within each state. There are specific provisions for smaller states. A perfectly uniform ratio across the entire country is an oversimplification of the constitutional design.
+
+The two calculations have different consequences. Reallocating seats between states can alter their relative strength in Parliament. Redrawing constituencies inside a state with an unchanged seat total can redistribute political influence among cities, suburbs and rural regions without changing the state's total representation.
+
+Article 82 deals with readjustment after a census under a law made by Parliament. Article 170 addresses the composition of state assemblies and the division of a state into assembly constituencies. It is possible for an exercise to redraw assembly boundaries while keeping the overall size of the assembly unchanged. For a report predicting gains or losses, identify which legislature and which of these decisions the figures concern.
+
+## Why a calendar year alone cannot trigger a new map
+
+Constitutional amendments have separated the population base for allocating seats from the base for redrawing constituencies. The Eighty-fourth and Eighty-seventh Amendments are particularly important. Broadly, the arrangements preserve the older population basis associated with the 1971 census for state seat totals while permitting boundary adjustments using the 2001 census. Reorganisation of states and particular territorial arrangements require additional care.
+
+The constitutional language refers to the publication of relevant figures from the first census taken after the year 2026. That wording matters. Reaching a date on the calendar does not itself publish census figures, create new constituencies or determine the number of MPs a state will return.
+
+Several decisions stand between an estimate and an election on a revised map. They include the applicable legislation, the authority carrying out the exercise, the published population figures, the final territorial orders and the rules governing when the changes take effect. A projection can help readers understand possible outcomes while remaining conditional on all those choices.
+
+Consider two published forecasts. One assumes a fixed total size for the House and shifts seats between states. Another assumes an expanded House and gives each state at least its existing number. They can use the same population estimates and produce dramatically different political headlines. The assumption about House size belongs near the beginning of the story.
+
+## How a draft becomes a territorial order
+
+The Delimitation Act, 2002 provides a useful example of the machinery Parliament has previously established. Under that framework a Delimitation Commission includes a serving or former Supreme Court judge as chair, the Chief Election Commissioner or a nominated Election Commissioner, and the relevant State Election Commissioner. Associate members drawn from the legislatures assist in the exercise under statutory arrangements.
+
+The Commission considers territorial units, population and practical matters such as physical features, administrative boundaries, communication facilities and public convenience. A river without a nearby crossing can matter even when the settlements on either bank look close on a map. Connecting a village to an accessible town can be important for representation and election administration.
+
+Proposals are published for objections and suggestions, and public sittings give people an opportunity to present their case. An objection identifying the exact village, population, road connections and proposed alternative gives the authority a specific issue to examine. A general prediction about which party will benefit addresses a different question from the criteria in the statute.
+
+The statutory process culminates in published orders. Once duly published under the 2002 Act, final orders have the force of law and receive strong protection against challenge. Article 329(a) also protects laws relating to delimitation and seat allocation within its scope. The opportunity to comment on a proposal before finalisation is consequently especially valuable.
+
+## Deciding which constituencies are reserved
+
+Reservation of seats for Scheduled Castes and Scheduled Tribes introduces a related geographical question. Articles 330 and 332 provide the constitutional framework for the Lok Sabha and state assemblies. Having established how many seats are reserved under the applicable rules, the authority must identify the constituencies that carry those designations.
+
+Under the 2002 legislation, the distribution of Scheduled Caste seats takes account of comparatively large proportions of Scheduled Caste residents and their spread across the state. Scheduled Tribe seats are placed, as far as practicable, in areas with the largest proportions of Scheduled Tribe residents. Special constitutional arrangements may apply in particular regions.
+
+The designation affects who can contest that seat. All eligible electors on its roll can vote. A report describing a reserved constituency as an election in which only members of one community choose the representative misstates how the electorate works.
+
+## How to check whether an address will move
+
+Start with the final order and its state schedules. These describe constituencies through administrative units, wards and other territorial references. A map helps readers see the pattern, while the written schedule often resolves a disputed boundary. Check the date of the administrative units used because ward names and numbers can change after an electoral order is issued.
+
+Next establish the effective date. Existing representation can continue until dissolution under the applicable constitutional provisions. A final map may be available well before voters actually use it. Election authorities then organise the rolls and polling arrangements for the new territory. An elector should confirm the current entry and station with the official voter service before a poll.
+
+For historical analysis, compare the old and new schedules directly. Imagine that the old Central seat loses its industrial suburbs and gains three rural blocks while retaining its familiar name. Comparing its two winning margins without flagging the change would attribute a geographic shift entirely to voter behaviour. An honest estimate can reconstruct earlier results on the new boundaries where sufficiently detailed records exist, and disclose any areas that cannot be matched reliably.
+
+The strongest evidence that a new map applies to an election is the operative legal order together with the election authorities’ constituency and roll records for that contest. Population projections explain why a revision attracts attention. Those records tell a voter where the line actually falls.
+
+A final precaution applies to local elections. A municipal ward revision announced by a state authority can change the councillor a household elects. That announcement alone tells you nothing definitive about its assembly or parliamentary constituency. Check the heading of the order for the body whose electoral boundaries are being revised.

@@ -1,0 +1,51 @@
+When can an MP or MLA lose a seat under India’s anti-defection law?
+Elections | house | constitution court lok rs
+The Tenth Schedule covers giving up party membership and certain votes or abstentions against party directions. The presiding officer decides disqualification disputes, subject to judicial review.
+
+## Three headlines and three legal questions
+An MLA announces that she will campaign for a rival party but says she has sent no resignation letter. A second MLA stays away from a crucial vote despite a direction to attend and support the government. A third criticises the party leadership at a public meeting and then votes with the party in the assembly.
+
+These events might all be described as rebellion. The Constitution asks more specific questions. Has a member voluntarily given up membership of the political party to which the member belongs? Did a member vote or abstain contrary to a valid direction without the required permission or subsequent condonation? What evidence establishes the conduct alleged?
+
+The Constitution (Fifty-second Amendment) Act, 1985 introduced the Tenth Schedule. Articles 102(2) and 191(2) connect its provisions to disqualification for membership of Parliament and state legislatures. The rules apply beyond the Lok Sabha and legislative assemblies. Members of the Rajya Sabha and state legislative councils can also face proceedings under the Schedule.
+
+## Which party does the member belong to?
+Start with the election record. For the purposes of the Tenth Schedule, a person elected on the ticket of a political party is deemed to belong to the party that set the person up as a candidate. The party’s relationship with its elected representatives matters even if they later disagree about leadership, policy or coalition partners.
+
+A member elected as an independent is subject to a separate rule. Under paragraph 2(2), an independently elected member is liable to disqualification if the member joins a political party after the election. An independent may support a government on a particular vote. Whether the member has actually joined a political party can require a closer examination of the facts.
+
+Nominated members have another arrangement. A nominated member who already belongs to a party when nominated is treated accordingly under the Schedule. For a nominated member who starts without a party, the first six months from taking the seat have special significance. Joining a political party after that period attracts the disqualification provision in paragraph 2(3). The date of taking the seat is therefore an important detail.
+
+These differences explain why a report announcing that several legislators have joined a party needs to identify how each entered the House. A person elected on a party ticket, an independent and a nominated member may face quite different questions about the same public ceremony.
+
+## Can someone give up membership without resigning?
+In Ravi S. Naik v Union of India, the Supreme Court explained in 1994 that voluntarily giving up membership has a wider meaning than formal resignation. Conduct can support an inference that a person has given up membership even when there is no written resignation from the party.
+
+Return to the MLA who announces support for a rival. The relevant evidence might include statements she made, letters she signed, the capacity in which she appeared at events and the explanation she gave when challenged. A short clip can omit the words immediately before or after the passage circulated online. The decision requires an assessment of conduct in context.
+
+A party’s decision to expel a member also needs careful treatment. A disciplinary expulsion and a constitutional decision disqualifying a legislator are distinct events. The Supreme Court’s decision in G. Viswanathan v Speaker, Tamil Nadu Legislative Assembly addressed the position of expelled members who went on to join another party. An expelled member should not automatically be described as an independent free to join any political organisation.
+
+Disagreement with a policy, criticism of a leader and membership of another party differ in their legal significance. A news report should identify which ground a petitioner invokes rather than assuming every expression of dissent triggers the same penalty.
+
+## How a whip affects a vote
+Paragraph 2(1)(b) concerns voting or abstaining from voting in the House contrary to a direction issued by the political party or a person or authority authorised by it. Such a direction is often called a whip. The word can also refer to the person responsible for communicating and managing party instructions.
+
+The provision covers directions on votes in the House generally. Limiting it to confidence motions would miss other votes to which a valid direction can apply. At the same time, a statement by a party spokesperson on television may tell us little about the actual direction issued to legislators. Seek the text, the sender’s authority, the vote concerned and evidence of communication.
+
+A member may obtain prior permission to depart from the direction. The Schedule also gives the relevant party, person or authority fifteen days from the vote or abstention to condone the conduct. Suppose a member says an emergency prevented attendance. The timing of a request, whether permission was granted and whether the party subsequently condoned the absence become important facts.
+
+Cross-voting in a Rajya Sabha election involves a different legal setting. MLAs in that election act as electors under election law. Their ballot for a parliamentary candidate is different from a vote on a motion in the assembly. A party can consider disciplinary action, but the voting provision of the Tenth Schedule cannot simply be applied as though the two votes were identical.
+
+## What the two-thirds rule actually protects
+Paragraph 4 provides an exception for a qualifying merger. It addresses members who become members of the other or new political party following the merger and those who decline to accept it and choose to function as a separate group. For this purpose, the Schedule deems the merger of the original political party to have taken place if at least two thirds of the members of the legislature party concerned agree to it.
+
+Imagine a party with 30 members in an assembly of 200. The relevant two-thirds figure for that legislature party is 20. The calculation uses that party’s strength in the House, rather than the entire assembly or the number of its members attending a particular meeting.
+
+Reaching a number alone does not explain the legal transaction being claimed. Ask what merger is asserted, which members agreed to it and how the facts fit paragraph 4. The earlier protection for a split under paragraph 3 was removed by the Constitution (Ninety-first Amendment) Act, 2003. Reports relying on an old one-third split exception apply a rule that was deleted.
+
+## Who decides the dispute?
+Paragraph 6 generally sends the disqualification question to the Speaker or Chairman of the House. A special procedure applies where the question concerns the presiding officer personally. The respective House rules govern the presentation and handling of petitions. The filing date, notice, evidence and opportunity to respond can all matter in a contested proceeding.
+
+In Kihoto Hollohan v Zachillhu, the Supreme Court recognised judicial review of decisions under the Tenth Schedule. Subsequent cases have also examined delays and disputes about who is authorised to act for a political party. A pending petition, a direction to decide it and a final order of disqualification have different effects.
+
+To establish the current position, read the operative part of the presiding officer’s order, the legislative bulletin and any subsequent court order granting or refusing interim relief. Check the date from which the decision operates and whether another proceeding affects the seat. A party’s claim that it has enough members to form a government poses a separate question about support on the floor. The answer to one dispute cannot be assumed to settle every other contest taking place in the House.

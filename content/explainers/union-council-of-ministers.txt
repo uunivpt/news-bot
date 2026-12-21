@@ -1,0 +1,53 @@
+What is the difference between the Union Cabinet and the Council of Ministers?
+Government | house | constitution lok rs gazette
+The Council of Ministers includes the Prime Minister and all Union ministers. The Cabinet is its smaller group of senior decision makers.
+
+## Reading a list of appointments
+A new government announces a Cabinet Minister for a department and two Ministers of State to assist with its work. Elsewhere a Minister of State receives independent charge of a smaller ministry. A report then says the Cabinet met to consider a proposal from that ministry. Who could have attended, who is responsible for the decision and who will have to explain it to Parliament?
+
+The first distinction concerns membership. Every Union minister belongs to the Council of Ministers headed by the Prime Minister. Cabinet ministers constitute a smaller group within that Council. Other ministers may attend discussions by invitation, especially when a subject concerns their portfolio. Attending a meeting on a particular matter does not automatically change a minister’s formal rank.
+
+The second distinction concerns responsibility. A senior minister can oversee several departments, while a junior minister may handle specific areas assigned within a larger portfolio. The number of names listed against a ministry tells a reader little about how work has been allocated. The current portfolio announcement and the department’s distribution of business are more revealing.
+
+## How the Constitution describes the two bodies
+Article 74 provides for a Council of Ministers with the Prime Minister at its head to aid and advise the President. The President may require reconsideration of advice, either generally or otherwise, and must act in accordance with the advice given after reconsideration. The Constitution also protects the question of whether and what advice ministers tendered to the President from judicial inquiry.
+
+Article 75 deals with appointment and responsibility. The President appoints the Prime Minister and appoints other ministers on the Prime Minister’s advice. Ministers hold office during the President’s pleasure within this parliamentary framework. Collectively, the Council is responsible to the Lok Sabha. That obligation extends beyond the smaller circle of ministers who attend ordinary Cabinet meetings.
+
+The Constitution expressly identifies the Union Cabinet in Article 352. For its emergency provision, it describes the Council consisting of the Prime Minister and other ministers of Cabinet rank appointed under Article 75. A decision of that Cabinet about issuing a national emergency proclamation must be communicated to the President in writing. The requirement illustrates an occasion when the identity of the smaller body has direct constitutional significance.
+
+The ordinary machinery of government also relies on rules under Article 77. These distribute subjects among ministries and prescribe how decisions move through departments, among ministers and to higher levels for approval. A constitutional description of the Council alone cannot tell a reader which authority may clear a particular procurement or policy change.
+
+## Cabinet rank, independent charge and supporting responsibilities
+A Cabinet Minister normally leads a major portfolio and participates in Cabinet deliberations across the government. One minister can hold more than one portfolio. A ministry can also contain several departments with distinct administrative heads. A decision affecting just one department may therefore involve a minister whose title covers a much wider field.
+
+A Minister of State with independent charge handles a portfolio without a Cabinet Minister above them for that particular charge. The minister can be responsible for departmental business and answer parliamentary questions about it. The designation remains Minister of State. The word independent concerns the charge assigned and leaves the minister within the government’s overall decision rules and collective responsibility.
+
+A Minister of State attached to a Cabinet Minister generally handles subjects assigned by the senior minister under the relevant arrangements. For instance, one junior minister might deal with training programmes and another with regional coordination. Both may answer questions in Parliament. A reply bearing the junior minister’s name can be an official statement of the ministry’s position.
+
+One person can combine independent charge of one ministry with a supporting position in another. Reading just the first line of the portfolio notification can obscure that arrangement. Check each ministry listed against the person and whether a later order has changed the allocation.
+
+## Limits on the size and membership of a ministry
+Article 75 caps the total number of Union ministers, including the Prime Minister, at fifteen per cent of the total membership of the Lok Sabha. Count the entire Council when applying that rule. Counting only Cabinet ministers leaves out Ministers of State who occupy places within the ceiling.
+
+In an illustrative House of 500 members, the corresponding ceiling would be 75 ministers. A ministry of thirty Cabinet members including the Prime Minister and forty Ministers of State would use seventy places. A reshuffle moving ten of the existing junior ministers into Cabinet rank would change the composition of the Cabinet while leaving the overall number of ministers unchanged.
+
+A minister can be a member of either House of Parliament. Someone outside both Houses must obtain membership within the constitutional six-month period or cease to hold ministerial office. Qualification requirements and disqualification rules remain relevant. Article 75 also restricts ministerial appointments after specified disqualifications on grounds of defection.
+
+Ministers take oaths of office and secrecy before entering office. The Third Schedule sets out their form. An announcement of a prospective appointment, an oath and the allocation of a portfolio can happen at different times. A government can also assign a vacant portfolio to an existing minister without adding another person to the Council.
+
+## Collective responsibility in a disagreement
+Consider a proposal to shift a national training programme from one ministry to another. The two ministers may disagree about the cost, staff transfers or the effect on existing students. Departments can submit competing views and ask for changes to the proposal. Cabinet government allows those disagreements to be addressed before a common position emerges.
+
+Once the government adopts a decision, collective responsibility requires ministers to support the government’s position or leave office if they cannot accept it. A minister who played no part in the original discussion still belongs to the Council responsible to the Lok Sabha. A defeat on a question of confidence concerns the ministry as a whole.
+
+This principle can coexist with individual accountability. A minister may resign over a failure in a portfolio while the remaining government retains confidence. A serious allegation against an official can prompt a departmental investigation or court proceedings under applicable law. Political responsibility, administrative fault and personal legal liability each require their own evidence.
+
+Ministers can speak in either House under Article 88, subject to parliamentary procedure. Voting rights depend on membership of the House concerned. A Cabinet Minister who sits in the Rajya Sabha can defend a proposal in the Lok Sabha without voting there on a confidence motion.
+
+## Working out who did what in a reshuffle
+A reshuffle can include several different events. A minister leaves the Council, another is promoted, an existing minister assumes temporary additional charge and a new department is carved out of a larger ministry. Each change answers a different question about the machinery of government.
+
+Start with the official appointment and resignation communications. Then compare the portfolios before and after the change. If departmental responsibilities have moved, examine the Allocation of Business Rules and their amendments. For a continuing programme, an implementation order can show which department now handles contracts, pending applications and complaints.
+
+Return to the smaller ministry led by a Minister of State with independent charge. Its minister could present a proposal by invitation, a Cabinet decision could authorise the policy and a departmental secretary could issue the operative order. A different minister might later answer a question after portfolios change. All of those records can be accurate because they document distinct roles at different points in the life of a government decision.

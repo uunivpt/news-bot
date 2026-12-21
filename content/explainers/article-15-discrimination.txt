@@ -1,0 +1,59 @@
+What forms of discrimination does Article 15 prohibit?
+Fundamental rights | court | constitution court acts
+Article 15 bars specified discrimination against citizens, protects access to certain public places and allows carefully defined measures to advance disadvantaged groups.
+
+## Three complaints that sound similar
+
+A customer says a restaurant refused service because of caste. A student questions a state scholarship open only to women. A job applicant says a government department excluded people born in another state. All three complaints involve differences in treatment connected with characteristics mentioned in the Constitution. Each requires a different reading of the equality provisions.
+
+The restaurant raises a question of access to a place listed in Article 15(2). The scholarship engages both the general prohibition on state discrimination and an express provision for women and children. Public employment has a more specialised framework in Article 16. A useful understanding of Article 15 begins with the different jobs performed by its clauses.
+
+The article also illustrates a broader idea about equality. The Constitution seeks to remove barriers that keep people out of public life while allowing measures designed to address disadvantage. Whether a particular measure fulfils that aim depends on what it does, who benefits and which constitutional provision supports it.
+
+## The five grounds in the first clause
+
+Article 15(1) prohibits the State from discriminating against any citizen on grounds only of religion, race, caste, sex, place of birth or any of them. A decision can involve more than one listed ground. The text uses citizen, whereas the general promise of equality in Article 14 extends to any person.
+
+The word only often becomes important in a dispute about eligibility. A state music academy might select students by a practical audition that tests musical ability. A rule refusing even to hear candidates of one religion would raise a direct constitutional issue. If an apparently neutral audition requirement consistently excludes a group, a further inquiry may be needed into how the requirement works and whether it embeds a prohibited distinction.
+
+Place of birth deserves particular care. A person can be born in one state, grow up in another and reside in a third. Birthplace, residence and domicile describe different legal or factual connections. In D.P. Joshi v State of Madhya Bharat, the Supreme Court considered the distinction between residence and place of birth in a dispute involving educational fees. The distinction alone does not establish that any modern residence requirement is valid. Other constitutional and statutory rules may govern the particular setting.
+
+## Why the restaurant example matters
+
+Article 15(2) protects citizens from disabilities, liabilities, restrictions or conditions imposed on the listed grounds in specified settings. It covers access to shops, public restaurants, hotels and places of public entertainment. Its reach extends beyond action by government, which makes it particularly important where the premises are privately operated.
+
+The clause also addresses the use of wells, tanks, bathing ghats, roads and places of public resort maintained wholly or partly out of state funds or dedicated to the use of the general public. For this second group, the public funding or dedication condition is part of the text. A dispute over a village water source may therefore turn partly on records of its construction, upkeep and customary public use.
+
+Imagine two customers are permitted to enter a restaurant but one is required to sit separately solely because of caste. The constitutional concern extends to discriminatory conditions of access. An owner could hardly settle the issue simply by showing that both crossed the threshold. Article 17, which abolishes untouchability, and legislation including the Protection of Civil Rights Act, 1955 may also be relevant depending on the facts.
+
+## When special provision can advance equality
+
+Article 15(3) expressly permits the State to make special provision for women and children. A programme offering residential facilities to girls who live far from secondary schools could address a barrier that otherwise prevents attendance. A useful assessment would consider travel conditions, safety, school availability and how the programme actually affects access.
+
+There is a difference between providing an additional opportunity and using a stereotype to close an occupation. In Anuj Garg v Hotel Association of India, the Supreme Court examined a law restricting employment of women in certain premises where liquor was consumed. The judgment questioned paternalistic assumptions that limited women’s opportunities and stressed a more searching examination of the means chosen to address safety.
+
+For a contemporary policy, ask who decided what protection was needed and whether people affected retain meaningful choice. A transport facility that makes it easier to attend an evening class operates quite differently from a rule barring women from attending the class altogether. A stated intention to protect people cannot answer every question about how the measure treats them.
+
+## Educational opportunity and the later clauses
+
+Article 15(4) permits special provision for the advancement of socially and educationally backward classes of citizens and for the Scheduled Castes and Scheduled Tribes. The First Amendment added the clause in 1951 following early constitutional litigation about educational admissions, including State of Madras v Champakam Dorairajan.
+
+Article 15(5) deals specifically with special provisions made by law for admission to educational institutions for the advancement of the groups it identifies. Its coverage includes private institutions receiving aid and those operating without aid. It expressly excludes minority educational institutions referred to in Article 30(1). The words by law direct attention to the legislation implementing the provision.
+
+Article 15(6), introduced by the One Hundred and Third Amendment, empowers the State to make special provisions for economically weaker sections outside the classes described in clauses (4) and (5). For reservations in educational admissions it specifies an additional ceiling of ten per cent of total seats in each category and contains a minority institution exception. A Supreme Court majority upheld the amendment in Janhit Abhiyan v Union of India.
+
+An enabling clause gives government constitutional room to act. A student still needs the applicable statute, notification, admission prospectus and eligibility criteria to know what is available in a particular course. The constitutional percentage alone cannot determine an applicant’s rank, the relevant seat allocation or the documents required for a particular admission cycle.
+
+## Public employment has its own rules
+
+Return to the rejected job applicant. Article 16 guarantees equality of opportunity in matters of employment or appointment under the State. It expressly refers to grounds including descent and residence, alongside several familiar from Article 15. Article 16(3) gives Parliament a specified power to prescribe residence requirements for certain public employment.
+
+A recruitment notice might require knowledge of a local language, residence for a period or birth within a district. Each condition tests something different. A legitimate need to communicate with residents may explain a language requirement without establishing a need for a birthplace restriction. The governing service rules and the duties of the post deserve close attention.
+
+Government jobs and admission to a professional course can lead to similar public arguments about reservation. The relevant clauses, institutional exceptions and legal history differ. Reading a judgment about employment as an automatic answer to an admissions dispute can produce a serious mistake.
+
+## What evidence reveals about a disputed rule
+
+A written exclusion in a prospectus is relatively easy to identify. A discriminatory practice can be harder to document when the published rule appears neutral. A refusal letter, a dated version of the conditions, comparable decisions and accounts from witnesses may help establish what happened. Sensitive personal information should be handled carefully, especially where children or vulnerable applicants are involved.
+
+For the scholarship, look at the published objectives, eligibility and actual benefits. For the restaurant, examine the condition imposed and the reason given. For the job, identify the precise service rule and its legal authority. Those distinctions turn a general allegation of unfairness into a question that an admissions body, public authority or legal adviser can investigate against an identifiable constitutional standard.

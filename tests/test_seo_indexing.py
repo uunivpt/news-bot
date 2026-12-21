@@ -394,9 +394,13 @@ class CivicsPublishingTests(unittest.TestCase):
         with client.get("/explainers-sitemap.xml") as response:
             self.assertEqual(response.status_code, 200)
             urls = [node[0].text for node in ET.fromstring(response.data)]
-        self.assertEqual(len(set(urls)), 14)
+        from scripts.build_explainers import ORIGIN, INDEX, load_catalog, path
+        catalog = load_catalog()
+        self.assertGreaterEqual(len(catalog), 113)
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertEqual(set(urls), {ORIGIN + INDEX, *(ORIGIN + path(g) for g in catalog)})
         for url in urls:
-            with client.get(url.removeprefix("https://politicshub.in")) as response:
+            with client.get(url.removeprefix(SITE_ORIGIN)) as response:
                 self.assertEqual(response.status_code, 200)
                 page = response.get_data(as_text=True)
                 self.assertIn(f'rel="canonical" href="{url}"', page)

@@ -1,0 +1,59 @@
+What counts towards a candidate’s election spending limit?
+Elections | vote | acts eci gazette
+The law caps specified spending by or authorised for a candidate. Timing, the beneficiary, authorisation and statutory exceptions determine what belongs in the election account.
+
+## One rally, several different bills
+
+A political party organises a large meeting. A national leader flies in, a district unit rents a stage and two candidates share the platform. A supporter pays for vehicles carrying campaign workers. The local candidate's campaign commissions a video from the event for distribution online. How much of this belongs in that candidate's election account?
+
+The answer depends on more than who handed money to the supplier. Election expenditure law distinguishes the candidate's campaign, party activity, authorised spending by others and specific statutory exceptions. Each bill can require a different decision. At a shared event, the Election Commission’s instructions on attribution and apportionment become especially important.
+
+The legal starting point for Lok Sabha and state assembly elections is Section 77 of the Representation of the People Act, 1951. The Conduct of Elections Rules, 1961 set out accounting requirements and the applicable ceilings. Election Commission instructions supply practical details about recording expenses, payment methods, inspection and monitoring during a particular poll.
+
+## When the candidate’s account begins
+
+The candidate or election agent must keep a separate and correct account of expenditure incurred or authorised by either in connection with the election. The statutory period runs from the date of nomination to the date of declaration of the result, including both days. This is a different clock from the period during which the Model Code of Conduct operates.
+
+Suppose the party holds a statewide policy conference before its candidate files a nomination. Later the candidate uses recordings from that conference in paid advertisements during the election period. The original conference and the subsequent advertisement are two separate expenses. The timing, authorisation and use of the advertisement need independent examination even if the footage itself was recorded earlier.
+
+The date printed on a final invoice is also only part of the story. A candidate who orders a sound system for a meeting during the accounting period may still owe the supplier money when the result is declared. The account must capture liabilities and transactions in accordance with the rules. Delayed payment does not make the use of the sound system disappear.
+
+For a particular dispute, reconstruct when a service was ordered, supplied and paid for. Contracts, messages authorising the work, invoices, payment records and the event schedule can establish a chronology that a single bank debit cannot.
+
+## How to find the right ceiling
+
+Rule 90 sets out maximum election expenses for different categories of contests and territories. The figure for a parliamentary constituency can differ from that for an assembly constituency in the same state. The amounts are revised from time to time. A chart taken from an older election may therefore use a ceiling that no longer applies.
+
+Check the rule as it stood during the election, including amendments published in the Gazette, and confirm the constituency category in the Election Commission's instructions. A statement that someone spent ninety per cent of the limit should identify both the rupee amount and the applicable limit. Without the denominator a percentage can conceal an incorrect comparison.
+
+The candidate ceiling does not operate as a single cap on the nationwide spending of a political party. Parties have their own disclosure and reporting obligations. An advertisement promoting a party generally across a state raises different accounting questions from an advertisement naming and seeking votes for one constituency candidate. Simply putting a party logo on a candidate's promotion cannot settle its classification.
+
+## Travel by campaign leaders and the costs left behind
+
+Section 77 contains a specific exclusion concerning travel by qualifying leaders of a political party for propagating the party's programme. These leaders are commonly described as star campaigners. The party has to communicate its list within the prescribed period, and the statute distinguishes between recognised and other parties for the number of leaders covered.
+
+A travel exclusion has a defined scope. Stage hire, local publicity, catering, sound equipment and the costs of organising an event require their own treatment. A candidate sharing transport with a listed leader or appearing at a meeting can raise further questions under the Commission's directions. The identity of the passenger and purpose of the journey matter.
+
+Return to the rally with two candidates. A useful inquiry would identify who organised the meeting, which constituencies were promoted, whose names appeared on banners, who attended and what the speakers asked the audience to do. The applicable instructions may require eligible event costs to be apportioned. Splitting the entire invoice exactly in half before examining excluded travel or unrelated activities can give a misleading answer.
+
+Supporters sometimes offer vehicles, printing or space at reduced rates. Where a benefit is properly attributable to a candidate, officials may examine its value using the applicable valuation guidance. A zero shown on an invoice and a genuinely cost-free personal act of volunteering can represent different circumstances. Record the nature of the contribution and the basis on which it was valued.
+
+## What the monitoring teams can compare
+
+Candidates are expected to use a separate election expenditure bank account under Commission instructions and to maintain the prescribed registers and supporting records. The records distinguish transactions through the bank, cash movements and day-to-day expenditure. A withdrawal from the bank followed by a payment in cash needs to be reconciled so that the same money is not counted twice as expenditure.
+
+Election authorities may publish local rate charts for items such as chairs, vehicles and public address systems. Monitoring teams can record campaign events, and accounting teams can maintain a shadow observation register. During inspection, that independent estimate can be compared with the candidate's account. A discrepancy may lead to a request for an explanation and supporting documents.
+
+Imagine an observer records 500 chairs at an event while the campaign submits a bill for 300. The venue might have supplied 200 with its rental package. Alternatively, a separate supplier might have provided them. The venue agreement and invoices can help resolve the issue. Treating every initial difference as a proven violation would ignore the purpose of reconciliation.
+
+Paid news presents another challenge. Content presented as independent reporting may involve a financial arrangement. The prescribed committees examine suspected cases under the Commission’s procedure. Story tone alone cannot establish payment. A formal finding, valuation and any appeal matter when describing a charge against a candidate.
+
+## After the result is declared
+
+Section 78 generally requires a contesting candidate to lodge the account with the district election officer within thirty days from the date of election of the returned candidate. This obligation extends to unsuccessful contestants. The filing contains information that can be inspected under the applicable rules, and election authorities publish expenditure information through official channels.
+
+Section 10A provides for disqualification by the Election Commission where the legal conditions for failure to lodge an expense account within the required time and manner are met and there is no good reason or justification. The statutory period of disqualification under that provision is three years from the order. Exceeding the permitted expenditure can also raise a separate corrupt practice issue under Section 123(6). These routes involve distinct findings and procedures.
+
+For a public comparison, distinguish what the candidate reported, what observers estimated, what was disputed and what the competent authority ultimately decided. Include the relevant election period and any subsequent orders. A low declared expenditure may prompt questions about how a campaign was organised. A high estimate may justify checking the evidence. Neither number alone establishes that the result was unlawful.
+
+A useful final check is to separate the amount raised from the amount spent. A donation received during the campaign may remain partly unused, and a supplier's unpaid bill may still appear in the expenditure account. The two totals need not coincide.

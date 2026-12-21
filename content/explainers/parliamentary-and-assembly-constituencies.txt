@@ -1,0 +1,61 @@
+Why do you have different constituencies for Parliament and the assembly?
+Elections | vote | constitution acts eci results
+A parliamentary constituency elects one Lok Sabha member. In a state, several assembly constituencies usually fit inside it, each electing its own MLA.
+
+## Two elections at the same address
+
+A family in Maharashtra might follow an election result bearing the name of a large city and another bearing the name of a neighbourhood within it. Both representatives can legitimately claim to represent the family. One sits in the Lok Sabha in New Delhi and the other in the Maharashtra Legislative Assembly. Their electoral maps work at different scales because the two legislatures have different numbers of seats and responsibilities.
+
+A constituency defines the electorate for a seat. In direct elections to the Lok Sabha and state assemblies, voters registered in that territory choose among candidates standing there. A resident cannot select a favourite candidate contesting across town unless that candidate also appears on the ballot for the resident’s own constituency.
+
+This distinction explains an apparent puzzle in campaign coverage. A national party leader may be the main face on posters throughout a state. Very few voters there may actually see that name on their ballot. They will see the names of the candidates for their particular seat, accompanied by election symbols and the other prescribed identifying details.
+
+## Reading the layers of the map
+
+Articles 81 and 170 of the Constitution provide the starting points for understanding the composition of the Lok Sabha and state legislative assemblies. The Representation of the People Act, 1950 and the applicable delimitation orders supply more of the detail. A parliamentary constituency is often abbreviated to PC in results tables. AC usually denotes an assembly constituency.
+
+In Maharashtra the ordinary arrangement groups six assembly constituencies into one parliamentary constituency. That is a useful local illustration. The number should not be carried over to every state. States have different allocations of parliamentary and assembly seats, and the grouping arrangements vary. Some Union territories have parliamentary representation without a corresponding elected territorial assembly.
+
+Take an imaginary parliamentary seat made up of six assembly areas called River, Fort, Market, Hill, Lake and Station. All six areas receive the same parliamentary candidate list. At a state election, River and Fort each get their own separate list of assembly candidates. The result in River selects one MLA regardless of the result in Fort. In the parliamentary election all six areas contribute votes to the same contest.
+
+## What an assembly segment result actually says
+
+After a general election, analysts may report that Party A led in four assembly segments within a parliamentary seat. The statement can be accurate even if Party B won that parliamentary seat. Each segment contributes votes, and the parliamentary result depends on the constituency total.
+
+Suppose Party A leads by 1,000 in each of four segments while Party B leads by 5,000 in each of the other two. Across the six segments Party B has a net advantage of 6,000 votes. Assume for simplicity that the two candidates receive equal numbers of postal votes counted separately and that every other candidate trails them both. Party B wins the seat despite leading in fewer segments.
+
+Those four segment leads for Party A do not install four MLAs. They record how the electorate voted when choosing a parliamentary representative. A later assembly election can offer different local candidates, alliances and issues. Turnout can also shift. A projection that simply assigns assembly seats to the leaders in old parliamentary segments makes a substantial political assumption.
+
+When checking such an analysis, look for a segment breakdown of the parliamentary result, the treatment of postal ballots and the date of the map used. Some returns report postal votes at the parliamentary level. Assigning them proportionally to segments creates an estimate that should be identified as such.
+
+## Where districts and wards fit
+
+A district is primarily an administrative area. A ward generally serves a local body or an administrative purpose within a town or city. A taluka, village and revenue circle can appear in official descriptions of electoral territory. These units help describe places, but an electoral boundary does not have to match every administrative line a resident encounters.
+
+For example, a parliamentary seat may include parts of neighbouring districts. A single municipal corporation may contain several assembly constituencies. A district office can coordinate parts of an election involving more than one parliamentary returning officer. The district name on a document is therefore a poor substitute for the constituency name and number.
+
+A change in administration can create a further complication. A government may split a district, rename a town or establish a new municipal ward. The legal extent of a parliamentary constituency is governed by the relevant electoral order. Look for the actual change in that order or an authorised update before concluding that residents have changed parliamentary seats.
+
+## Following one voter to one polling station
+
+Within an assembly constituency, the electoral roll is divided into parts. A part normally corresponds to a polling area served by a polling station. Several stations may operate from different rooms in the same school. Knowing the school name alone may still leave a voter in the wrong queue.
+
+A voter can start with the Election Commission's voter search service and check the roll entry, assembly constituency, part and assigned polling station. The state Chief Electoral Officer’s constituency lists and maps can then establish the enclosing parliamentary constituency. The constituency number should always be read alongside the state and the kind of election. Assembly seat number 12 and parliamentary seat number 12 need have no geographical connection.
+
+At a simultaneous election, a person eligible for both contests may cast separate votes for the Lok Sabha and the assembly during one visit. The voting arrangements keep the choices distinct. Supporting one party in the parliamentary contest and a different one in the assembly contest is entirely possible. Nobody can infer how an individual paired those choices from two sets of aggregate totals.
+
+## Which representative should hear a complaint?
+
+Suppose a railway crossing blocks the approach road to a state hospital. A resident might ask the MP to pursue action with the Union railways authorities. The MLA might question the state department responsible for the approach road or hospital access. The local authority could have its own duty concerning drainage or traffic arrangements. A single location can create responsibilities at all three levels.
+
+The address identifies the representatives. The statute, ownership records and project documents help identify the authority capable of issuing an order or spending money. An MP's letter supporting the work may be valuable evidence of advocacy. A sanction order, tender or completion certificate answers different questions about delivery.
+
+For elections reporting, a similar separation helps. A promise about a district hospital may concern a state subject even when delivered at a parliamentary rally. Ask which institution controls the resource and what the candidate proposes to do through the office being contested.
+
+## Comparing seats over time
+
+Historical results need an extra check whenever there has been a boundary revision. Two seats with the same name can contain different populations across elections. A renamed seat can retain much of the old territory. For a serious comparison, match the component assembly areas or smaller geographical units using the delimitation orders in effect on both dates.
+
+The cleanest description of a result gives the state, election year, legislature, constituency name and official number. Add the segment or polling station only when the evidence supports that level of detail. Those few identifiers make it possible for a reader to reproduce the comparison and recognise when two apparently conflicting reports are simply counting different territories.
+
+If the question concerns a particular street on a boundary, the detailed territorial schedule and current roll can settle an ambiguity that a small map in a newspaper leaves unresolved.

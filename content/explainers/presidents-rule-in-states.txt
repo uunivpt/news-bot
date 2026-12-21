@@ -1,0 +1,48 @@
+When can President’s Rule be imposed in an Indian state?
+Federalism | house | constitution court lok rs gazette
+Article 356 allows the Union to assume specified state functions when government in a state cannot be carried on according to the Constitution. Parliament and the courts each have a role in checking that power.
+
+## A ministry loses allies. What happens next?
+Imagine a coalition government in a state assembly of 200 elected members. One party withdraws its support and the Chief Minister claims that several independents will keep the ministry in office. An opposition leader says a different coalition has the numbers. Before accepting predictions of President’s Rule, ask what prevents the Assembly from testing those competing claims.
+
+A ministry’s survival and the state’s ability to function under the Constitution are different questions. A Chief Minister can resign, another leader may demonstrate support and the business of government can continue. Even after an inconclusive general election, parties may be able to form an administration that commands the confidence of the House. A difficult negotiation does not by itself establish a constitutional breakdown.
+
+President’s Rule enters the picture when the ordinary constitutional machinery cannot carry on the government of the state. The actual grounds matter. An inability to form any viable ministry is one possible situation. Serious conduct by an existing government in violation of basic constitutional requirements can raise other questions. The evidence supporting an assessment is crucial in either case.
+
+## What triggers a proclamation under Article 356
+Article 356 permits a presidential proclamation if the President is satisfied that a situation has arisen in which the government of the state cannot be carried on in accordance with the Constitution. The President may receive a report from the Governor or act on the basis of other material. The phrase “or otherwise” explains why a Governor’s report, though important in many cases, is not an indispensable legal prerequisite.
+
+The President acts within the constitutional system of ministerial advice under Article 74. A Governor reporting developments, a Union Cabinet recommendation and the President issuing a proclamation are distinct events. To establish when President’s Rule actually commenced, locate the formal proclamation and check its text and date in the Gazette.
+
+Article 355 places a duty on the Union to protect states against external aggression and internal disturbance and to ensure that their governments function according to the Constitution. Article 365 addresses a state’s failure to comply with lawful Union directions under the Constitution. It permits a conclusion about constitutional breakdown in specified circumstances. Neither provision makes every disagreement over a Union policy an automatic reason to take over a state government.
+
+## Why the floor of the Assembly matters
+In S. R. Bommai v Union of India, decided in 1994, a nine-judge Supreme Court bench examined the limits of Article 356. One enduring principle is that the proper place to establish whether a ministry retains majority support is ordinarily the floor of the House. Letters and public statements can alert the Governor to a problem. A vote can provide much stronger evidence of the actual position.
+
+Return to the coalition in the opening example. If all 200 members vote on a simple majority question with no special complications, 101 votes will beat 99. If several members abstain, the result can depend on the votes actually cast. The presiding officer’s voting position, vacancies, disqualification proceedings and court orders may complicate a real count. A chart based on the previous election result cannot settle those issues.
+
+A demand for a floor test also requires a constitutional basis. In the 2023 decision concerning the Maharashtra political crisis, Subhash Desai v Principal Secretary, Governor of Maharashtra, the Supreme Court examined the material available to the Governor for directing a floor test. An internal dispute within a party can raise different issues from evidence that legislators have withdrawn support from the government. The distinction protects the Assembly’s confidence procedure from becoming an instrument for resolving every factional disagreement.
+
+## What powers move and what stays in place
+A proclamation may assume state government functions and specified powers vested in the Governor or other state authorities. It may declare that the powers of the state legislature are exercisable by or under Parliament’s authority. The proclamation can also contain incidental and consequential provisions needed to give effect to its purposes.
+
+There is an express constitutional boundary. The President cannot assume powers vested in a High Court or suspend constitutional provisions relating to High Courts under Article 356. Ordinary legal rights and access to the courts continue within the applicable law. A proclamation of President’s Rule has a different legal basis from a national emergency under Article 352.
+
+The status of the Legislative Assembly deserves particular attention. It may be kept in suspended animation, leaving open the possibility of revival. Dissolution ends the life of that House. The Bommai judgment places limits on irreversible action before parliamentary approval. A report that a ministry has been removed therefore tells readers too little to conclude that voters must immediately elect a new Assembly.
+
+## The parliamentary clock runs in stages
+A proclamation must be laid before each House of Parliament. Unless revoked earlier, it ordinarily ceases to operate after two months unless both Houses approve it. A special arrangement applies if the Lok Sabha is dissolved when the proclamation is issued or during that initial period. With Rajya Sabha approval, the newly constituted Lok Sabha has a window ending 30 days after its first sitting to approve continuation.
+
+An approved proclamation ordinarily runs for six months from its issue. Continuation requires fresh resolutions by both Houses for successive six-month periods. This is why a report on a parliamentary extension should give the original issue date and the date through which continuation has been authorised. A further special provision covers dissolution of the Lok Sabha during a continuation period.
+
+Under the general constitutional rules, continuation beyond one year faces two additional conditions. A national emergency must be in operation in the whole of India or in the whole or any part of the state concerned at the relevant time. The Election Commission must also certify that continued operation is necessary because of difficulties in holding a general election to the state Assembly. The general overall ceiling is three years. Historical cases can involve special amendments, so apply the text relevant to the period being studied.
+
+## Who passes laws and pays the bills?
+Article 357 allows Parliament to confer the state legislature’s lawmaking power on the President and to authorise further delegation subject to conditions. Parliament may itself legislate for the state. Financial business also has to continue. Where the Lok Sabha is out of session, the Constitution provides a limited mechanism for authorising expenditure from the state’s Consolidated Fund pending parliamentary sanction.
+
+A law validly made under this arrangement can continue after the proclamation ends. The competent legislature or other authority may alter, repeal or amend it. Residents examining a later dispute about a rule should check the history of the parent law. The return of an elected ministry need not erase the legislation enacted during the intervening period.
+
+## How courts can review the decision
+Parliamentary approval and judicial review answer different questions. Courts can examine whether relevant material existed to support the proclamation and whether the power was exercised in bad faith or on extraneous grounds. They generally avoid substituting their own political assessment of the adequacy of otherwise relevant material. In an appropriate case, relief can include restoring a dismissed government or reviving an Assembly.
+
+When following an unfolding case, record what relief was requested, whether interim relief was granted and what the final order actually directs. A court inviting an explanation has yet to determine the merits. Separately, the President may revoke a proclamation by a subsequent proclamation. The Gazette, parliamentary resolutions and operative court orders together establish the constitutional timeline much more reliably than speculation about when a new government might take office.

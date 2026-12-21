@@ -1,0 +1,50 @@
+Which High Court can hear a writ petition and what can it decide?
+Judiciary | court | constitution court acts
+Article 226 allows a High Court to protect fundamental rights and enforce other public duties. The facts linking a dispute to its territory can be as important as the location of the authority.
+
+## When a public decision reaches across state lines
+A student sits a national examination in Nagpur. The examining authority in Delhi cancels the student's result over an alleged irregularity at the local centre. A regional office in another state forwards the decision. The family reads it while visiting relatives in Bengaluru. Which place has a connection strong enough for a High Court to hear a challenge?
+
+A court would want to see what the petition challenges and how the decision took effect. A dispute about the conduct of the examination could involve facts at the centre itself. A challenge to the legal validity of a nationwide rule might require a different account of how that rule affected the applicant. The fact that an email opened on a phone in a particular city may add very little.
+
+Article 226 of the Constitution gives High Courts power to issue directions, orders and writs to persons and authorities, including governments, within the limits it describes. The power has two dimensions worth separating. One concerns the places linked to the claim. The other concerns the character of the duty the applicant wants the court to enforce.
+
+## The facts that give rise to the case
+Lawyers use the expression cause of action for the bundle of essential facts a claimant would have to establish to obtain relief. Under Article 226(2), a High Court can exercise jurisdiction if the cause of action arises wholly or partly in its territory, even when the authority's seat or the person's residence lies elsewhere.
+
+A useful exercise is to remove a fact from the story and ask how that changes the claim. A candidate's childhood address may explain a personal connection to a state. If the legal claim concerns an alleged irregularity at an exam centre elsewhere, that childhood address probably explains very little about the disputed decision. In a case about a residence qualification, however, the history of residence could be central.
+
+The Supreme Court considered these territorial questions in Kusum Ingots & Alloys Ltd v Union of India in 2004. Even a small part of the cause of action can support jurisdiction if it is material. A court may also consider whether another competent forum is more appropriate. The presence of Parliament or a ministry in the national capital does not by itself make every challenge to a central law a Delhi case.
+
+## The breadth of public duties
+Article 226 permits relief for the enforcement of rights in Part III of the Constitution and for other purposes. A statutory body that ignores a binding requirement to provide reasons can face a challenge even when the claimant has no separate case under a fundamental right. A petitioner generally needs to identify a legal interest and the corresponding duty.
+
+A university dispute illustrates how the nature of the act matters. A body may conduct a public examination under statutory authority and also purchase desks from a local business. A complaint about the fairness of the statutory examination and a complaint about an unpaid furniture invoice raise very different questions. The same institution can be acting in different capacities.
+
+In Andi Mukta Sadguru v V R Rudani, decided in 1989, the Supreme Court examined the availability of mandamus against a body performing public duties. The source and character of the obligation matter even where the body has a private organisational form. Conversely, the presence of a government party in a commercial dispute will rarely answer every question about whether writ proceedings are appropriate.
+
+## What happens if another remedy exists
+Many laws create a specialist appeal or a process for correcting an administrative decision. The High Court generally expects people to use an effective statutory route available to them. A body authorised to call witnesses and reconsider marks or financial calculations may be better placed to resolve a dispute over facts.
+
+This practice involves judicial discretion. In Whirlpool Corporation v Registrar of Trade Marks and later in Radha Krishan Industries v State of Himachal Pradesh, the Supreme Court discussed circumstances in which a High Court may consider a writ despite another remedy. They include enforcement of fundamental rights, a violation of natural justice, proceedings wholly outside the authority's jurisdiction and a challenge to the validity of legislation.
+
+Suppose the examination rules provide a process for correcting errors in the published result. The student says the cancellation occurred without the hearing required under a separate disciplinary rule. A judge might ask whether the correction mechanism can actually consider that complaint. The scope of the remedy, the available evidence and any immediate consequences for admissions would help explain why the choice of route matters.
+
+## How far a judge can go
+Judicial review often concerns the legality of the decision making process. Did the authorised officer decide the case? Did that officer consider the material the rules required and allow a fair response? Did the reasons apply the correct standard? A court can set aside a defective cancellation and return the issue to the authority for a fresh decision.
+
+The precise remedy can make a dramatic difference to the student. An order directing the authority to hear the student within a week leaves the outcome open. A direction allowing provisional participation in counselling can preserve an opportunity while the dispute continues. A final order restoring the result has a different effect again.
+
+Article 226(3) contains a particular procedure for certain interim orders obtained without supplying specified papers and without giving a hearing. When the affected party makes a qualifying application to vacate the order and furnishes a copy as required, a constitutional timetable applies. Readers should examine the conditions and dates in the provision before assuming protection continues indefinitely or that every interim order expires after two weeks.
+
+## Why the number beside the petition matters
+Article 227 gives High Courts a separate supervisory power over courts and tribunals in their territories, with an exception for those constituted under laws relating to the Armed Forces. An ordinary civil court's judicial order raises a different procedural question from an administrative order. In Radhey Shyam v Chhabi Nath the Supreme Court explained why judicial orders of civil courts fall outside writ jurisdiction under Article 226 and may be examined under Article 227 within its limits.
+
+The distinction can affect whether an appeal to another bench of the same High Court is available. The relevant law, local rules and substance of the order matter. A petition that mentions both article numbers in its heading may in reality seek only one kind of intervention.
+
+## The documents that clarify the outcome
+For the examination dispute, the most useful papers would be the published rule, the original cancellation, any notice or response and the signed court order. Read them in date order. A requirement to decide a representation may lead to a second reasoned decision that becomes the subject of a later challenge.
+
+If a court declines to hear a petition for territorial reasons, look for any liberty it gives the applicant to approach an appropriate forum. The validity of the cancellation could remain completely undecided. A careful account should explain the reason for closing the case and the remedy still available, particularly where a student faces a near deadline. Neither an application in the wrong place nor a court's general observation necessarily extends time under the examination rules.
+
+At the next hearing the name of the court may have changed, but the disputed decision and its date provide a reference point. Matching them across two proceedings helps prevent a procedural setback from being mistaken for a second cancellation.

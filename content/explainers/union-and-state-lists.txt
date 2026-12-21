@@ -1,0 +1,53 @@
+How do the Union and State Lists divide lawmaking powers in India?
+Federalism | house | constitution acts court
+The Seventh Schedule allocates legislative subjects. The wording of each entry, related entries and the real purpose of a law determine which legislature can act.
+
+## A bus route can involve several governments
+A company wants to run electric buses from one state to its neighbour. It needs rules about vehicles, a route permit, charging facilities, space at a municipal terminal and arrangements for using a national highway. Would the Union government or the state government have power to make the law governing this service?
+
+The question is easier to resolve when broken into its parts. The Constitution distributes power over subjects. An industry or service often involves several subjects, and the same company can have duties under multiple laws. The first task is to identify the specific rule under discussion. A requirement about vehicle safety raises a different issue from a local authority’s power to lease a parking space.
+
+Articles 245 and 246, read with the Seventh Schedule, provide the basic framework. Parliament can make laws for the whole or part of India and a state legislature can make laws for the whole or part of its state, subject to constitutional limits. The lists then address what each legislature can regulate. Territorial reach and subject matter are related but distinct questions.
+
+## What an entry in the Seventh Schedule does
+List I, the Union List, covers subjects such as defence, foreign affairs, currency and railways. Article 246 gives Parliament exclusive legislative competence over Union List matters. This supports national rules for institutions and activities whose operation crosses internal boundaries or involves responsibilities of the Union.
+
+List II, the State List, includes public order, police, public health, agriculture and local government. States ordinarily have exclusive lawmaking power over subjects in that list within their territories, subject to the constitutional scheme. A state can tailor aspects of its municipal legislation to its own arrangements for town councils and city corporations.
+
+List III, the Concurrent List, contains subjects on which both Parliament and state legislatures can legislate. Examples include forests, contracts, much of criminal law and specified aspects of transport. Rules addressing inconsistency between competent Union and state enactments are a separate part of the analysis.
+
+The entries describe fields in which laws may be made. An entry about public health does not itself prescribe the requirements for a hospital licence. To find an actual duty, trace the statute and rules made under that constitutional authority. A department must also identify the legal power that allows it to issue an individual order.
+
+## Why a few qualifying words can change the answer
+Read State List Entry 17 on water. It covers water supplies, irrigation, canals, drainage and other subjects, expressly subject to Union List Entry 56. That Union entry concerns regulation and development of inter-state rivers and river valleys to the extent Parliament declares by law to be expedient in the public interest. A dispute about one local irrigation pipe and a law governing a shared river system can therefore raise different questions.
+
+Industries provide another example. State List Entry 24 is subject to Union List Entries 7 and 52. These concern certain industries connected with defence or war and industries whose Union control Parliament declares by law to be expedient in the public interest. The existence and scope of the relevant parliamentary declaration can matter to the validity of a particular regulatory provision.
+
+In the bus example, State List Entry 13 on communications contains qualifications concerning matters specified in List I and List III. Union List Entry 23 covers highways declared by or under parliamentary law to be national highways. Concurrent List Entry 35 deals with mechanically propelled vehicles, including the principles on which taxes on them are to be levied.
+
+The words used in these entries prevent a useful generalisation such as roads are a state subject from becoming an absolute rule. Determine what kind of road is involved, whether a required declaration exists and what the proposed provision would actually control.
+
+## How courts identify the substance of a law
+A statute’s title can be broader or narrower than its actual effect. Courts examining legislative competence look at the law’s true nature and character, often described as its pith and substance. They consider its purpose, scope and effects. A provision that incidentally touches another legislative field may survive if the law in substance belongs within the legislature’s authority.
+
+Imagine a state law regulating sanitation at markets. Compliance imposes extra costs on sellers who bring goods from another state. That economic consequence alone does little to prove that the law is actually regulating inter-state trade. Its requirements, practical operation and relationship to other constitutional restrictions would have to be considered.
+
+Conversely, a provision labelled a local safety measure could in operation regulate a field reserved to Parliament. Renaming the law cannot settle a competence challenge. Look at what triggers the obligation, who must comply, what conduct is controlled and what penalties attach. These details can identify a subject that the short title conceals.
+
+Taxing powers deserve separate attention. The lists contain distinct entries concerning taxes, and Article 246A provides a special allocation for goods and services tax. Authority to regulate an activity generally cannot by itself establish authority to impose any desired tax on that activity. Fees and taxes may also require different legal analysis.
+
+## When Parliament can act on a State List matter
+Article 249 permits parliamentary legislation on specified State List matters if the Rajya Sabha adopts a national interest resolution by the required two-thirds majority of members present and voting. The resolution operates for a limited period and can be renewed under the article. A law dependent on that authority ordinarily loses prospective effect to the relevant extent six months after the resolution ceases.
+
+Article 250 provides a route while a national emergency proclamation is in operation. It also addresses what happens six months after the emergency ends. Article 251 deals with inconsistent state provisions during the operation of laws made under these special powers. These mechanisms have specific conditions, quite apart from the ordinary Concurrent List rules.
+
+Article 252 offers a cooperative route. If the legislatures of two or more states pass the necessary resolutions, Parliament may legislate for those states on the matter concerned. Other states can adopt the law later by resolution. Amendment or repeal follows the special parliamentary route in the article, which limits what an individual state legislature can subsequently do on its own.
+
+Article 253 supports parliamentary legislation to implement international agreements and specified international decisions. Article 246 also gives Parliament wider powers over territories outside states. When a law seems to cross the ordinary list boundaries, identify whether Parliament relied on one of these constitutional routes.
+
+## Where a new technology fits
+The Constitution gives Parliament residual power under Article 248 and Union List Entry 97, subject to the special constitutional provisions on GST. A new product’s absence by name from an old list is only the beginning of the inquiry. Broad entries can cover technologies that did not exist when the text was written.
+
+Electric buses remain mechanically propelled vehicles. A charging network can involve electricity, land use, contracts and safety standards. A mobile ticketing service may add communications and data questions. Applying existing entries carefully can resolve many parts of a modern dispute before residual power becomes relevant.
+
+For the proposed route, collect the actual permit conditions, the law and rules cited by the transport authority, the highway designation and the terminal agreement. Those documents distinguish legislative authority from administration and ownership. A central statute may entrust implementation to a state official, and a municipal body may have a contractual role without possessing power to rewrite vehicle standards.

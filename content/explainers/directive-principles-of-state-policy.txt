@@ -1,0 +1,59 @@
+How do the Directive Principles shape Indian policy?
+Law | house | constitution court acts nalsa
+Part IV directs governments to pursue social, economic and civic goals. Courts cannot enforce these principles on their own, yet they influence legislation and the interpretation of rights.
+
+## A constitutional instruction with an unusual remedy
+
+Imagine two residents of a remote district asking for a legal aid office. One points to Article 39A of the Constitution, which calls for equal justice and free legal aid. The other shows an application rejected under a legal services scheme despite meeting its conditions. The residents share a goal, but their requests raise different legal questions.
+
+Article 39A belongs to the Directive Principles of State Policy. Article 37 says the provisions in this part cannot be enforced by any court. It also declares the principles fundamental in the governance of the country and places a duty on the State to apply them in making laws. Both parts of that statement are important. An instruction can carry constitutional weight even when a person cannot sue solely to compel its fulfilment.
+
+Where Parliament has enacted a law giving effect to a principle, the law may create specific duties, eligibility conditions and remedies. The second resident can examine those provisions and challenge a decision under the relevant legal framework. The first can use the constitutional principle to press for better services, investigate existing duties or ask elected representatives to explain the gap.
+
+## Why the Constitution places goals in a separate part
+
+When the Constitution was framed, universal access to education, adequate livelihoods and public health required resources, trained staff and institutions that would take time to develop. Some choices involved competing views about the best economic arrangements. Part IV gave successive governments a set of directions while allowing considerable room to choose measures and priorities.
+
+Article 36 generally gives the State in this part the meaning it has in Part III. This extends the framework beyond the Union government. State governments, legislatures and local or other public authorities can play significant roles within their legal powers. To understand a specific commitment, look at how responsibility for that subject is distributed.
+
+Public health illustrates the point. Article 47 identifies raising nutrition and living standards and improving public health among the State’s primary duties. A national programme, a state health department and a municipal sanitation service can all contribute. A broad constitutional promise cannot by itself tell a resident which office is responsible for repairing a broken drain. That answer lies in the applicable laws, assignments of functions and local arrangements.
+
+## A map of the different principles
+
+Article 38 calls for a social order informed by justice and directs attention to inequalities among individuals and groups. Article 39 addresses questions such as adequate means of livelihood, distribution of material resources for the common good, concentration of wealth, equal pay for equal work and protection of children. Its clauses are frequently cited in arguments over the design of economic policy.
+
+Several provisions deal more directly with conditions of work and social security. Article 41 expressly refers to the limits of economic capacity and development in directing provision for work, education and public assistance in particular circumstances. Article 42 addresses just and humane conditions of work and maternity relief. Article 43 includes the aspiration of a living wage and a decent standard of life.
+
+Other provisions concern the organisation of civic life. Article 40 directs the organisation of village panchayats and the provision of powers needed for self-government. Article 50 calls for separation of the judiciary from the executive in the public services of the State. Article 51 looks outward to international peace and relations among nations. A single label such as welfare policy therefore captures only a portion of Part IV.
+
+A reader can often learn more by comparing two neighbouring provisions than by memorising a list. Some identify a broad objective, others name a particular institution or method, and some expressly acknowledge resource limits. That wording affects the kind of public explanation a minister might reasonably be asked to give.
+
+## Following free legal aid from principle to service
+
+Article 39A directs the State to promote justice on a basis of equal opportunity and to provide free legal aid so that economic or other disabilities do not close off access to justice. The Legal Services Authorities Act, 1987 supplies a practical example of how legislation can translate a principle into institutions and procedures.
+
+The Act provides for legal services authorities at several levels. Section 12 identifies categories of people entitled to legal services under its terms, while Section 13 deals with entitlement conditions. Eligibility can arise through routes other than a simple income test. A person seeking assistance should consult the relevant authority’s current guidance for the category, documentation and process that apply.
+
+The quality of implementation can be assessed separately. A district may have a legally established authority but few points of access in remote areas. Counting offices, identifying available services and measuring how long applications take could reveal different aspects of the problem. The constitutional goal gives a reason to ask whether people can obtain meaningful assistance in practice.
+
+## Education shows how the framework can change
+
+The original Article 45 directed the State to endeavour to provide free and compulsory education for children up to fourteen within a stated period. Decades later, the Eighty-sixth Amendment inserted Article 21A, establishing a fundamental right to free and compulsory education for children aged six to fourteen in the manner determined by law.
+
+The amendment also changed Article 45. Its present focus is early childhood care and education for children until they complete six years of age. Article 51A gained a related duty for parents and guardians. The Right of Children to Free and Compulsory Education Act, 2009 then supplied a statutory framework for the school-age guarantee.
+
+This history matters whenever an older textbook or speech is quoted. A sentence describing education as a Directive Principle might accurately describe an earlier text or one age group today. Applying it to all children across every period would obscure the constitutional amendment and the resulting legal distinctions.
+
+## What happens when a policy affects fundamental rights?
+
+A law intended to advance a Directive Principle can affect liberty, equality or other protected interests. In State of Madras v Champakam Dorairajan in 1951, the Supreme Court considered the relationship between the two parts in a dispute over educational admissions. The constitutional text and later case law developed significantly after that decision.
+
+Article 31C offers a specialised protection for qualifying laws giving effect to the principles in Article 39(b) or (c), in relation to specified rights. Its scope has a complex judicial history. In Minerva Mills, the Supreme Court struck down an attempt to extend that protection across all the Directive Principles and emphasised the importance of harmony between Parts III and IV.
+
+A government’s description of a law as serving public welfare cannot settle whether the law qualifies for a particular protection. The wording, purpose and connection between the measure and the specified principle matter. For a current dispute, check the latest constitutional decisions on the precise clause before relying on a general summary.
+
+## Turning a constitutional promise into a question of evidence
+
+Suppose a government says it has fulfilled Article 40 by introducing a new panchayat programme. The announcement establishes an intention. To judge the result, look for state legislation assigning functions, financial transfers, control over staff and records of decisions village institutions can actually take. The constitutional objective concerns the ability to function as units of self-government.
+
+The same method works in other fields. Identify the precise aspiration, the legal instrument chosen to advance it and the evidence that people can use the resulting service. Where the law leaves a choice to elected authorities, ask how the budget reflects that choice. Where a specific entitlement exists, look for its enforcement procedure. This distinction makes it possible to hold governments to their constitutional commitments without promising a judicial remedy that the text does not provide.
