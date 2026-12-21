@@ -177,6 +177,7 @@ def index(catalog):
         sections.append(f'<section id="topic-{i}"><h2>{escape(topic)}</h2><div class="civics-grid">{"".join(cards)}</div></section>')
     content = f"""<main class="civics civics-index">
 <header class="civics-heading"><h1>Explainers</h1><p class="civics-topic">{len(catalog)} guides · {len(topics)} subjects</p><p class="civics-intro">{description}</p></header>
+<p><a class="btn" href="/fieldbook.html">The Civic Fieldbook · Try 100 experiments →</a></p>
 <div class="civics-feature" id="house">{figure(lead, wide=True)}
 <div><p class="civics-topic">{lead["topic"]}</p><h2><a href="{path(lead)}">{escape(lead["title"])}</a></h2>
 <p>{escape(lead["intro"])}</p><a class="btn" href="{path(lead)}">Read explainer →</a></div></div>
@@ -263,9 +264,33 @@ def load_catalog():
     return ordered
 
 
+def fieldbook():
+    items = json.loads((ROOT / 'content/fieldbook.json').read_text())
+    cards = "".join(
+        f'<a data-id="{i}" href="#{i}"><small>{i:02} · {escape(topic)}</small>'
+        f'<strong>{escape(title)}</strong><span>{escape(task)}</span></a>'
+        for i, (topic, title, task) in enumerate(items, 1)
+    )
+    content = f"""<main id="fieldbook">
+<link rel="stylesheet" href="/assets/fieldbook.css">
+<small>POLITICSHUB / INTERACTIVE</small>
+<h1>The Civic Fieldbook</h1>
+<p>100 experiments in public life. Try a fictional scenario and watch the outcome change.
+These simplified models use illustrative numbers and rules. Use fictional text only.</p>
+<button>Surprise me ↗</button> <a href="#directory">Browse all 100 ↓</a>
+<article tabindex="-1">Enable JavaScript to try the experiments.</article>
+<section id="directory"><h2>Find an experiment</h2>
+<input type="search" placeholder="Try water, ward or tax" aria-label="Search experiments">
+<details open><summary>100 experiments</summary><div>{cards}</div></details></section>
+<script src="/assets/fieldbook.js" defer></script></main>"""
+    return shell("The Civic Fieldbook · 100 interactive experiments",
+                 "Explore elections, budgets, public services and journalism with 100 hands-on civic models.",
+                 "/fieldbook.html", content)
+
+
 def documents():
     catalog = load_catalog()
-    output = {PUBLIC / INDEX.lstrip("/"): index(catalog)}
+    output = {PUBLIC / INDEX.lstrip("/"): index(catalog), PUBLIC / "fieldbook.html": fieldbook()}
     for guide in catalog:
         url = path(guide)
         if not (PUBLIC / img_path(guide).lstrip("/")).is_file():
@@ -274,7 +299,7 @@ def documents():
         if filename in output:
             raise ValueError(f"Duplicate explainer URL {url}")
         output[filename] = article(guide, catalog)
-    entries = "\n".join(f"  <url><loc>{ORIGIN + url}</loc></url>" for url in [INDEX, *(path(guide) for guide in catalog)])
+    entries = "\n".join(f"  <url><loc>{ORIGIN + url}</loc></url>" for url in [INDEX, "/fieldbook.html", *(path(guide) for guide in catalog)])
     output[PUBLIC / "explainers-sitemap.xml"] = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + '\n</urlset>\n'
