@@ -16,7 +16,7 @@
     document.head.appendChild(measurement);
   }
   const desks = [
-    ['all','Home','/'], ['latest','Latest','/archive/'], ['india','India','/india/'],
+    ['all','Home','/'], ['latest','Latest','/latest/'], ['india','India','/india/'],
     ['politics','Politics','/politics/'], ['world','World','/world/'],
     ['explainers','Explainers','/explainers.html'], ['maharashtra','मराठी','/maharashtra/'],
     ['hindi','हिंदी','/hindi/']

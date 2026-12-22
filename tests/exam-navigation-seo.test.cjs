@@ -10,7 +10,7 @@ test('Edition masthead links to all desks and keeps exams in the menu',()=>{
  assert.match(build, /href="\/exams\/">India Exams/);
  assert.doesNotMatch(editorial,/var cats=NAV_CATS.map/);
  const nav=home.match(/<nav class="main" id="nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
- assert.ok(nav);assert.deepEqual(hrefs(nav),['/','/archive/','/india/','/politics/','/world/','/explainers.html','/maharashtra/','/hindi/']);
+ assert.ok(nav);assert.deepEqual(hrefs(nav),['/','/latest/','/india/','/politics/','/world/','/explainers.html','/maharashtra/','/hindi/']);
  assert.ok(home.includes('<li><a href="/exams/">Browse examination updates</a></li>'));
 });
 test('India Exams page is index-eligible, in the sitemap, and links back to primary desks',()=>{

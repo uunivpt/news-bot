@@ -294,7 +294,7 @@
   ],
   "functions": {
     "api/index.py": {
-      "includeFiles": "{app/{data,fonts,templates}/**,config/{sources,official-exam-sources}.json,public/{*.html,ads.txt,exam-notices.json,hindi-news.json}}"
+      "includeFiles": "{app/{data,fonts,templates}/**,config/{sources,official-exam-sources}.json,public/{*.html,ads.txt,exam-notices.json,hindi-news.json,news-data.json}}"
     }
   },
   "redirects": [

@@ -230,7 +230,7 @@ function pickReads(stories) {
   const start=`<div class="ph14-home ph-ui-home"><div class="edition-day">
    <span><b>${esc(c==='all'?'India edition':label)}</b>${esc(day)}</span>
    <div class="ph-ui-intro-actions"><a href="/briefing/">Quick briefing　→</a></div></div>`;
-  if(!lead&&c==='all'&&document.querySelector('#news-home-title'))return;
+  if(!lead && (S.api!=='empty' && document.querySelector('#app .edition-cards a.edition-story') || (c==='all' && document.querySelector('#news-home-title'))))return;
   if(!lead){$('#app').innerHTML=start+'<div class="msg"><h1>No reports in this desk yet</h1><p>Browse another desk or return when more stories are published.</p><p><a class="btn secondary" href="/archive/">Browse the archive</a></p></div>'+'</div>';if(ui)ui.bind($('#app .ph-ui-home'));return}
   var leadPublished=phTs(lead.date);
   var leadPublishedMarkup=leadPublished>0 && leadPublished<Date.now()+86400000
@@ -242,7 +242,7 @@ function pickReads(stories) {
   const topNews=[lead,...briefs].map((item,index)=>latest(item,index,index?'':leadPublishedMarkup)).join('');
   const tape=$('#tick');
   $('#app').innerHTML=start+`<div class="ph14-hero">
-   <section class="ph14-side"><div class="edition-heading"><h2>${c==='all'?'Latest news':esc(label)}</h2><a href="/archive/">View all　→</a></div>
+   <section class="ph14-side"><div class="edition-heading"><h2>${(c==='all'||c==='latest')?'Latest news':esc(label)}</h2><a href="/archive/">Full archive　→</a></div>
     <div class="feed-options">
      <label>Publisher <select id="feedPublisher"><option value="">All publishers</option></select></label>
      <button type="button" id="headlinesOnly" aria-pressed="${headlinesOnly}">Headlines only</button>

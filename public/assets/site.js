@@ -1,7 +1,7 @@
 
-const CATS=[['all','Home'],['maharashtra','Maharashtra'],['india','India'],['politics','Politics'],['world','World'],['hindi','Hindi']];
+const CATS=[['all','Home'],['latest','Latest'],['maharashtra','Maharashtra'],['india','India'],['politics','Politics'],['world','World'],['hindi','Hindi']];
 const NAV_CATS=[['all','Home'],['latest','Latest'],['india','India'],['politics','Politics'],['world','World'],['explainers','Explainers'],['maharashtra','मराठी'],['hindi','हिंदी']];
-function sectionLink(key){return key==='latest'?'/archive/':key==='explainers'?'/explainers.html':hl(key)}
+function sectionLink(key){return key==='explainers'?'/explainers.html':hl(key)}
 const ENDPOINTS={api:'/api/news?category=all&limit=120',item:'/api/news/',search:'/api/search',snap:'/news-data.json',hindi:'/api/hindi-feed'};
 // Static reports under source review are not injected into the news feed.
 
@@ -126,6 +126,7 @@ function localLanguageDesk(item){
 function inCat(item,cat){
  const local=localLanguageDesk(item);
  if(cat==='all')return !local&&['india','world'].includes(ck(item));
+ if(cat==='latest')return !local&&['india','politics','world'].includes(ck(item));
  if(cat==='india')return !local&&ck(item)==='india';
  if(cat==='world')return !local&&ck(item)==='world';
  if(cat==='maharashtra')return local==='maharashtra'||ck(item)==='maharashtra';
@@ -247,9 +248,18 @@ async function load(opts={}){
   if(!early||painted||S.items.length||!rows?.length)return;
   painted=true;S.items=mergeFeeds(rows,[]);S.mode=mode;cacheSave(S.items);ticker();updateSearchSources();render(true);
  };
- // The API is authoritative. Download the full saved snapshot only when the
- // API fails, rather than transferring it alongside every healthy refresh.
- const apiP=get(ENDPOINTS.api).then(rows=>{a=rows;apiOK=true;S.api=a.length?'ok':'empty';S.snap='standby';paintFirst(a,S.apiMode==='snapshot'?'snapshot':'api')}).catch(async()=>{S.api='bad';try{b=await get(ENDPOINTS.snap);S.snap=b.length?'ok':'empty';paintFirst(b,'snapshot')}catch(_){S.snap='bad'}});
+ // Give the live endpoint a head start. A stalled startup can still paint
+ // the static snapshot while the live request continues in the background.
+ let snapshotRequest;
+ const loadSnapshot=()=>snapshotRequest??=(get(ENDPOINTS.snap).then(rows=>{
+  b=rows;S.snap=b.length?'ok':'empty';paintFirst(b,'snapshot');
+ }).catch(()=>{S.snap='bad'}));
+ const snapshotTimer=early?setTimeout(loadSnapshot,450):null;
+ const apiP=get(ENDPOINTS.api).then(rows=>{
+  a=rows;apiOK=true;S.api=a.length?'ok':'empty';
+  if(!snapshotRequest)S.snap='standby';
+  paintFirst(a,S.apiMode==='snapshot'?'snapshot':'api');
+ }).catch(async()=>{S.api='bad';await loadSnapshot()}).finally(()=>{if(snapshotTimer!==null)clearTimeout(snapshotTimer)});
  const hindiP=get(ENDPOINTS.hindi).then(rows=>{h=rows}).catch(()=>{h=S.items.filter(item=>inCat(item,"hindi"))});
  await Promise.allSettled([apiP,hindiP]);
  const existing=S.items.slice();
@@ -406,7 +416,7 @@ function updateSearchSources(){
 function ensureSearchFilters(){
  const sb=$('.sb'); if(!sb||$('#searchFilters'))return;
  const box=document.createElement('div'); box.id='searchFilters'; box.className='search-filters';
- box.innerHTML=CATS.map(x=>'<button type="button" data-search-cat="'+x[0]+'" class="'+((window.searchCat||'all')===x[0]?'on':'')+'" aria-pressed="'+((window.searchCat||'all')===x[0])+'">'+(x[0]==='all'?'All':esc(x[1]))+'</button>').join('');
+ box.innerHTML=CATS.filter(([key])=>key!=='latest').map(x=>'<button type="button" data-search-cat="'+x[0]+'" class="'+((window.searchCat||'all')===x[0]?'on':'')+'" aria-pressed="'+((window.searchCat||'all')===x[0])+'">'+(x[0]==='all'?'All':esc(x[1]))+'</button>').join('');
  sb.insertBefore(box,$('#sc'));
  box.onclick=e=>{const b=e.target.closest('[data-search-cat]');if(!b)return;window.searchCat=b.dataset.searchCat;$$('[data-search-cat]',box).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});doS()};
  const options=document.createElement('div');options.className='search-options';
@@ -484,13 +494,28 @@ function updateFeedStatus(){
  });
 
 /* Start after every controller and renderer is initialized, including cached routes. */
+function followLoadedDesk(event){
+ if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const link=event.target.closest('nav.main a[data-k], #dl a[data-k]');
+ if(!link||link.target||!home)return;
+ const desk=link.dataset.k;
+ if(desk==='maharashtra'||!CATS.some(([key])=>key===desk)||!S.items.some(item=>inCat(item,desk)))return;
+ event.preventDefault();
+ if(location.pathname!==link.pathname||location.search||location.hash)history.pushState(null,'',link.href);
+ route();
+ const main=$('#app');
+ main.setAttribute('tabindex','-1');
+ main.focus({preventScroll:true});
+}
 function boot(){
+ document.addEventListener('click',followLoadedDesk);
+ addEventListener('popstate',route);
 $('#yr').textContent=new Date().getFullYear();build();
 
 addEventListener('hashchange',route);
 const qcat=new URLSearchParams(location.search).get('category');if(!location.hash&&qcat&&CATS.some(x=>x[0]===qcat))location.hash='#/c/'+qcat;
 
-setActive('all');
+setActive(activeFeedCategory());
 const hadCache=hydrateCache();
 if(hadCache){ticker();render();}
 // Feed arrival is a background update: keep controls opened during startup.

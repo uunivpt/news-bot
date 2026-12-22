@@ -47,7 +47,7 @@ class ReadingLanguageTests(unittest.TestCase):
         self.assertEqual(data['inLanguage'], 'mr')
 
     def test_server_rendered_hindi_desk_declares_hindi(self):
-        with patch.object(api, '_public_rows_for_section', return_value=[self.row]):
+        with patch.object(api, '_local_section_feed', return_value=[self.row]):
             response = self.client.get('/api/seo-section/hindi')
         self.assertEqual(response.status_code, 200)
         document = response.get_data(as_text=True)
