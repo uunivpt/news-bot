@@ -35,6 +35,7 @@ from app.seo_indexing import (
     STANDALONE_NEWS,
     canonical_path as article_path, clipping_url,
     eligible_articles,
+    google_news_publication_date,
     google_news_sitemap_xml,
     is_indexable,
     is_report_eligible,
@@ -839,9 +840,13 @@ _archive_discovery_lock=threading.Lock()
 _archive_discovery_cache=(None,())
 _archive_discovery_until=0.0
 
-def _archive_rows(database=None, search=None,discovery=False):
+def _archive_rows(database=None, search=None,discovery=False, *, news_now=None):
  global _archive_discovery_cache,_archive_discovery_until
- if discovery:
+ if news_now is not None:
+  # Google News only needs the recent tail. Keep the raw archive available
+  # for old article URLs without cleaning every historical title and body.
+  rows=[dict(row) for row in public_archive._load() if google_news_publication_date(row,news_now)]
+ elif discovery:
   # Concurrent crawlers must not rebuild the full archive in parallel.
   with _archive_discovery_lock:
    records=public_archive._load()
@@ -2680,7 +2685,7 @@ def _discovery_feed():
  return result
 
 
-def _published_sitemap_rows(*, index_only=False):
+def _published_sitemap_rows(*, index_only=False, news_now=None):
  # In index-only mode a nonempty subset suffices when the raw total fits
  # on one page. Child sitemaps always request the full publication list.
  try:
@@ -2688,7 +2693,7 @@ def _published_sitemap_rows(*, index_only=False):
   try:
    if hosted_enabled():
     from app.hosted_publication import overlay
-    visible=overlay(database,_discovery_feed()+_archive_rows(discovery=True))
+    visible=overlay(database,_discovery_feed()+_archive_rows(discovery=True,news_now=news_now))
     approved=[int(row['id']) for row in visible if row.get('approved_at')]
     bodies={}
     ph='%s' if database._postgres else '?'
@@ -2715,7 +2720,7 @@ def _published_sitemap_rows(*, index_only=False):
    feed=[dict(row) for row in rows]+current
    if index_only and feed and len(feed)+len(public_archive._load())<=SITEMAP_PAGE_SIZE:
     return feed
-   return feed+_archive_rows(database,discovery=True)
+   return feed+_archive_rows(database,discovery=True,news_now=news_now)
   finally:
    database.close()
  except (RuntimeError, PostgresError, SQLiteError):
@@ -2727,7 +2732,7 @@ def _published_sitemap_rows(*, index_only=False):
    records=public_archive._load()
    if len(feed)+len(records)<=SITEMAP_PAGE_SIZE:
     return feed
-  return feed+_archive_rows(discovery=True)
+  return feed+_archive_rows(discovery=True,news_now=news_now)
 
 
 def _discovery_row(row):
@@ -2811,7 +2816,7 @@ def _sitemap_articles():
  rows=_published_sitemap_rows()
  if not rows:
   return None
- return eligible_articles([_discovery_row(r) for r in rows])
+ return eligible_articles((_discovery_row(r) for r in rows),predicate=_archive_indexable)
 
 @app.get("/api/seo-sitemap-index")
 @app.get("/sitemap.xml")
@@ -2821,7 +2826,7 @@ def sitemap_index():
   return Response("Sitemap temporarily unavailable",status=503,headers={"Retry-After":"300"})
  pages=1
  if len(rows)>SITEMAP_PAGE_SIZE:
-  selected=eligible_articles([_discovery_row(r) for r in rows])
+  selected=eligible_articles((_discovery_row(r) for r in rows),predicate=_archive_indexable)
   pages=max(1,(len(selected)+SITEMAP_PAGE_SIZE-1)//SITEMAP_PAGE_SIZE)
  return Response(sitemap_index_xml(pages),mimetype="application/xml",headers={"Cache-Control":"public,max-age=300"})
 
@@ -2837,9 +2842,10 @@ def news_sitemap_first():
 @app.get("/api/seo-google-news")
 @app.get("/google-news.xml")
 def google_news_sitemap_page():
- rows=_published_sitemap_rows()
- selected=[_discovery_row(r) for r in rows]
- body=google_news_sitemap_xml(selected)
+ now=datetime.now(timezone.utc)
+ rows=_published_sitemap_rows(news_now=now)
+ selected=(_discovery_row(r) for r in rows if google_news_publication_date(r,now))
+ body=google_news_sitemap_xml(selected,now=now)
  return Response(body,mimetype="application/xml",headers={"Cache-Control":"public,max-age=300,s-maxage=300"})
 
 @app.get("/api/seo-news-sitemap/<int:page>")

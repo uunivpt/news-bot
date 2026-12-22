@@ -159,15 +159,18 @@ def news_sitemap_xml(rows, now=None):
 
 def selected_sitemap_xml(articles):
     """Serialize an already checked page without ranking the archive twice."""
-    entries = "".join(
-        f"<url><loc>{escape(SITE_ORIGIN + canonical_path(row))}</loc>"
-        f"<image:image><image:loc>{clipping_url(row)}</image:loc></image:image></url>"
-        for row in articles
-    )
+    entries = []
+    for row in articles:
+        path = canonical_path(row)
+        number = path.rsplit("/", 1)[-1]
+        entries.append(
+            f"<url><loc>{escape(SITE_ORIGIN + path)}</loc>"
+            f"<image:image><image:loc>{SITE_ORIGIN}/clippings/{number}.png</image:loc></image:image></url>"
+        )
     return ('<?xml version="1.0" encoding="UTF-8"?>'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
-            + entries + "</urlset>")
+            + "".join(entries) + "</urlset>")
 
 
 def clipping_url(row):
@@ -205,6 +208,14 @@ def _news_language(row):
     return "en"
 
 
+def google_news_publication_date(row, now):
+    """Return the date only when it belongs in the Google News window."""
+    published = _date(row.get("published_at_iso") or row.get("published_at_site") or row.get("published_at"))
+    if published and now - timedelta(hours=48) <= published <= now + timedelta(minutes=30):
+        return published
+    return None
+
+
 def google_news_sitemap_xml(rows, now=None):
     """Google News extension. Only articles published in the previous 48 hours.
 
@@ -214,10 +225,10 @@ def google_news_sitemap_xml(rows, now=None):
     current = now or datetime.now(timezone.utc)
     start = current - timedelta(hours=48)
     candidates = []
-    for row in eligible_articles(rows, now=current, predicate=is_report_eligible):
-        published = _date(row.get("published_at_iso") or row.get("published_at_site") or row.get("published_at"))
-        if published and start <= published <= current + timedelta(minutes=30):
-            candidates.append((SITE_ORIGIN + canonical_path(row), str(row["title"]), published, _news_language(row)))
+    recent = (row for row in rows if google_news_publication_date(row, current))
+    for row in eligible_articles(recent, now=current, predicate=is_report_eligible):
+        published = google_news_publication_date(row, current)
+        candidates.append((SITE_ORIGIN + canonical_path(row), str(row["title"]), published, _news_language(row)))
     for story in STANDALONE_NEWS:
         published = _date(story["published_at"])
         if published and start <= published <= current + timedelta(minutes=30):
