@@ -352,6 +352,14 @@ class SEOIndexingTests(unittest.TestCase):
         later=google_news_sitemap_xml([row],now=now+timedelta(days=4))
         self.assertEqual(len(ET.fromstring(later)),0)
 
+    def test_google_news_filters_out_of_window_duplicates_before_deduplication(self):
+        now = datetime(2026, 10, 8, 10, 0, tzinfo=timezone.utc)
+        recent = dict(example(), published_at=(now - timedelta(hours=48)).isoformat())
+        expired = dict(recent, id=52, published_at=(now - timedelta(hours=48, seconds=1)).isoformat())
+        future = dict(recent, id=53, published_at=(now + timedelta(minutes=31)).isoformat())
+        locs = [node[0].text for node in ET.fromstring(google_news_sitemap_xml([expired, future, recent], now=now))]
+        self.assertEqual(locs, [SITE_ORIGIN + canonical_path(recent)])
+
     def test_withheld_reports_are_not_promoted_or_in_sitemaps(self):
         for name in ('nana-patekar-tribute.html', 'elon-musk-ambani-starlink.html'):
             page = Path('public', name).read_text()
@@ -484,6 +492,28 @@ class CivicsPublishingTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertIn(b"/news-sitemap.xml", response.data)
             archive.assert_not_called()
+
+    def test_google_news_skips_historical_normalization_and_keeps_web_discovery(self):
+        now = datetime.now(timezone.utc)
+        recent = example()
+        expired = dict(recent, id=47, url="https://example.org/news/47",
+                       published_at=(now - timedelta(days=3)).isoformat())
+        link_only = dict(recent, id=48, url="https://example.org/news/48", source_type="rss")
+        with patch.object(api, "hosted_enabled", return_value=False), \
+             patch.object(api, "db", side_effect=api.DatabaseUnavailable("offline fixture")), \
+             patch.object(api, "_discovery_feed", return_value=[]), \
+             patch.object(api.public_archive, "_load", return_value=(expired, recent, link_only)), \
+             patch.object(api, "_discovery_row", wraps=api._discovery_row) as normalize:
+            client = api.app.test_client()
+            news = client.get("/google-news.xml")
+            self.assertEqual(news.status_code, 200)
+            self.assertEqual([node[0].text for node in ET.fromstring(news.data)],
+                             [SITE_ORIGIN + canonical_path(recent)])
+            self.assertEqual([call.args[0]["id"] for call in normalize.call_args_list], [44, 48])
+            web = client.get("/news-sitemap.xml")
+            self.assertEqual(web.status_code, 200)
+            self.assertEqual({node[0].text for node in ET.fromstring(web.data)},
+                             {SITE_ORIGIN + canonical_path(row) for row in (expired, recent, link_only)})
 
     def test_missing_feed_only_article_is_not_a_database_outage(self):
         with patch.dict("os.environ", {"POLITICSHUB_GITHUB_FEED_ONLY":"1"}), \
