@@ -887,6 +887,31 @@ def _archive_row(item_id,database=None):
  return row
 
 
+def _snapshot_article(item_id, database=None):
+ """Use the saved public copy only if no current publication decision overrides it."""
+ from app.live_publication import source_withheld
+ row=next((item for item in _snapshot_rows("all") if str(item.get("id"))==str(item_id)),None)
+ if row is None or source_withheld(row.get("url")):
+  return None
+ if database is None:
+  return row
+ # The archive helper handles aliases and withdrawals for archived identities.
+ # A miss there must not reintroduce a withdrawn story via the rotating feed.
+ if public_archive.by_id(item_id):
+  return None
+ # Independent manual articles can cite the same source without replacing it.
+ if row.get("source_type")=="manual":
+  return row
+ current=[]
+ for match in database.archive_overrides([row]):
+  record=database.get_by_id(match["id"],"all")
+  if record and record["source_type"]!="manual":
+   current.append(record)
+ if any(record["status"]!="published" for record in current):
+  return None
+ return max(current,key=lambda record:record["id"]) if current else row
+
+
 def _hosted_article_row(item_id):
  """Use edited cloud copy while retaining current source and archive URLs."""
  snapshot=None
@@ -917,7 +942,7 @@ def _hosted_article_row(item_id):
    # previously public archive copy may remain readable.
    return _archive_row(item_id,database)
   return _archive_row(item_id,database)
- except (DatabaseUnavailable,PostgresError):
+ except (DatabaseUnavailable,PostgresError,SQLiteError):
   return snapshot or _archive_row(item_id)
  finally:
   if database:database.close()
@@ -943,14 +968,14 @@ def _public_row_by_id(item_id):
   try:
    row=database.get_by_id(int(item_id),"all")
    if row:return _publicize(row) if row["status"]=="published" else None
-   row=_archive_row(item_id,database)
+   row=_archive_row(item_id,database) or _snapshot_article(item_id,database)
    return _publicize(row) if row else None
   finally: database.close()
- except (RuntimeError, PostgresError):
+ except (RuntimeError, PostgresError, SQLiteError):
   # Continue to the public snapshot and durable archive if Neon is unavailable.
   pass
- for item in _snapshot_rows("all"):
-  if str(item.get("id"))==str(item_id):return _publicize(item)
+ item=_snapshot_article(item_id)
+ if item:return _publicize(item)
  if os.getenv("VERCEL")=="1" or os.getenv("POLITICSHUB_GITHUB_FEED_ONLY")=="1":
   from app.reviewed_delivery import reviewed_article
   reviewed=reviewed_article(app.static_folder,item_id)
@@ -1528,7 +1553,7 @@ def _resolve_news_id(value):
    matches=[int(r['id']) for r in database.conn.execute('SELECT id FROM news_items').fetchall() if news_number(dict(r))==str(value)]
    if len(matches)==1:return matches[0]
   finally:database.close()
- except (RuntimeError, PostgresError):pass
+ except (RuntimeError, PostgresError, SQLiteError):pass
  return int(value)
 
 @app.get("/api/seo-article/<category>/<int:item_id>-<slug>")
@@ -1557,7 +1582,7 @@ def seo_article(category,item_id,slug=None):
   try:
    database=db()
    database.close()
-  except (RuntimeError, PostgresError):
+  except (RuntimeError, PostgresError, SQLiteError):
    message=('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     '<title>Story currently unavailable — PoliticsHub.in</title><body style="font:16px/1.6 system-ui;max-width:680px;margin:8vh auto;padding:24px">'
     '<a href="/">PoliticsHub.in</a><h1>This story is temporarily unavailable</h1>'
@@ -2013,12 +2038,23 @@ def article(item_id):
  if hosted_enabled():
   row=_hosted_article_row(item_id)
   return (jsonify(_publicize(row)),200) if row else (jsonify({'error':'not found'}),404)
- try:database=db()
- except RuntimeError:
-  snapshot=next((x for x in _snapshot_rows("all")+_official_exam_rows() if str(x.get("id"))==str(item_id)),None)
+ try:
+  database=db()
+  try:
+   row=database.get_by_id(item_id,"all")
+   if row:
+    return jsonify(_publicize(row)) if row["status"]=="published" or admin_ok() else (jsonify({"error":"not found"}),404)
+   hindi=next((x for x in _hindi_rows() if str(x.get("id"))==str(item_id)),None)
+   if hindi:return jsonify(_publicize(hindi))
+   saved=_archive_row(item_id,database) or _snapshot_article(item_id,database)
+   if saved:return jsonify(_publicize(saved))
+   return jsonify({"error":"not found"}),404
+  finally:database.close()
+ except (RuntimeError, PostgresError, SQLiteError):
+  snapshot=_snapshot_article(item_id)
   if not snapshot:
-   # Hindi headlines use a separately validated published feed independent of Neon.
-   snapshot=next((x for x in _hindi_rows() if str(x.get("id"))==str(item_id)),None)
+   # Hindi and exam listings have their own validated published feeds.
+   snapshot=next((x for x in _official_exam_rows()+_hindi_rows() if str(x.get("id"))==str(item_id)),None)
   if snapshot:return jsonify(_publicize(snapshot))
   if os.getenv("VERCEL")=="1" or os.getenv("POLITICSHUB_GITHUB_FEED_ONLY")=="1":
    from app.reviewed_delivery import reviewed_article
@@ -2028,23 +2064,7 @@ def article(item_id):
   if archived:return jsonify(_publicize(archived))
   proxied=_proxy_public("/api/news/"+str(item_id))
   return proxied or (jsonify({"error":"news backend unavailable"}),503)
- try:
-  row=database.get_by_id(item_id,"all")
-  if row and (row["status"]=="published" or admin_ok()):return jsonify(_publicize(row))
-  if row is None:
-   if hosted_enabled():
-    snapshot=next((x for x in _snapshot_rows('all') if str(x.get('id'))==str(item_id)),None)
-    if snapshot:
-     from app.hosted_publication import overlay
-     visible=overlay(database,[snapshot])
-     same=next((x for x in visible if str(x.get('id'))==str(item_id)),None)
-     if same:return jsonify(_publicize(same))
-   hindi=next((x for x in _hindi_rows() if str(x.get("id"))==str(item_id)),None)
-   if hindi:return jsonify(_publicize(hindi))
-   archived=_archive_row(item_id,database)
-   if archived:return jsonify(_publicize(archived))
-  return jsonify({"error":"not found"}),404
- finally:database.close()
+
 
 @app.get("/api/stats")
 def stats():
