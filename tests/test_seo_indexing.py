@@ -520,7 +520,7 @@ class CivicsPublishingTests(unittest.TestCase):
             self.assertEqual(detail.status_code, 200)
             self.assertEqual(detail.json["id"], archived["id"])
 
-    def test_new_snapshot_story_opens_before_archive_and_respects_pending_copy(self):
+    def test_healthy_database_still_blocks_missing_and_pending_snapshot_stories(self):
         from app.database import NewsDatabase
         row = example()
         with TemporaryDirectory() as folder, \
@@ -535,14 +535,14 @@ class CivicsPublishingTests(unittest.TestCase):
                 client = api.app.test_client()
                 path = canonical_path(row)
                 detail = "/api/news/" + path.rsplit("/", 1)[-1]
-                self.assertEqual(client.get(path).status_code, 200)
-                self.assertEqual(client.get(detail).json["id"], row["id"])
+                self.assertEqual(client.get(path).status_code, 404)
+                self.assertEqual(client.get(detail).status_code, 404)
                 db = connect()
                 try:
                     db.conn.execute(
                         "INSERT INTO news_items (id,source_name,source_type,title,url,normalized_url,"
                         "url_hash,title_hash,collected_at,status) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                        (55, "Fixture", "rss", "Editorial review required", row["url"], row["url"],
+                        (row["id"], "Fixture", "rss", "Editorial review required", row["url"], row["url"],
                          "fixture-url", "fixture-title", row["published_at"], "pending"))
                     db.conn.commit()
                 finally:

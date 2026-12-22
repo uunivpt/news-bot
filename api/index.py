@@ -887,29 +887,11 @@ def _archive_row(item_id,database=None):
  return row
 
 
-def _snapshot_article(item_id, database=None):
- """Use the saved public copy only if no current publication decision overrides it."""
+def _snapshot_article(item_id):
+ """Find a published feed copy for a lookup interrupted by a database outage."""
  from app.live_publication import source_withheld
- row=next((item for item in _snapshot_rows("all") if str(item.get("id"))==str(item_id)),None)
- if row is None or source_withheld(row.get("url")):
-  return None
- if database is None:
-  return row
- # The archive helper handles aliases and withdrawals for archived identities.
- # A miss there must not reintroduce a withdrawn story via the rotating feed.
- if public_archive.by_id(item_id):
-  return None
- # Independent manual articles can cite the same source without replacing it.
- if row.get("source_type")=="manual":
-  return row
- current=[]
- for match in database.archive_overrides([row]):
-  record=database.get_by_id(match["id"],"all")
-  if record and record["source_type"]!="manual":
-   current.append(record)
- if any(record["status"]!="published" for record in current):
-  return None
- return max(current,key=lambda record:record["id"]) if current else row
+ return next((item for item in _snapshot_rows("all")
+              if str(item.get("id"))==str(item_id) and not source_withheld(item.get("url"))),None)
 
 
 def _hosted_article_row(item_id):
@@ -968,7 +950,7 @@ def _public_row_by_id(item_id):
   try:
    row=database.get_by_id(int(item_id),"all")
    if row:return _publicize(row) if row["status"]=="published" else None
-   row=_archive_row(item_id,database) or _snapshot_article(item_id,database)
+   row=_archive_row(item_id,database)
    return _publicize(row) if row else None
   finally: database.close()
  except (RuntimeError, PostgresError, SQLiteError):
@@ -2046,7 +2028,7 @@ def article(item_id):
     return jsonify(_publicize(row)) if row["status"]=="published" or admin_ok() else (jsonify({"error":"not found"}),404)
    hindi=next((x for x in _hindi_rows() if str(x.get("id"))==str(item_id)),None)
    if hindi:return jsonify(_publicize(hindi))
-   saved=_archive_row(item_id,database) or _snapshot_article(item_id,database)
+   saved=_archive_row(item_id,database)
    if saved:return jsonify(_publicize(saved))
    return jsonify({"error":"not found"}),404
   finally:database.close()
