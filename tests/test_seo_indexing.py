@@ -2,6 +2,8 @@
 import json
 import re
 import unittest
+from sqlite3 import OperationalError
+from tempfile import TemporaryDirectory
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
@@ -492,6 +494,61 @@ class CivicsPublishingTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertIn(b"/news-sitemap.xml", response.data)
             archive.assert_not_called()
+
+    def test_sitemap_article_opens_with_locked_sqlite_and_keeps_canonical(self):
+        archived = example()
+        with patch.object(api, "hosted_enabled", return_value=False), \
+             patch.object(api, "db", side_effect=OperationalError("database is locked")), \
+             patch.object(api, "_snapshot_rows", return_value=[]), \
+             patch.object(api, "_hindi_rows", return_value=[]), \
+             patch.object(api, "_official_exam_rows", return_value=[]), \
+             patch.object(api.public_archive, "_load", return_value=(archived,)):
+            client = api.app.test_client()
+            index = client.get("/news-sitemap.xml")
+            self.assertEqual(index.status_code, 200)
+            link = ET.fromstring(index.data)[0][0].text
+            path = link.removeprefix(SITE_ORIGIN)
+            self.assertEqual(path, canonical_path(archived))
+            page = client.get(path)
+            self.assertEqual(page.status_code, 200)
+            self.assertIn(f'<link rel="canonical" href="{link}">', page.text)
+            self.assertNotIn('name="robots" content="noindex', page.text)
+            self.assertIn(archived["url"], page.text)
+            alias = client.get("/world/" + path.rsplit("/", 1)[-1] + "-old-headline")
+            self.assertEqual((alias.status_code, alias.location), (301, link))
+            detail = client.get("/api/news/" + path.rsplit("/", 1)[-1])
+            self.assertEqual(detail.status_code, 200)
+            self.assertEqual(detail.json["id"], archived["id"])
+
+    def test_healthy_database_still_blocks_missing_and_pending_snapshot_stories(self):
+        from app.database import NewsDatabase
+        row = example()
+        with TemporaryDirectory() as folder, \
+             patch.object(api, "hosted_enabled", return_value=False), \
+             patch.object(api, "_snapshot_rows", return_value=[row]), \
+             patch.object(api, "_hindi_rows", return_value=[]), \
+             patch.object(api, "_official_exam_rows", return_value=[]), \
+             patch.object(api.public_archive, "_load", return_value=()):
+            def connect():
+                return NewsDatabase(str(Path(folder) / "fixture.db"))
+            with patch.object(api, "db", side_effect=connect):
+                client = api.app.test_client()
+                path = canonical_path(row)
+                detail = "/api/news/" + path.rsplit("/", 1)[-1]
+                self.assertEqual(client.get(path).status_code, 404)
+                self.assertEqual(client.get(detail).status_code, 404)
+                db = connect()
+                try:
+                    db.conn.execute(
+                        "INSERT INTO news_items (id,source_name,source_type,title,url,normalized_url,"
+                        "url_hash,title_hash,collected_at,status) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                        (row["id"], "Fixture", "rss", "Editorial review required", row["url"], row["url"],
+                         "fixture-url", "fixture-title", row["published_at"], "pending"))
+                    db.conn.commit()
+                finally:
+                    db.close()
+                self.assertEqual(client.get(path).status_code, 404)
+                self.assertEqual(client.get(detail).status_code, 404)
 
     def test_google_news_skips_historical_normalization_and_keeps_web_discovery(self):
         now = datetime.now(timezone.utc)
