@@ -43,7 +43,9 @@ window.PHClip = (article, url) => {
   const status = dialog.querySelector("small");
   let file,
     revision = 0;
-  function render() {
+  const paper = article.querySelector("img[data-paper-clip]");
+  const defaultExcerpt = excerpt.selectedIndex;
+  async function render() {
     const rev = ++revision;
     save.disabled = true;
     share.hidden = true;
@@ -157,6 +159,22 @@ window.PHClip = (article, url) => {
       "aria-label",
       [title, ...lines.slice(0, count), source, date].join(" "),
     );
+    // Use the crawlable Paper edition for the default download. If it is
+    // unavailable, the local canvas above still works, including offline.
+    if (paper && !palette.selectedIndex && !format.selectedIndex &&
+        excerpt.selectedIndex === defaultExcerpt) {
+      try {
+        paper.loading = "eager";
+        await Promise.race([
+          paper.decode(),
+          new Promise(resolve => setTimeout(resolve, 1800)),
+        ]);
+        if (rev !== revision) return;
+        if (paper.naturalWidth && new URL(paper.src).origin === location.origin)
+          ctx.drawImage(paper, 0, 0, canvas.width, canvas.height);
+      } catch { /* Keep the local rendering. */ }
+    }
+    if (rev !== revision) return;
     canvas.toBlob((blob) => {
       if (rev !== revision) return;
       if (!blob) {

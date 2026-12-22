@@ -33,7 +33,7 @@ from app.seo_indexing import (
     CATEGORIES as CATEGORY_SLUGS,
     SITE_ORIGIN as CANONICAL_ORIGIN,
     STANDALONE_NEWS,
-    canonical_path as article_path,
+    canonical_path as article_path, clipping_url,
     eligible_articles,
     google_news_sitemap_xml,
     is_indexable,
@@ -958,6 +958,28 @@ def _article_publication_datetime(row):
  return None, None, None
 
 
+@app.get("/api/seo-clipping/<number>.png")
+@app.get("/clippings/<number>.png")
+def news_clipping(number):
+ if not re.fullmatch(r"[1-9][0-9]{11}",number) or request.args:
+  return Response(status=404)
+ row=_public_row_by_id(_resolve_news_id(int(number)))
+ if not row or news_number(row)!=number or not is_indexable(row):
+  return Response(status=404,headers={"Cache-Control":"no-store"})
+ from app.news_clipping import paper_png
+ summary=plain_source_text(row.get("summary") or row.get("bot_summary"))
+ title=reader_headline(str(row.get("title") or ""),summary).strip() or "PoliticsHub.in"
+ body=plain_source_text(row.get("article") or row.get("bot_article") or row.get("body") or summary,paragraphs=True)
+ if HONORIFIC.search(body):body=complete_excerpt(body,len(body)) or ""
+ excerpt=next((p.strip() for p in body.splitlines() if p.strip() and p.strip()!=title),"")
+ published,_,_=_article_publication_datetime(row)
+ date=published.astimezone(ZoneInfo("Asia/Kolkata")).strftime("%d %b %Y, %I:%M %p IST") if published else "Publication date unavailable"
+ data=paper_png(title[:500],excerpt[:1200],str(row.get("source_name") or "PoliticsHub.in")[:150],date,CANONICAL_ORIGIN+article_path(row))
+ response=Response(data,mimetype="image/png",headers={"Cache-Control":"public, max-age=300, s-maxage=3600"})
+ response.add_etag()
+ return response.make_conditional(request)
+
+
 def _article_html(row):
  from app.commons_photos import valid_photo
  row=_with_article_photo(row)
@@ -967,6 +989,11 @@ def _article_html(row):
  indexable=is_indexable(row)
  from app.monetization import is_monetizable
  ads_eligible=(row["ads_eligible"] is True and is_report_eligible(row)) if "ads_eligible" in row else is_monetizable(row)
+ clipping=""
+ if indexable:
+  png=clipping_url(row).removeprefix(CANONICAL_ORIGIN)
+  alt=html.escape("PoliticsHub news clipping — "+str(row["title"]),quote=True)
+  clipping=f'<figure style="margin:24px auto;max-width:300px"><a href="{png}"><img data-paper-clip src="{png}" width="1080" height="1350" style="width:100%;height:auto" alt="{alt}" loading="lazy" decoding="async"><br>Open news clipping (PNG)</a></figure>'
  robots_meta = '<meta name="robots" content="max-image-preview:large">' if indexable else '<meta name="robots" content="noindex,follow,max-image-preview:large">'
  # Search eligibility never substitutes for a recorded review of this copy.
  article_ad_code = ('<meta name="google-adsense-account" content="ca-pub-1752666987448533"><script src="/assets/measurement.js?v=consent1" defer></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1752666987448533" crossorigin="anonymous"></script>' if ads_eligible else '')
@@ -1063,6 +1090,7 @@ def _article_html(row):
 <div class="src"><strong>Content type:</strong> {"PoliticsHub editorial copy. Readers can check the cited sources and correction history." if row.get("source_type")=="manual" else "Source-linked brief based on the originating publisher. This is not an independently reported PoliticsHub article; consult the original link for full context."}</div>
 <div id="story-source" class="src" tabindex="-1">Source: {html.escape(source)}. {"<a href='"+html.escape(source_url,quote=True)+"' rel='nofollow noopener noreferrer' target='_blank'>Read the original report</a>" if source_url else ""}</div>
 <div class="src"><strong>Follow this subject:</strong> <a href="/topics/?topic={topic_key}">Related headlines and publication timeline</a> · <a href="/guides/reading-breaking-news.html">How to verify evolving claims</a>. Topic grouping is based on headlines, not a fact-check.</div>
+{clipping}
 <button type="button" class="article-share" data-share-title="{html.escape(title,quote=True)}" data-share-url="{html.escape(canonical,quote=True)}" aria-haspopup="dialog"><span>↗</span><b>Share this story</b></button>
 </article></main>
 <footer><div class="wrap"><div><img src="/favicon.svg" alt="PoliticsHub.in"><p class="ser">Source-linked news. Clearly.</p></div><div><h4>Navigate</h4><ul><li><a href="/">Home</a></li><li><a href="/archive/">News Archive</a></li><li><a href="/about.html">About</a></li><li><a href="/editorial-policy.html">Editorial Policy</a></li><li><a href="/corrections.html">Corrections</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/cookies.html">Cookies</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/newsletter.html">Newsletter</a></li><li><a href="/settings.html">Settings</a></li></ul></div><div><h4>Contact</h4><ul><li><a href="mailto:politicshub.in@gmail.com">politicshub.in@gmail.com</a></li></ul></div></div></footer>
