@@ -29,6 +29,34 @@ def example():
 
 
 class SEOIndexingTests(unittest.TestCase):
+    def test_paper_clipping_is_crawlable_and_only_for_indexable_stories(self):
+        from io import BytesIO
+        from PIL import Image
+        from bs4 import BeautifulSoup
+        from app.seo_indexing import clipping_url
+
+        row = example()
+        url = clipping_url(row)
+        page = BeautifulSoup(api._article_html(row), "html.parser")
+        image = page.select_one("img[data-paper-clip]")
+        self.assertEqual(SITE_ORIGIN + image["src"], url)
+        self.assertIn(row["title"], image["alt"])
+        sitemap = ET.fromstring(news_sitemap_xml([row]))
+        self.assertEqual(sitemap.findtext(".//{http://www.google.com/schemas/sitemap-image/1.1}loc"), url)
+        client = api.app.test_client()
+        with patch.object(api, "_resolve_news_id", return_value=row["id"]), \
+             patch.object(api, "_public_row_by_id", return_value=row):
+            response = client.get(image["src"])
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.mimetype, "image/png")
+            self.assertNotIn("noindex", response.headers.get("X-Robots-Tag", ""))
+            self.assertEqual(Image.open(BytesIO(response.data)).size, (1080, 1350))
+            self.assertEqual(client.get(image["src"], headers={"If-None-Match": response.headers["ETag"]}).status_code, 304)
+            row["status"] = "draft"
+            self.assertEqual(client.get(image["src"]).status_code, 404)
+            self.assertNotIn("data-paper-clip", api._article_html(row))
+            self.assertNotIn(url, news_sitemap_xml([row]))
+
     def test_valid_source_story_and_canonical(self):
         row=example()
         self.assertTrue(is_indexable(row))

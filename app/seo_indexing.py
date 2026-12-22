@@ -159,8 +159,19 @@ def news_sitemap_xml(rows, now=None):
 
 def selected_sitemap_xml(articles):
     """Serialize an already checked page without ranking the archive twice."""
-    entries = "".join("<url><loc>" + escape(SITE_ORIGIN + canonical_path(r)) + "</loc></url>" for r in articles)
-    return '<?xml version="1.0" encoding="UTF-8"?>' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + "</urlset>"
+    entries = "".join(
+        f"<url><loc>{escape(SITE_ORIGIN + canonical_path(row))}</loc>"
+        f"<image:image><image:loc>{clipping_url(row)}</image:loc></image:image></url>"
+        for row in articles
+    )
+    return ('<?xml version="1.0" encoding="UTF-8"?>'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
+            + entries + "</urlset>")
+
+
+def clipping_url(row):
+    return f"{SITE_ORIGIN}/clippings/{news_number(row)}.png"
 
 
 def static_sitemap_xml():
