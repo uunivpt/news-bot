@@ -1435,7 +1435,13 @@ def run(base, output,admin_fixture=False):
                          'source_name': 'Browser RSS fixture', 'source_type': 'rss', 'url': f'https://example.org/hindi/{index}',
                          'published_at': (now - timedelta(minutes=index)).isoformat(),
                          'status': 'published', 'public_source': True} for index, title in enumerate(titles)]
-                with patch.object(api, '_hindi_rows', return_value=rows):
+                read_snapshot = api.read_json_rows
+
+                def read_fixture(path):
+                    return rows if Path(path).name == 'hindi-news.json' else read_snapshot(path)
+
+                with patch.object(api, '_hindi_rows', return_value=rows), \
+                     patch.object(api, 'read_json_rows', side_effect=read_fixture):
                     visit('/hindi/')
                     page.wait_for_function("titles => document.querySelector('.ph14-lead h1')?.textContent === titles[0] && document.querySelector('#app').textContent.includes(titles[1])", arg=titles)
                     require(page.locator('.ph14-lead h1').inner_text() == titles[0], 'Devanagari-only lead was dropped')
