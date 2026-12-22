@@ -294,16 +294,17 @@ def _matches_public_desk(row, category):
  actual=normalize_category(row.get("category"),row.get("title") or "",row.get("summary") or "")
  local=_public_language_desk(row)
  if not category or category=="all":return not local and actual in {"india","world"}
+ if category=="latest":return not local and actual in {"india","politics","world"}
  if category=="maharashtra":return local=="maharashtra" or actual=="maharashtra"
  if category=="hindi":return local=="hindi" or (not local and actual=="hindi")
  if category in {"india","world"}:return not local and actual==category
  return actual==category or (category=="politics" and actual=="india"
                             and not local and is_political_headline(row.get("title")))
 
-def _snapshot_rows(category="all", search=None):
+def _snapshot_rows(category="all", search=None, *, local_only=False):
  path=Path(app.static_folder or "public") / "news-data.json"
  payload=read_json_rows(path)
- if os.getenv("VERCEL")=="1":
+ if not local_only and os.getenv("VERCEL")=="1":
   payload=remote_rows(_snapshot_remote_cache,_snapshot_refresh_lock,payload,
    (PUBLIC_FEED_URL,SITE_ORIGIN+"/news-data.json"),ttl=15,max_bytes=2_000_000)
  # Keep manually verified election reports independent of rotating news snapshots.
@@ -318,12 +319,12 @@ def _snapshot_rows(category="all", search=None):
  except (OSError,ValueError):
   pass
  from app.live_publication import read_feed
- live=read_feed()
+ live=[] if local_only else read_feed()
  if live:
   payload=[dict(row,editorial_featured=False,editorial_featured_at=None) for row in payload if isinstance(row,dict)]
  ids={str(r["id"]) for r in live}
  live_urls={r.get("url") for r in live if r.get("source_type")!="manual"}
- payload=live+[row for row in payload if str(row.get("id")) not in ids and row.get("url") not in live_urls]
+ payload=live+[row for row in payload if isinstance(row,dict) and str(row.get("id")) not in ids and row.get("url") not in live_urls]
  rows=[dict(x) for x in payload if isinstance(x,dict) and x.get("title") and x.get("status","published")=="published"]
  for row in rows:
   row.setdefault("status","published")
@@ -387,17 +388,35 @@ def _public_rows_for_section(category="all",limit=200):
   if has_app_context():g.section_snapshot_rows=rows
   return _rank_public([row for row in rows if _matches_public_desk(row,category)])[:limit]
 
-def _section_html(category="all"):
- # Count against the full main feed, not merely the active 40 cards.
- # The Politics view overlaps India while keeping original article URLs.
- if category=="all":
-  navigation_rows=_public_rows_for_section("all",200)
-  rows=sorted(navigation_rows,key=_public_timestamp,reverse=True)[:40]
+def _local_section_feed(category):
+ # Direct navigations must stay independent of database, archive and upstream requests.
+ from app.live_publication import source_withheld
+ if category=="hindi":
+  path=Path(app.static_folder) / "hindi-news.json"
+  return _validated_hindi_rows(read_json_rows(path))
+ return [row for row in _snapshot_rows(local_only=True)
+         if str(row.get("id") or "").isascii() and str(row.get("id") or "").isdigit()
+         and row.get("public_source") and _safe_source_url(row.get("url"))
+         and not source_withheld(row.get("url"))]
+
+
+def _section_html(category="all", *, local=False):
+ desk="all" if category=="latest" else category
+ if local:
+  rows=_local_section_feed(desk)
+  ranked=_rank_public([row for row in rows if _matches_public_desk(row,category)])
+  navigation_rows=[row for row in rows if _matches_public_desk(row,"all")][:200]
+  rows=sorted(ranked,key=_public_timestamp,reverse=True)[:40]
  else:
-  rows=_public_rows_for_section(category,40)
-  navigation_rows=_public_rows_for_section("all",200)
+  # The historical server-rendered homepage and briefing keep their live feeds.
+  if desk=="all":
+   navigation_rows=_public_rows_for_section("all",200)
+   rows=sorted(navigation_rows,key=_public_timestamp,reverse=True)[:40]
+  else:
+   rows=_public_rows_for_section(desk,40)
+   navigation_rows=_public_rows_for_section("all",200)
  language="hi" if category=="hindi" else "en"
- label="Latest news" if category=="all" else str(category).title()+" news"
+ label="Latest news" if category in {"all","latest"} else str(category).title()+" news"
  canonical=SITE_ORIGIN+"/" if category=="all" else SITE_ORIGIN+"/"+category+"/"
  cards=[]
  for row in rows:
@@ -434,12 +453,12 @@ def _section_html(category="all"):
   # Maharashtra and Hindi are separate feeds. Do not falsely show zero from
   # the English snapshot when their independent source was not counted here.
   if cat=="maharashtra":count="—"
-  elif cat=="hindi":count=str(len(_hindi_rows())) if category=="hindi" else "—"
+  elif cat=="hindi":count=str(len(ranked) if local else len(_hindi_rows())) if category=="hindi" else "—"
   else:count=str(sum(1 for r in navigation_rows if _matches_public_desk(r,cat)))
   jump.append('<a href="/'+cat+'/">'+cat.title()+'<small>'+count+'</small></a>')
- body='<section class="edition-index"><h1>'+html.escape(label)+'</h1><nav class="pills" aria-label="News desks">'+"".join(jump)+'</nav></section>'
+ body='<section class="edition-index"><h1>'+html.escape(label)+'</h1><p><a href="/archive/">Browse the full archive</a></p><nav class="pills" aria-label="News desks">'+"".join(jump)+'</nav></section>'
  body+='<div class="sh"><h2>Latest stories</h2><span class="lbl">'+str(len(rows))+' stories</span></div><div class="edition-cards">'+"".join(cards)+'</div>'
- return '<!doctype html><html lang="'+language+'" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(label)+' — PoliticsHub.in</title><meta name="description" content="'+html.escape(label)+' from PoliticsHub.in."><link rel="canonical" href="'+canonical+'"><meta name="google-adsense-account" content="ca-pub-1752666987448533"><meta property="og:type" content="website"><meta property="og:title" content="'+html.escape(label)+' — PoliticsHub.in"><meta property="og:image" content="'+SITE_ORIGIN+'/api/og-home?v=20261022"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+html.escape(label)+' — PoliticsHub.in"><meta name="twitter:image" content="'+SITE_ORIGIN+'/api/og-home?v=20261022"><link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/site.css?v=edition4"><link rel="stylesheet" href="/assets/editorial.css?v=edition4"><link rel="stylesheet" href="/assets/polish.css?v=reader4"><link rel="stylesheet" href="/assets/newsroom-ui.css?v=focus1"><script src="/assets/ui.js?v=civics1" defer></script></head><body><header id="hd"><div class="top"><button class="ib burger" id="bg" aria-label="Open menu">☰</button><a class="logo" href="/" aria-label="PoliticsHub.in — home"><img id="lg" src="/favicon.svg" alt=""><span>Politics<span>Hub</span><small>.in</small></span></a><nav class="main" id="nav" aria-label="Sections"><a href="/">Home</a><a href="/archive/">Latest</a><a href="/india/">India</a><a href="/politics/">Politics</a><a href="/world/">World</a><a href="/explainers.html">Explainers</a><a href="/maharashtra/">मराठी</a><a href="/hindi/">हिंदी</a></nav><div class="acts"><button class="ib" id="sbtn" aria-label="Search">⌕</button></div></div><div class="tick" id="tick" hidden><span class="tag">LIVE <i class="dot"></i></span><div class="tk" id="tk"></div><button class="ib" id="pz" aria-label="Pause ticker" aria-pressed="false">Ⅱ</button></div></header><div id="bd"></div><aside id="dr" aria-hidden="true"><button class="ib" id="dx" aria-label="Close menu">×</button><nav id="dl"></nav><div class="ft">PoliticsHub.in<br><span>What matters, clearly.</span></div></aside><section id="sp" aria-hidden="true"><div class="sb"><form id="sf"><input id="si" type="search" autocomplete="off" placeholder="Search the full archive" aria-label="Search the full archive"><button class="ib" id="sx" type="button" aria-label="Close search">×</button></form><p id="sc" class="lbl" style="margin:18px 6px"></p><div id="sres"></div></div></section><main class="wrap"><div id="app">'+body+'</div></main><footer><div class="wrap"><div><img src="/favicon.svg" alt="PoliticsHub.in"><div class="ser">What matters,<br>clearly.</div></div><div><h4>EXPLORE</h4><p><a href="/">Home</a></p><p><a href="/about.html">About</a></p><p><a href="/archive/">All News Archive</a></p><p><a href="/guides/maharashtra-mlc.html">Maharashtra Council explainer</a></p><p><a href="/search.html">Search</a></p></div><div><h4>INFORMATION</h4><p><a href="/privacy.html">Privacy</a></p><p><a href="/cookies.html">Cookies</a></p><p><a href="/terms.html">Terms</a></p><p><a href="/settings.html">Settings</a></p><p><a href="/contact.html">Contact</a></p><p><small>© <span id="yr"></span> PoliticsHub.in</small></p></div></div></footer><script src="/assets/site.js?v=civics2"></script><script src="/assets/newsroom-ui.js?v=edition4"></script><script src="/assets/editorial-home.js?v=focus1"></script></body></html>'
+ return '<!doctype html><html lang="'+language+'" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(label)+' — PoliticsHub.in</title><meta name="description" content="'+html.escape(label)+' from PoliticsHub.in."><link rel="canonical" href="'+canonical+'"><meta name="google-adsense-account" content="ca-pub-1752666987448533"><meta property="og:type" content="website"><meta property="og:title" content="'+html.escape(label)+' — PoliticsHub.in"><meta property="og:image" content="'+SITE_ORIGIN+'/api/og-home?v=20261022"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+html.escape(label)+' — PoliticsHub.in"><meta name="twitter:image" content="'+SITE_ORIGIN+'/api/og-home?v=20261022"><link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/site.css?v=edition4"><link rel="stylesheet" href="/assets/editorial.css?v=edition4"><link rel="stylesheet" href="/assets/polish.css?v=reader4"><link rel="stylesheet" href="/assets/newsroom-ui.css?v=focus1"><script src="/assets/ui.js?v=civics1" defer></script></head><body><header id="hd"><div class="top"><button class="ib burger" id="bg" aria-label="Open menu">☰</button><a class="logo" href="/" aria-label="PoliticsHub.in — home"><img id="lg" src="/favicon.svg" alt=""><span>Politics<span>Hub</span><small>.in</small></span></a><nav class="main" id="nav" aria-label="Sections"><a href="/">Home</a><a href="/latest/">Latest</a><a href="/india/">India</a><a href="/politics/">Politics</a><a href="/world/">World</a><a href="/explainers.html">Explainers</a><a href="/maharashtra/">मराठी</a><a href="/hindi/">हिंदी</a></nav><div class="acts"><button class="ib" id="sbtn" aria-label="Search">⌕</button></div></div><div class="tick" id="tick" hidden><span class="tag">LIVE <i class="dot"></i></span><div class="tk" id="tk"></div><button class="ib" id="pz" aria-label="Pause ticker" aria-pressed="false">Ⅱ</button></div></header><div id="bd"></div><aside id="dr" aria-hidden="true"><button class="ib" id="dx" aria-label="Close menu">×</button><nav id="dl"></nav><div class="ft">PoliticsHub.in<br><span>What matters, clearly.</span></div></aside><section id="sp" aria-hidden="true"><div class="sb"><form id="sf"><input id="si" type="search" autocomplete="off" placeholder="Search the full archive" aria-label="Search the full archive"><button class="ib" id="sx" type="button" aria-label="Close search">×</button></form><p id="sc" class="lbl" style="margin:18px 6px"></p><div id="sres"></div></div></section><main class="wrap"><div id="app">'+body+'</div></main><footer><div class="wrap"><div><img src="/favicon.svg" alt="PoliticsHub.in"><div class="ser">What matters,<br>clearly.</div></div><div><h4>EXPLORE</h4><p><a href="/">Home</a></p><p><a href="/about.html">About</a></p><p><a href="/archive/">All News Archive</a></p><p><a href="/guides/maharashtra-mlc.html">Maharashtra Council explainer</a></p><p><a href="/search.html">Search</a></p></div><div><h4>INFORMATION</h4><p><a href="/privacy.html">Privacy</a></p><p><a href="/cookies.html">Cookies</a></p><p><a href="/terms.html">Terms</a></p><p><a href="/settings.html">Settings</a></p><p><a href="/contact.html">Contact</a></p><p><small>© <span id="yr"></span> PoliticsHub.in</small></p></div></div></footer><script src="/assets/site.js?v=desks1"></script><script src="/assets/newsroom-ui.js?v=edition4"></script><script src="/assets/editorial-home.js?v=desks1"></script></body></html>'
 
 
 def _enhance_section_seo(document, category):
@@ -466,7 +485,7 @@ def _enhance_section_seo(document, category):
  website = {"@type": "WebSite", "@id": SITE_ORIGIN + "/#website", "name": "PoliticsHub.in",
             "alternateName": ["PoliticsHub", "Politics Hub"],
             "url": SITE_ORIGIN + "/", "publisher": {"@id": publisher["@id"]}}
- page = {"@type": "CollectionPage", "name": ("Latest news" if category == "all" else section.title() + " news"),
+ page = {"@type": "CollectionPage", "name": ("Latest news" if category in {"all","latest"} else section.title() + " news"),
          "url": canonical, "description": description, "isPartOf": {"@id": website["@id"]}}
  schema = json.dumps({"@context": "https://schema.org", "@graph": [publisher, website, page]}, ensure_ascii=False).replace("<", "\\u003c")
  if category=='all':page['name']='PoliticsHub.in | Latest India, World & Politics News'
@@ -1444,10 +1463,10 @@ def seo_section(category):
   return redirect("/", code=301)
  if category=="maharashtra":
   return send_from_directory(app.static_folder,"maharashtra/index.html")
- if category not in CATEGORY_SLUGS.values():
+ if category!="latest" and category not in CATEGORY_SLUGS.values():
   if request.path.startswith("/api/"):return jsonify({"error":"not found"}),404
   return send_from_directory(app.static_folder,category)
- return Response(_enhance_section_seo(_section_html(category), category),mimetype="text/html",headers={"Cache-Control":"public,max-age=60,s-maxage=180"})
+ return Response(_enhance_section_seo(_section_html(category, local=True), category),mimetype="text/html",headers={"Cache-Control":"public,max-age=60,s-maxage=180"})
 
 @app.get("/search.html")
 def search_page():return redirect("/#/search",code=302)
@@ -2701,11 +2720,6 @@ def _discovery_row(row):
 
 def _archive_indexable(row, now=None):
  return row.get("_discovery_ready") is True or is_indexable(row, now=now)
-
-
-@app.get("/latest/", strict_slashes=False)
-def latest_redirect():
- return redirect("/archive/",code=301)
 
 
 @app.get("/api/seo-archive")

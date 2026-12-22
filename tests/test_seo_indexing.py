@@ -4,7 +4,6 @@ import re
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from sqlite3 import OperationalError
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
@@ -416,37 +415,37 @@ class CivicsPublishingTests(unittest.TestCase):
              patch.object(api, "_snapshot_rows", return_value=[{"id": 1, "title": "Saved report"}]):
             self.assertEqual(api._public_rows_for_section()[0]["title"], "Saved report")
 
-    def test_public_desks_and_latest_use_snapshot_after_sqlite_failure(self):
-        row = example()
-        saved = dict(row, id=45, category="world", title="World leaders reach an international agreement",
+    def test_news_fronts_never_wait_for_database_archive_or_upstreams(self):
+        india = example()
+        world = dict(india, id=45, category="world", title="World leaders reach an international agreement",
                      url="https://example.org/news/45")
-        client = api.app.test_client()
-        for route, headline in (("/india/", row["title"]), ("/world/", saved["title"]), ("/politics/", row["title"])):
-            with self.subTest(route=route), patch.object(api, "hosted_enabled", return_value=False), \
-                 patch.object(api, "db", side_effect=OperationalError("database is locked")) as database, \
-                 patch.object(api, "_snapshot_rows", return_value=[row, saved]) as snapshot:
-                response = client.get(route)
-                self.assertEqual(response.status_code, 200)
-                self.assertIn(headline, response.text)
-                database.assert_called_once()
-                snapshot.assert_called_once_with("all")
+        hidden = dict(india, id=46, status="pending", title="Unpublished fixture report to hide")
+        withheld = dict(india, id=47, url="https://example.org/withdrawn", title="Withdrawn fixture report to hide")
+        hindi = dict(india, id=48, category="hindi", title="भारत में आज नई नीति की घोषणा",
+                     url="https://example.org/news/48")
+        def local_feed(path):
+            return [hindi] if path.name=="hindi-news.json" else [india, world, hidden, withheld]
 
-        with patch.object(api, "db", side_effect=OperationalError("database is locked")), \
-             patch.object(api, "_discovery_feed", return_value=[row]), \
-             patch.object(api, "_archive_rows", return_value=[]):
-            response = client.get("/latest/", follow_redirects=True)
-            self.assertEqual(response.status_code, 200)
-            self.assertEqual(response.request.path, "/archive/")
-            self.assertIn(canonical_path(row), response.text)
-
-    def test_hosted_section_and_navigation_share_one_database_read(self):
-        row = example()
-        with patch.object(api, "hosted_enabled", return_value=True), \
-             patch.object(api, "_hosted_snapshot_rows", return_value=[row]) as snapshot:
-            response = api.app.test_client().get("/india/")
-        self.assertEqual(response.status_code, 200)
-        self.assertIn(canonical_path(row), response.text)
-        snapshot.assert_called_once()
+        forbidden = AssertionError("A news front attempted a backend request")
+        with patch.object(api, "db", side_effect=forbidden), \
+             patch.object(api, "_published_sitemap_rows", side_effect=forbidden), \
+             patch.object(api, "remote_rows", side_effect=forbidden), \
+             patch("app.live_publication.read_feed", side_effect=forbidden), \
+             patch("app.live_publication.source_withheld", side_effect=lambda url: url==withheld["url"]), \
+             patch.object(api, "read_json_rows", side_effect=local_feed):
+            client = api.app.test_client()
+            for route, canonical, row in (
+                ("/latest/", "/latest/", india), ("/india/", "/india/", india), ("/politics/", "/politics/", india),
+                ("/world/", "/world/", world), ("/hindi/", "/hindi/", hindi),
+                ("/api/seo-section/india", "/india/", india),
+            ):
+                with self.subTest(route=route):
+                    response = client.get(route)
+                    self.assertEqual(response.status_code, 200)
+                    self.assertIn(canonical_path(row), response.text)
+                    self.assertIn(f'<link rel="canonical" href="{SITE_ORIGIN}{canonical}">', response.text)
+                    self.assertNotIn(hidden["title"], response.text)
+                    self.assertNotIn(withheld["title"], response.text)
 
     def test_small_snapshot_index_skips_archive_normalization(self):
         with patch.object(api, "db", side_effect=RuntimeError("feed only")), \

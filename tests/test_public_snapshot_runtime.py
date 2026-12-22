@@ -54,9 +54,9 @@ class PublicSnapshotRuntimeTests(unittest.TestCase):
   import json
   entries=[
    {"id":77,"title":"Three AAP MLAs join BJP in Punjab","category":"india",
-    "status":"published","url":"https://example.org/political-report"},
+    "status":"published","public_source":True,"url":"https://example.org/political-report"},
    {"id":78,"title":"New hospital opens in district","category":"india",
-    "status":"published","url":"https://example.org/health-report"}
+    "status":"published","public_source":True,"url":"https://example.org/health-report"}
   ]
   Path(self.tmp.name,'news-data.json').write_text(json.dumps(entries))
   with patch.dict(os.environ,{'VERCEL':''}),patch.object(api.app,'_static_folder',self.tmp.name),patch.object(api,'db',side_effect=DatabaseUnavailable('down')):

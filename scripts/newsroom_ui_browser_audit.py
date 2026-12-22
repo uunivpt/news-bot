@@ -179,6 +179,46 @@ def run(base: str, output: Path) -> None:
             home()
         check('server-rendered categories and the static homepage both load the newsroom assets', delivery_paths)
 
+        def stalled_news_navigation():
+            isolated = browser.new_context(viewport={'width': 1440, 'height': 1050}, service_workers='block')
+            blocked = []
+            held = []
+            def route_request(route):
+                path = urlsplit(route.request.url).path
+                if route.request.is_navigation_request() and path in ('/latest/', '/india/', '/world/'):
+                    blocked.append(path)
+                    route.fulfill(status=502, body='Fixture gateway error')
+                elif path == '/api/news':
+                    held.append(route)
+                else:
+                    intercept(route)
+            isolated.route('**/*', route_request)
+            isolated.add_init_script("localStorage.setItem('ph-consent-v1','essential')")
+            try:
+                reader = isolated.new_page()
+                reader.goto(base + '/__newsroom_static_fixture', wait_until='domcontentloaded')
+                reader.locator('.ph14-lead').wait_for(timeout=4000)
+                require(bool(held), 'Live feed was not held by the outage fixture')
+                for key, label in (('latest', 'Latest'), ('india', 'India'), ('world', 'World')):
+                    reader.locator(f'nav.main a[data-k="{key}"]').click()
+                    require(urlsplit(reader.url).path == f'/{key}/', 'Desk URL did not change')
+                    require(reader.locator('nav.main a[aria-current="page"]').inner_text() == label,
+                            'Desk selection was not announced')
+                    require(reader.locator('.ph14-lead').is_visible(), 'Desk lost its visible stories')
+                reader.go_back()
+                require(urlsplit(reader.url).path == '/india/', 'Back button lost the prior desk')
+                require(reader.locator('nav.main a[aria-current="page"]').inner_text() == 'India',
+                        'Back button did not restore the active desk')
+                require(not blocked, 'In-page navigation requested a new gateway page')
+            finally:
+                for route in held:
+                    route.abort()
+                isolated.close()
+
+        check('Latest and desks work while the live API stalls and document requests would fail',
+              stalled_news_navigation)
+
+
         def density():
             compact = page.locator('[data-news-density="compact"]')
             compact.click()

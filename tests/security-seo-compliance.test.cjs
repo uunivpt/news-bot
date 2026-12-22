@@ -57,7 +57,10 @@ test('AdSense readiness inputs are packaged with hosted API function', () => {
   const config = JSON.parse(read('vercel.json'));
   const bundled = config.functions?.['api/index.py']?.includeFiles || '';
   assert.ok(bundled.length <= 256, 'Vercel includeFiles exceeds schema limit');
-  assert.ok(bundled.includes('public/{*.html,ads.txt,exam-notices.json,hindi-news.json}'), 'Vercel function does not package required public text files');
+  const publicFiles = bundled.match(/public\/\{([^}]+)\}/)?.[1].split(',') || [];
+  for (const file of ['*.html', 'ads.txt', 'exam-notices.json', 'hindi-news.json', 'news-data.json']) {
+    assert.ok(publicFiles.includes(file), 'Hosted function does not package ' + file);
+  }
   for (const page of [
     'ads.txt', 'hindi-news.json', 'exam-notices.json', 'about.html', 'contact.html', 'privacy.html', 'cookies.html',
     'terms.html', 'editorial-policy.html', 'corrections.html', 'licenses.html'
