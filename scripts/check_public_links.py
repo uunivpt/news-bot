@@ -1,0 +1,91 @@
+"""Verify that the bundled public feeds resolve to unambiguous story identities."""
+
+import gzip
+import json
+from pathlib import Path
+
+from app.live_publication import publication_key
+from app.news_numbers import news_number
+
+ARCHIVE = "app/data/public-archive.json.gz"
+FEEDS = (
+    ARCHIVE,
+    "public/news-data.json",
+    "public/hindi-news.json",
+    "app/data/official-exams.json",
+    "public/exam-notices.json",
+)
+MAX_BROWSER_ID = (1 << 53) - 1
+
+
+def checked_id(value, location):
+    if type(value) is not int or not 0 < value <= MAX_BROWSER_ID:
+        raise ValueError(f"{location} has an invalid public story ID")
+    return value
+
+
+def read_rows(root, filename):
+    opener = gzip.open if filename.endswith(".gz") else open
+    with opener(root / filename, "rt", encoding="utf-8") as stream:
+        rows = json.load(stream)
+    if filename.endswith(("official-exams.json", "exam-notices.json")) and isinstance(rows, dict):
+        rows = rows.get("items")
+    if not isinstance(rows, list):
+        raise ValueError(f"{filename} must contain a list of public stories")
+    return rows
+
+
+def verify_links(root):
+    """Check raw IDs, public numbers and archive aliases in one URL namespace."""
+    stories, aliases = {}, {}
+    total = 0
+    for filename in FEEDS:
+        for index, row in enumerate(read_rows(root, filename), 1):
+            location = f"{filename} row {index}"
+            if not isinstance(row, dict) or not isinstance(row.get("url"), str) or not row["url"].strip():
+                raise ValueError(f"{location} must have a source URL")
+            story_id = checked_id(row.get("id"), location)
+            number = news_number(row)
+            if "news_number" in row and row["news_number"] != number:
+                raise ValueError(f"{location} has a stale news number for story {story_id}")
+            key = publication_key(row)
+            if story_id in stories and stories[story_id][0] != key:
+                raise ValueError(f"Story ID {story_id} has different sources in {stories[story_id][1]} and {location}")
+            stories.setdefault(story_id, (key, location, number))
+            total += 1
+            if filename != ARCHIVE:
+                continue
+            legacy_ids = row.get("legacy_ids", [])
+            if not isinstance(legacy_ids, list):
+                raise ValueError(f"{location} has invalid archive aliases")
+            for value in legacy_ids:
+                alias = checked_id(value, location)
+                if alias == story_id or (alias in aliases and aliases[alias] != story_id):
+                    raise ValueError(f"Archive alias {alias} has an ambiguous destination at {location}")
+                aliases[alias] = story_id
+
+    claimed = {}
+
+    def claim(token, target):
+        existing = claimed.setdefault(str(token), target)
+        if existing != target:
+            raise ValueError(f"Public URL identity {token} resolves to both story {existing} and {target}")
+
+    for story_id, (key, location, number) in stories.items():
+        target = aliases.get(story_id, story_id)
+        if target != story_id and (location.startswith(ARCHIVE + " ") or stories[target][0] != key):
+            raise ValueError(f"Archive alias {story_id} conflicts with a current story in {location}")
+        claim(story_id, target)
+        claim(number, target)
+    for alias, target in aliases.items():
+        claim(alias, target)
+        claim(news_number({"id": alias}), target)
+    return total, len(claimed)
+
+
+if __name__ == "__main__":
+    try:
+        rows, identities = verify_links(Path(__file__).resolve().parents[1])
+    except (OSError, ValueError, EOFError) as error:
+        raise SystemExit(f"Public link check failed: {error}") from None
+    print(f"Validated {rows:,} feed and archive rows across {identities:,} public URL identities.")

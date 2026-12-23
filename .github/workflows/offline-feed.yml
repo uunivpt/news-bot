@@ -65,4 +65,5 @@ jobs:
           git add app/data/commons-photo-cache.json public/news-data.json public/exam-notices.json app/data/public-archive.json.gz app/data/official-exams.json .github/feed-release-state/news.json
           git commit -m "Refresh PoliticsHub public news snapshot"
           git pull --rebase origin main
+          PYTHONPATH=. python scripts/check_public_links.py
           git push origin HEAD:main
