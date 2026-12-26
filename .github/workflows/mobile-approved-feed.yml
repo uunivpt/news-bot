@@ -51,4 +51,5 @@ jobs:
           fi
           git commit -m "Publish approved Termux news to public feed"
           git pull --rebase origin main
+          PYTHONPATH=. python scripts/check_public_links.py
           git push origin HEAD:main

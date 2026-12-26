@@ -64,4 +64,5 @@ jobs:
           git diff --staged --quiet && exit 0
           git commit -m "Refresh PoliticsHub public news snapshot"
           git pull --rebase origin main
+          PYTHONPATH=. python scripts/check_public_links.py
           git push origin HEAD:main

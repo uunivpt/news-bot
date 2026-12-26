@@ -57,4 +57,5 @@ jobs:
           git add public/hindi-news.json .github/feed-release-state/hindi.json
           git commit -m "Refresh Hindi headline feed"
           git pull --rebase origin main
+          PYTHONPATH=. python scripts/check_public_links.py
           git push origin HEAD:main
