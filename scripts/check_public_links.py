@@ -84,8 +84,12 @@ def verify_links(root):
 
 
 if __name__ == "__main__":
+    from scripts.check_public_article_routes import verify_routes
+
     try:
         rows, identities = verify_links(Path(__file__).resolve().parents[1])
+        articles, redirects = verify_routes()
     except (OSError, ValueError, EOFError) as error:
         raise SystemExit(f"Public link check failed: {error}") from None
     print(f"Validated {rows:,} feed and archive rows across {identities:,} public URL identities.")
+    print(f"Checked {articles} canonical article responses and {redirects} archive redirects offline.")
