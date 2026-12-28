@@ -41,7 +41,7 @@ def verify_article(client, url):
     response = client.get(path, follow_redirects=False)
     if response.status_code != 200:
         raise ValueError(f"Sitemap article {path} returned HTTP {response.status_code}; expected 200")
-    head = BeautifulSoup(response.data, "html.parser", parse_only=None).head
+    head = BeautifulSoup(response.data, "html.parser").head
     if head is None:
         raise ValueError(f"Sitemap article {path} has no HTML head")
     canonicals = [tag.get("href") for tag in head.select('link[rel="canonical"]')]
@@ -59,7 +59,20 @@ def verify_redirect(client, alias, url):
         raise ValueError(f"Archive alias {alias} fails to redirect directly to {site_path(url)}")
 
 
-def verify_routes():
+def article_sample(by_desk, new_numbers):
+    """Keep historical coverage and add up to eight new sitemap URLs per desk."""
+    sample = set()
+    priority = set()
+    for urls in by_desk.values():
+        fresh = [url for url in urls if url.rsplit("/", 1)[-1] in new_numbers]
+        priority.update(spread(fresh, 8))
+        sample.update(spread(urls, 8))
+    # A title may be in both samples. Check that URL once, with priority first.
+    selected = sorted(priority) + sorted(sample - priority)
+    return selected, sum(url.rsplit("/", 1)[-1] in new_numbers for url in selected)
+
+
+def verify_routes(new_numbers=frozenset()):
     from api import index as api
 
     environment = {"DATABASE_URL": "", "DATABASE_3URL": "", "VERCEL": "",
@@ -79,14 +92,14 @@ def verify_routes():
         if not children:
             raise ValueError("Sitemap index has no article sitemap")
         by_desk = {}
-        for child in spread(children, 2):
+        for child in (children if new_numbers else spread(children, 2)):
             for url in sitemap_locations(client, child):
                 path = site_path(url)
                 by_desk.setdefault(path.split("/")[1], []).append(url)
         if not by_desk:
             raise ValueError("Article sitemap has no canonical URLs to check")
 
-        sampled = [url for desk in sorted(by_desk) for url in spread(by_desk[desk], 8)]
+        sampled, new_articles = article_sample(by_desk, new_numbers)
         for url in sampled:
             verify_article(client, url)
 
@@ -108,4 +121,4 @@ def verify_routes():
             old_number = news_number({"id": alias})
             verify_redirect(client, f"/{desk}/{old_number}", url)
             redirects += 2
-        return len(sampled), redirects
+        return len(sampled), redirects, new_articles

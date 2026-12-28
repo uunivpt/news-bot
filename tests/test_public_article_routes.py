@@ -5,7 +5,7 @@ from unittest.mock import Mock
 
 from flask import Response
 from app.seo_indexing import SITE_ORIGIN
-from scripts.check_public_article_routes import spread, verify_article, verify_redirect
+from scripts.check_public_article_routes import article_sample, spread, verify_article, verify_redirect
 
 URL = SITE_ORIGIN + "/india/123456789012"
 
@@ -21,6 +21,22 @@ def page(canonical=URL, *, status=200, robots="index,follow"):
 class PublicArticleRouteTests(unittest.TestCase):
     def test_sample_covers_both_ends_of_the_sitemap(self):
         self.assertEqual(spread(list(range(20)), 4), [0, 6, 12, 19])
+
+    def test_new_feed_links_join_the_sample_without_replacing_historical_coverage(self):
+        paths = [f"{SITE_ORIGIN}/india/{number}" for number in range(40)]
+        desks = {"india": paths}
+        original, _ = article_sample(desks, set())
+        selected, new_count = article_sample(desks, {"3", "9", "100"})
+        self.assertEqual(selected[:2], [paths[3], paths[9]])
+        self.assertEqual(new_count, 2)
+        self.assertTrue(set(original).issubset(selected))
+        self.assertEqual(len(set(selected)), len(selected))
+
+    def test_new_feed_sample_is_bounded_and_does_not_duplicate_regular_sample(self):
+        urls = [f"{SITE_ORIGIN}/india/{number}" for number in range(40)]
+        sample, count = article_sample({"india": urls}, {str(number) for number in range(40)})
+        self.assertEqual(len(sample), 8)
+        self.assertEqual(count, 8)
 
     def test_sitemap_location_must_be_the_actual_canonical(self):
         client = Mock()
