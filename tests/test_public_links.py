@@ -1,12 +1,13 @@
 import gzip
 import json
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from app.news_numbers import news_number
-from scripts.check_public_links import ARCHIVE, FEEDS, verify_links
+from scripts.check_public_links import ARCHIVE, FEEDS, new_feed_numbers, verify_links
 
 
 def story(story_id, url="https://example.org/story", **fields):
@@ -33,6 +34,21 @@ class PublicLinkTests(unittest.TestCase):
         self.write(ARCHIVE, [story(20, legacy_ids=[10])])
         self.write("public/news-data.json", [story(10), story(20, news_number=news_number({"id": 20}))])
         self.assertEqual(verify_links(self.root), (3, 4))
+
+    def test_git_baseline_detects_new_identities_across_desk_and_exam_feeds(self):
+        def git(*args):
+            subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True)
+
+        self.write("public/news-data.json", [story(10), story(20)])
+        git("init", "-q")
+        git("add", ".")
+        git("-c", "user.name=Fixture", "-c", "user.email=test@example.org", "commit", "-qm", "Old feeds")
+        self.write("public/news-data.json", [story(10)])
+        self.write("public/hindi-news.json", [story(20), story(30)])
+        self.write("app/data/official-exams.json", [story(40)])
+        self.write("public/exam-notices.json", [story(40)])
+        self.assertEqual(new_feed_numbers(self.root, "HEAD"),
+                         {news_number({"id": number}) for number in (30, 40)})
 
     def test_different_sources_cannot_claim_one_id_across_feeds(self):
         self.write("public/news-data.json", [story(10)])

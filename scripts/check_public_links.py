@@ -1,20 +1,22 @@
 """Verify that the bundled public feeds resolve to unambiguous story identities."""
 
+import argparse
 import gzip
 import json
 from pathlib import Path
+import subprocess
 
 from app.live_publication import publication_key
 from app.news_numbers import news_number
 
 ARCHIVE = "app/data/public-archive.json.gz"
-FEEDS = (
-    ARCHIVE,
+ROLLING_FEEDS = (
     "public/news-data.json",
     "public/hindi-news.json",
     "app/data/official-exams.json",
     "public/exam-notices.json",
 )
+FEEDS = (ARCHIVE, *ROLLING_FEEDS)
 MAX_BROWSER_ID = (1 << 53) - 1
 
 
@@ -27,7 +29,10 @@ def checked_id(value, location):
 def read_rows(root, filename):
     opener = gzip.open if filename.endswith(".gz") else open
     with opener(root / filename, "rt", encoding="utf-8") as stream:
-        rows = json.load(stream)
+        return unpack_rows(json.load(stream), filename)
+
+
+def unpack_rows(rows, filename):
     if filename.endswith(("official-exams.json", "exam-notices.json")) and isinstance(rows, dict):
         rows = rows.get("items")
     if not isinstance(rows, list):
@@ -83,13 +88,40 @@ def verify_links(root):
     return total, len(claimed)
 
 
-if __name__ == "__main__":
+def new_feed_numbers(root, previous_ref):
+    """Return public numbers for identities newly present in the rolling feeds."""
+    def git(*arguments):
+        return subprocess.check_output(["git", *arguments], cwd=root, text=True)
+
+    previous = git("rev-parse", "--verify", "--end-of-options", previous_ref + "^{commit}").strip()
+    old_ids = set()
+    for filename in ROLLING_FEEDS:
+        rows = unpack_rows(json.loads(git("show", f"{previous}:{filename}")), filename)
+        old_ids.update(row["id"] for row in rows)
+    return {
+        news_number(row) for filename in ROLLING_FEEDS for row in read_rows(root, filename)
+        if row["id"] not in old_ids
+    }
+
+
+def main():
     from scripts.check_public_article_routes import verify_routes
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--previous-ref", help="Compare rolling feeds with this local Git commit")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
     try:
-        rows, identities = verify_links(Path(__file__).resolve().parents[1])
-        articles, redirects = verify_routes()
-    except (OSError, ValueError, EOFError) as error:
+        rows, identities = verify_links(root)
+        new_numbers = new_feed_numbers(root, args.previous_ref) if args.previous_ref else set()
+        articles, redirects, new_articles = verify_routes(new_numbers)
+    except (OSError, ValueError, EOFError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"Public link check failed: {error}") from None
     print(f"Validated {rows:,} feed and archive rows across {identities:,} public URL identities.")
     print(f"Checked {articles} canonical article responses and {redirects} archive redirects offline.")
+    if args.previous_ref:
+        print(f"Checked {new_articles} articles sampled from {len(new_numbers)} new feed identities.")
+
+
+if __name__ == "__main__":
+    main()
