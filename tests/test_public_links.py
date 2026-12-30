@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from app.news_numbers import news_number
-from scripts.check_public_links import ARCHIVE, FEEDS, new_feed_numbers, verify_links
+from scripts.check_public_links import ARCHIVE, FEEDS, new_feed_stories, report_new_stories, verify_links
 
 
 def story(story_id, url="https://example.org/story", **fields):
@@ -47,8 +47,14 @@ class PublicLinkTests(unittest.TestCase):
         self.write("public/hindi-news.json", [story(20), story(30)])
         self.write("app/data/official-exams.json", [story(40)])
         self.write("public/exam-notices.json", [story(40)])
-        self.assertEqual(new_feed_numbers(self.root, "HEAD"),
+        self.assertEqual(set(new_feed_stories(self.root, "HEAD")),
                          {news_number({"id": number}) for number in (30, 40)})
+
+    def test_release_report_separates_sitemap_membership_from_sampled_routes(self):
+        report = report_new_stories(11, 3, {"Source withheld": ["123"]})
+        self.assertIn("10 of 11 new feed identities appear in the sitemap", report)
+        self.assertIn("Checked 3 of those article routes", report)
+        self.assertIn("Source withheld (1). Example public numbers 123", report)
 
     def test_different_sources_cannot_claim_one_id_across_feeds(self):
         self.write("public/news-data.json", [story(10)])

@@ -1,5 +1,6 @@
 """Check sitemap-to-reader routes against the bundled snapshot, without network access."""
 
+from collections import defaultdict
 import os
 from urllib.parse import urlsplit
 from unittest.mock import patch
@@ -8,7 +9,7 @@ from xml.etree import ElementTree as ET
 from bs4 import BeautifulSoup
 
 from app.news_numbers import news_number
-from app.seo_indexing import SITE_ORIGIN
+from app.seo_indexing import SITE_ORIGIN, web_index_exclusion
 
 
 def spread(items, limit):
@@ -72,7 +73,31 @@ def article_sample(by_desk, new_numbers):
     return selected, sum(url.rsplit("/", 1)[-1] in new_numbers for url in selected)
 
 
-def verify_routes(new_numbers=frozenset()):
+def sitemap_omissions(new_stories, indexed, *, resolve, project, withheld, indexed_sources):
+    """Group omitted public feed identities by a verified reason."""
+    reasons = defaultdict(list)
+    for number, story in sorted(new_stories.items()):
+        if number in indexed:
+            continue
+        if withheld(story.get("url")):
+            reason = "Source withheld"
+        else:
+            archived = resolve(number)
+            if archived and news_number(archived) != number:
+                reason = ("Redirects to a canonical archive story" if news_number(archived) in indexed
+                          else "Redirects to a story absent from the web sitemap")
+            else:
+                row = project(archived or story)
+                reason = web_index_exclusion(row)
+                if reason is None:
+                    reason = ("Source URL is already represented" if str(row.get("url") or "").strip() in indexed_sources
+                              else "No matching entry in the generated sitemap")
+        reasons[reason].append(number)
+    return dict(reasons)
+
+
+def verify_routes(new_stories=None):
+    new_stories = new_stories or {}
     from api import index as api
 
     environment = {"DATABASE_URL": "", "DATABASE_3URL": "", "VERCEL": "",
@@ -92,26 +117,31 @@ def verify_routes(new_numbers=frozenset()):
         if not children:
             raise ValueError("Sitemap index has no article sitemap")
         by_desk = {}
-        for child in (children if new_numbers else spread(children, 2)):
+        for child in (children if new_stories else spread(children, 2)):
             for url in sitemap_locations(client, child):
                 path = site_path(url)
                 by_desk.setdefault(path.split("/")[1], []).append(url)
         if not by_desk:
             raise ValueError("Article sitemap has no canonical URLs to check")
 
-        sampled, new_articles = article_sample(by_desk, new_numbers)
+        sampled, new_articles = article_sample(by_desk, new_stories)
         for url in sampled:
             verify_article(client, url)
 
         indexed = {site_path(url).rsplit("/", 1)[-1]: url
                    for urls in by_desk.values() for url in urls}
         candidates = []
+        indexed_sources = {row["url"].strip() for number, row in new_stories.items() if number in indexed}
         for row in api.public_archive._load():
             legacy = row.get("legacy_ids")
-            if not legacy:
+            if not legacy and not new_stories:
                 continue
             canonical = indexed.get(news_number(row))
-            if canonical:
+            if not canonical:
+                continue
+            if new_stories:
+                indexed_sources.add(str(row.get("url") or "").strip())
+            if legacy:
                 candidates.append((legacy[0], canonical))
         redirects = 0
         for alias, url in spread(candidates, 6):
@@ -121,4 +151,8 @@ def verify_routes(new_numbers=frozenset()):
             old_number = news_number({"id": alias})
             verify_redirect(client, f"/{desk}/{old_number}", url)
             redirects += 2
-        return len(sampled), redirects, new_articles
+        from app.live_publication import source_withheld
+        omissions = sitemap_omissions(new_stories, indexed, resolve=api.public_archive.by_id,
+                                      project=api._discovery_row, withheld=source_withheld,
+                                      indexed_sources=indexed_sources)
+        return len(sampled), redirects, new_articles, omissions
