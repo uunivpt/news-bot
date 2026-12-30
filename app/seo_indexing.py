@@ -72,41 +72,47 @@ def _article_text(row):
     return title, lead, article
 
 
-def is_indexable(row, now=None):
-    """Require genuine original-source context; exclusion is NOT a fact-check."""
+def web_index_exclusion(row, now=None):
+    """Explain a web-sitemap eligibility failure, or return None."""
     if not isinstance(row, dict) or row.get("status", "published") != "published":
-        return False
+        return "Not published"
     if not row.get("public_source") or str(row.get("source_type") or "").lower() == "telegram":
-        return False
+        return "No eligible public source"
     try:
         if int(row.get("id") or 0) <= 0:
-            return False
+            return "Invalid story ID"
     except (TypeError, ValueError, OverflowError):
-        return False
+        return "Invalid story ID"
     url = str(row.get("url") or "").strip()
     try:
         parsed = urlsplit(url)
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
-            return False
+            return "Missing or invalid HTTPS source"
     except ValueError:
-        return False
-    # Eligibility only checks for nonempty text. Full-report checks normalize
-    # whitespace separately when they measure content and compare passages.
+        return "Missing or invalid HTTPS source"
+    # Full-report checks normalize whitespace separately to compare the text.
     if not str(row.get("title") or "").strip() or not (
         str(row.get("bot_summary") or row.get("summary") or "").strip()
         or str(row.get("bot_article") or row.get("article") or "").strip()
     ):
-        return False
+        return "Missing headline or article text"
     published = _date(row.get("published_at_site") or row.get("published_at_iso") or row.get("published_at"))
     if not published:
         # An official PDF may have no published date. Do not invent one.
-        return (row.get("source_type") == "official_exam"
+        if (row.get("source_type") == "official_exam"
                 and not any(row.get(k) for k in ("published_at_site", "published_at_iso", "published_at"))
-                and _official_document(url))
+                and _official_document(url)):
+            return None
+        return "Missing or invalid publication date"
     current = now or datetime.now(timezone.utc)
     if published > current + timedelta(minutes=30):
-        return False
-    return True
+        return "Publication date is in the future"
+    return None
+
+
+def is_indexable(row, now=None):
+    """Require genuine original-source context for the web sitemap."""
+    return web_index_exclusion(row, now) is None
 
 
 def is_report_eligible(row, now=None):

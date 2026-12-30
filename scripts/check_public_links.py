@@ -3,6 +3,7 @@
 import argparse
 import gzip
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -88,7 +89,7 @@ def verify_links(root):
     return total, len(claimed)
 
 
-def new_feed_numbers(root, previous_ref):
+def new_feed_stories(root, previous_ref):
     """Return public numbers for identities newly present in the rolling feeds."""
     def git(*arguments):
         return subprocess.check_output(["git", *arguments], cwd=root, text=True)
@@ -98,10 +99,23 @@ def new_feed_numbers(root, previous_ref):
     for filename in ROLLING_FEEDS:
         rows = unpack_rows(json.loads(git("show", f"{previous}:{filename}")), filename)
         old_ids.update(row["id"] for row in rows)
-    return {
-        news_number(row) for filename in ROLLING_FEEDS for row in read_rows(root, filename)
-        if row["id"] not in old_ids
-    }
+    new = {}
+    for filename in ROLLING_FEEDS:
+        for row in read_rows(root, filename):
+            if row["id"] not in old_ids:
+                new.setdefault(news_number(row), row)
+    return new
+
+
+def report_new_stories(total, sampled, omissions):
+    missing = sum(map(len, omissions.values()))
+    lines = ["### New feed stories in the offline web sitemap",
+             f"{total - missing} of {total} new feed identities appear in the sitemap. "
+             f"Checked {sampled} of those article routes."]
+    for reason, numbers in sorted(omissions.items()):
+        examples = ", ".join(numbers[:5])
+        lines.append(f"- {reason} ({len(numbers)}). Example public numbers {examples}.")
+    return "\n".join(lines)
 
 
 def main():
@@ -113,14 +127,18 @@ def main():
     root = Path(__file__).resolve().parents[1]
     try:
         rows, identities = verify_links(root)
-        new_numbers = new_feed_numbers(root, args.previous_ref) if args.previous_ref else set()
-        articles, redirects, new_articles = verify_routes(new_numbers)
+        new_stories = new_feed_stories(root, args.previous_ref) if args.previous_ref else {}
+        articles, redirects, new_articles, omissions = verify_routes(new_stories)
     except (OSError, ValueError, EOFError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"Public link check failed: {error}") from None
     print(f"Validated {rows:,} feed and archive rows across {identities:,} public URL identities.")
     print(f"Checked {articles} canonical article responses and {redirects} archive redirects offline.")
     if args.previous_ref:
-        print(f"Checked {new_articles} articles sampled from {len(new_numbers)} new feed identities.")
+        report = report_new_stories(len(new_stories), new_articles, omissions)
+        print(report)
+        if summary_path := os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(summary_path, "a", encoding="utf-8") as summary:
+                summary.write("\n" + report + "\n")
 
 
 if __name__ == "__main__":
