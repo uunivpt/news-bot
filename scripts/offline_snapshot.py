@@ -21,6 +21,7 @@ from app.category_routing import normalize_category
 from app.rss import collect_rss_candidates, parse_date, rss_limit
 from app.source_text import source_text, complete_excerpt, reader_headline, HONORIFIC
 from app.normalize import normalize_url
+from app.live_publication import source_withheld
 
 OUTPUT = Path("public/news-data.json")
 MOBILE_REVIEWED = Path("public/mobile-reviewed.json")
@@ -56,11 +57,16 @@ def valid_url(value):
         return False
 
 
+def without_withheld_stories(rows):
+    """Remove editorially withheld sources while preserving other saved rows."""
+    return [row for row in rows if not isinstance(row, dict) or not source_withheld(row.get("url"))]
+
+
 def public_story(item, now):
     title = clean_text(item.title)
     summary = clean_text(item.summary)
     published = parse_date(item.published_at)
-    if not valid_url(item.url) or not published or is_source_error_page(title):
+    if not valid_url(item.url) or source_withheld(item.url) or not published or is_source_error_page(title):
         return None
     if published > now + timedelta(minutes=30) or now - published > MAX_AGE:
         return None
@@ -206,7 +212,7 @@ def mobile_reviewed_story(row, now):
     if not row.get("approved_at") or str(row.get("fact_check_status") or "").lower() not in {"passed", "verified", "approved", "reviewed"}:
         return None
     url = str(row.get("url") or "")
-    if not valid_url(url):
+    if not valid_url(url) or source_withheld(url):
         return None
     try:
         story_id = int(row.get("canonical_public_id") or row.get("phone_public_id") or row.get("id"))
@@ -362,16 +368,24 @@ def main():
         except (OSError, ValueError) as exc:
             log.warning("Ignoring corrupt local snapshot (%s)", type(exc).__name__)
 
+    allowed = without_withheld_stories(current)
+    removed = len(current) - len(allowed)
+    current = allowed
     mobile = load_mobile_reviewed()
     if not responded and not any(mobile_reviewed_story(row, now) for row in mobile):
-        log.error("All offline feed sources failed; preserving last published snapshot")
-        raise SystemExit(1)
-
-    result, fresh = merge_stories(current, collected, now)
-    result, mobile_changes = merge_mobile_reviewed(result, mobile, now)
-    fresh += mobile_changes
+        if not removed:
+            log.error("All offline feed sources failed; preserving last published snapshot")
+            raise SystemExit(1)
+        # Apply the explicit withdrawal and retain every other saved story.
+        result, fresh = current, 0
+    else:
+        result, fresh = merge_stories(current, collected, now)
+        result, mobile_changes = merge_mobile_reviewed(result, mobile, now)
+        fresh += mobile_changes
+    if removed:
+        log.info("Removed %d editorially withheld stories from the public snapshot", removed)
     retain_public_records(published_hindi_briefs(OUTPUT.with_name("hindi-news.json")) + current + result)
-    newest = max((parse_date(row.get("published_at")) for row in result), default=None)
+    newest = max((stamp for row in result if (stamp := parse_date(row.get("published_at")))), default=None)
     age_minutes = max(0, int((now - newest).total_seconds() / 60)) if newest else None
     log.info("Feed freshness: newest=%s age_minutes=%s; responded=%s with_eligible=%s failed=%s",
              newest, age_minutes, responded, productive, len(failed))
@@ -389,7 +403,7 @@ def main():
         and normalize_category(row.get("category"), row.get("title"), row.get("summary") or row.get("bot_summary")) != str(row.get("category") or "india").strip().lower()
         for row in current
     )
-    if fresh == 0 and not changed_categories:
+    if fresh == 0 and not changed_categories and not removed:
         log.info("No newly eligible stories or editorial changes; public snapshot unchanged")
         return
 
