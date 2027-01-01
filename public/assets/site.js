@@ -2,7 +2,7 @@
 const CATS=[['all','Home'],['latest','Latest'],['maharashtra','Maharashtra'],['india','India'],['politics','Politics'],['world','World'],['hindi','Hindi']];
 const NAV_CATS=[['all','Home'],['latest','Latest'],['india','India'],['politics','Politics'],['world','World'],['explainers','Explainers'],['maharashtra','मराठी'],['hindi','हिंदी']];
 function sectionLink(key){return key==='explainers'?'/explainers.html':hl(key)}
-const ENDPOINTS={api:'/api/news?category=all&limit=120',item:'/api/news/',search:'/api/search',snap:'/news-data.json',hindi:'/api/hindi-feed'};
+const ENDPOINTS={api:'/api/news?category=all&limit=120',item:'/api/news/',search:'/api/search',snap:'/news-data.json',hindi:'/api/hindi-feed',hindiSnap:'/hindi-news.json'};
 // Static reports under source review are not injected into the news feed.
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -75,7 +75,7 @@ function newsCategory(category,title,summary){
 function norm(a,i){const id=a.id??a.slug??a._id??'n'+i;const img=a.image||a.image_url||a.imageUrl||a.urlToImage||a.thumbnail||a.img||'';
  return{...a,id:String(id),title:a.title||a.headline||'Untitled',summary:a.summary||a.description||a.excerpt||'',body:a.article||a.bot_article||a.content||a.body||a.text||'',image:newsPhoto({...a,image:img}),category:newsCategory(a.category||a.section||'General',a.title||a.headline,a.summary||a.description||a.excerpt),source:String(a.source_name||(a.source&&a.source.name)||(typeof a.source==='string'?a.source:'')||a.publisher||'').trim(),date:a.published_at_iso||a.publishedAt||a.pubDate||a.date||a.published_at||a.created_at||'',url:a.url||a.link||'',author:a.author||a.author_name||'PoliticsHub Editorial Desk'}}
 const pick=j=>Array.isArray(j)?j:(j.articles||j.news||j.items||j.data||j.results);
-async function get(u,options={}){const deadline=AbortSignal.timeout(10000);const signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline;const r=await fetch(u,{signal,cache:u===ENDPOINTS.api?'no-store':'default',headers:{'Accept':'application/json'}});if(!r.ok)throw Error('News request failed');if(u===ENDPOINTS.api)S.apiMode=r.headers.get('X-News-Mode')||'live';const rows=pick(await r.json());if(!Array.isArray(rows)||(rows.length&&!rows.some(x=>x&&(x.title||x.headline))))throw Error('Invalid news response');const normalizedRows=rows.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)&&(x.title||x.headline)).map((x,i)=>{const img=x.image_url||x.image||x.imageUrl||x.urlToImage||x.thumbnail||x.img||'';const source=x.source_name||(x.source&&x.source.name)||x.source||x.publisher||'PoliticsHub';const date=x.published_at_iso||x.published_at_site||x.publishedAt||x.pubDate||x.date||x.published_at||x.created_at||'';const body=x.article||x.bot_article||x.content||x.body||x.text||'';const summary=x.summary||x.bot_summary||x.description||x.excerpt||'';return {...x,title:String(x.title||x.headline||'Untitled'),category:newsCategory(x.category||x.section||'india',x.title||x.headline,summary),id:String(x.id??x.slug??x._id??'n'+i),image:newsPhoto({...x,image:img}),source:String(source),date,body:String(body),summary:String(summary)};});const total=r.headers.get('X-Search-Total');if(total!==null&&Number.isFinite(Number(total)))normalizedRows.searchTotal=Number(total);return normalizedRows}
+async function get(u,options={}){const deadline=AbortSignal.timeout(10000);const signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline;const r=await fetch(u,{signal,cache:u===ENDPOINTS.api?'no-store':(u===ENDPOINTS.snap||u===ENDPOINTS.hindiSnap)?'no-cache':'default',headers:{'Accept':'application/json'}});if(!r.ok)throw Error('News request failed');if(u===ENDPOINTS.api)S.apiMode=r.headers.get('X-News-Mode')||'live';const rows=pick(await r.json());if(!Array.isArray(rows)||(rows.length&&!rows.some(x=>x&&(x.title||x.headline))))throw Error('Invalid news response');const normalizedRows=rows.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)&&(x.title||x.headline)).map((x,i)=>{const img=x.image_url||x.image||x.imageUrl||x.urlToImage||x.thumbnail||x.img||'';const source=x.source_name||(x.source&&x.source.name)||x.source||x.publisher||'PoliticsHub';const date=x.published_at_iso||x.published_at_site||x.publishedAt||x.pubDate||x.date||x.published_at||x.created_at||'';const body=x.article||x.bot_article||x.content||x.body||x.text||'';const summary=x.summary||x.bot_summary||x.description||x.excerpt||'';return {...x,title:String(x.title||x.headline||'Untitled'),category:newsCategory(x.category||x.section||'india',x.title||x.headline,summary),id:String(x.id??x.slug??x._id??'n'+i),image:newsPhoto({...x,image:img}),source:String(source),date,body:String(body),summary:String(summary)};});const total=r.headers.get('X-Search-Total');if(total!==null&&Number.isFinite(Number(total)))normalizedRows.searchTotal=Number(total);return normalizedRows}
 const CACHE_KEY='ph-news-cache';
 const LEGACY_CACHE_KEYS=['ph-news-cache-v6','ph-news-cache-v5','ph-news-cache-v4'];
 function cacheSave(items){if(!preferencesAllowed())return;try{localStorage.setItem(CACHE_KEY,JSON.stringify({ts:Date.now(),items}));}catch(e){}}
@@ -85,7 +85,7 @@ function cacheLoad(){
   const keys=[CACHE_KEY,...LEGACY_CACHE_KEYS];
   for(const key of keys){
    const x=JSON.parse(localStorage.getItem(key)||'null');
-   if(x&&Array.isArray(x.items)&&x.items.length){
+   if(x&&Array.isArray(x.items)){
     if(key!==CACHE_KEY)cacheSave(x.items);
     return x;
    }
@@ -242,7 +242,7 @@ function mergeFeeds(a,b){
  return [...seen.values()].sort((x,y)=>ts(y.date)-ts(x.date)||0)
 }
 async function load(opts={}){
- let a=[],b=[],h=[],painted=false,apiOK=false;
+ let a=[],b=[],h=[],painted=false,apiOK=false,snapshotOK=false,hindiOK=false;
  const early=!!opts.early;
  const paintFirst=(rows,mode)=>{
   if(!early||painted||S.items.length||!rows?.length)return;
@@ -252,7 +252,7 @@ async function load(opts={}){
  // the static snapshot while the live request continues in the background.
  let snapshotRequest;
  const loadSnapshot=()=>snapshotRequest??=(get(ENDPOINTS.snap).then(rows=>{
-  b=rows;S.snap=b.length?'ok':'empty';paintFirst(b,'snapshot');
+  b=rows;snapshotOK=true;S.snap=b.length?'ok':'empty';paintFirst(b,'snapshot');
  }).catch(()=>{S.snap='bad'}));
  const snapshotTimer=early?setTimeout(loadSnapshot,450):null;
  const apiP=get(ENDPOINTS.api).then(rows=>{
@@ -260,17 +260,25 @@ async function load(opts={}){
   if(!snapshotRequest)S.snap='standby';
   paintFirst(a,S.apiMode==='snapshot'?'snapshot':'api');
  }).catch(async()=>{S.api='bad';await loadSnapshot()}).finally(()=>{if(snapshotTimer!==null)clearTimeout(snapshotTimer)});
- const hindiP=get(ENDPOINTS.hindi).then(rows=>{h=rows}).catch(()=>{h=S.items.filter(item=>inCat(item,"hindi"))});
+ const acceptHindi=rows=>{h=rows;hindiOK=true};
+ const hindiP=get(ENDPOINTS.hindi).then(acceptHindi).catch(()=>{
+  return get(ENDPOINTS.hindiSnap).then(acceptHindi).catch(()=>{});
+ });
  await Promise.allSettled([apiP,hindiP]);
  const existing=S.items.slice();
- // Prefer today's published snapshot to stale browser storage when the database
- // is unavailable; cached stories may have URLs that no longer resolve.
- const hasServerFeed=apiOK||b.length>0||h.length>0;
- S.items=mergeFeeds(apiOK?a:(b.length?b:existing),h);
+ const primary=apiOK?a:(snapshotOK?b:existing);
+ const isHindi=item=>inCat(item,'hindi');
+ // A valid empty feed is authoritative for its own desk. An unavailable
+ // feed can use previously read stories without retaining a withdrawn desk.
+ const hindi=hindiOK?h:[...primary.filter(isHindi),...existing.filter(isHindi)];
+ S.items=mergeFeeds(primary.filter(item=>!isHindi(item)),hindi);
+ S.primaryFeedCurrent=apiOK||snapshotOK;
+ S.hindiFeedCurrent=hindiOK;
  if(S.items.length){
   S.mode=apiOK?(S.apiMode==='snapshot'?'snapshot':'api'):(b.length||h.length?'snapshot':'cached');
-  if(hasServerFeed)cacheSave(S.items);
  } else {S.mode='empty'}
+ // Record valid empty results too, including across a subsequent page load.
+ if(S.primaryFeedCurrent||S.hindiFeedCurrent)cacheSave(S.items);
  updateSearchSources();updateFeedStatus();
 }
 // The edition renderer is installed by editorial-home.js after this controller.
@@ -367,12 +375,14 @@ async function refreshLatest(force=false){
  if(!force&&Date.now()-lastRefreshAt<15000)return;
  liveRefreshBusy=true;
  const category=activeFeedCategory(),before=feedSignature(S.items,category);
+ const beforeCurrent=category==='hindi'?S.hindiFeedCurrent:S.primaryFeedCurrent;
  try{
   await load();
   const after=feedSignature(S.items,category);
   ticker();
-  if(after!==before&&onStoryListRoute()){
-   if(window.scrollY>80)pendingHomeRefresh=true;
+  const current=category==='hindi'?S.hindiFeedCurrent:S.primaryFeedCurrent;
+  if((after!==before||(!beforeCurrent&&current))&&onStoryListRoute()){
+   if(window.scrollY>80&&!(current&&!after))pendingHomeRefresh=true;
    else render(true);
   }
   updateFeedStatus();

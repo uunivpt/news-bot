@@ -6,8 +6,10 @@ const source=fs.readFileSync('public/assets/site.js','utf8');
 // Execute the real data-loading functions without the browser UI bootstrap.
 const prefix=source.slice(0,source.indexOf('function setActive'));
 const feeds=source.slice(source.indexOf('function mergeFeeds'),source.indexOf('var home;'));
-function harness(responses){
- const context=vm.createContext({URL,Date,AbortSignal,fetch:async url=>{
+function harness(responses, saved={}){
+ const storage=new Map(Object.entries(saved));
+ const localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)};
+ const context=vm.createContext({URL,Date,AbortSignal,localStorage,fetch:async url=>{
   const result=responses[url];if(result instanceof Error)throw result;
   return {ok:true,headers:{get:()=>null},json:async()=>result};
  },document:{addEventListener(){}},ticker(){},render(){},updateFeedStatus(){},updateSearchSources(){}});
@@ -31,6 +33,40 @@ test('API outage serves snapshot with a non-live state',async()=>{
  await vm.runInContext('load()',ctx);
  assert.equal(vm.runInContext("S.items.find(i=>i.id==='1').title",ctx),'Saved');
  assert.equal(vm.runInContext('S.mode',ctx),'snapshot');
+});
+test('empty English snapshot replaces its cache when the API fails',async()=>{
+ const ctx=harness({'/api/news?category=all&limit=120':new Error('offline'),
+  '/news-data.json':[], '/api/hindi-feed':[{id:2,title:'भारत में ताजा खबर',category:'hindi'}]});
+ vm.runInContext("S.items=[{id:'1',title:'Withdrawn English report',category:'india'}]",ctx);
+ await vm.runInContext('load()',ctx);
+ assert.equal(vm.runInContext("S.items.map(row=>row.id).join(',')",ctx),'2');
+ assert.equal(vm.runInContext('S.primaryFeedCurrent',ctx),true);
+});
+test('empty Hindi snapshot replaces only its cache when its API fails',async()=>{
+ const ctx=harness({'/api/news?category=all&limit=120':[{id:1,title:'Current English report',category:'india'}],
+  '/api/hindi-feed':new Error('offline'), '/hindi-news.json':[]});
+ vm.runInContext("S.items=[{id:'2',title:'भारत में पुरानी खबर',category:'hindi'}]",ctx);
+ await vm.runInContext('load()',ctx);
+ assert.equal(vm.runInContext("S.items.map(row=>row.id).join(',')",ctx),'1');
+ assert.equal(vm.runInContext('S.hindiFeedCurrent',ctx),true);
+});
+test('empty revalidated feeds do not resurrect old optional storage after reload',async()=>{
+ const ctx=harness({'/api/news?category=all&limit=120':new Error('offline'),
+  '/news-data.json':[], '/api/hindi-feed':new Error('offline'), '/hindi-news.json':[]}, {
+   'ph-consent-v1':'preferences',
+   'ph-news-cache-v6':JSON.stringify({items:[{id:1,title:'Old withdrawn headline',category:'india'}]})
+ });
+ vm.runInContext("S.items=cacheLoad().items",ctx);
+ await vm.runInContext('load()',ctx);
+ assert.equal(vm.runInContext("S.items.length",ctx),0);
+ assert.equal(vm.runInContext("cacheLoad().items.length",ctx),0);
+});
+test('unreachable feeds still allow last-known stories',async()=>{
+ const ctx=harness({});
+ vm.runInContext("S.items=[{id:'1',title:'Last known English report',category:'india'},{id:'2',title:'भारत में पुरानी खबर',category:'hindi'}]",ctx);
+ await vm.runInContext('load()',ctx);
+ assert.equal(vm.runInContext('S.items.length',ctx),2);
+ assert.equal(vm.runInContext('S.mode',ctx),'cached');
 });
 test('out-of-order search responses cannot replace the newest query',async()=>{
  const elements={'#si':{value:'first'},'#sc':{textContent:''},'#sres':{innerHTML:''}};

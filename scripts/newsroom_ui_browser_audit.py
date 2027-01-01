@@ -218,6 +218,45 @@ def run(base: str, output: Path) -> None:
         check('Latest and desks work while the live API stalls and document requests would fail',
               stalled_news_navigation)
 
+        def empty_snapshot_replaces_saved_headlines():
+            def feed_response(route):
+                path = urlsplit(route.request.url).path
+                if path in ('/api/news', '/api/hindi-feed'):
+                    route.fulfill(status=502, body='Fixture upstream outage')
+                elif path in ('/news-data.json', '/hindi-news.json'):
+                    route.fulfill(json=[])
+                else:
+                    intercept(route)
+
+            for cached in (False, True):
+                isolated = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+                isolated.route('**/*', feed_response)
+                if cached:
+                    isolated.add_init_script(
+                        """localStorage.setItem('ph-consent-v1','preferences');
+                        localStorage.setItem('ph-news-cache-v6', JSON.stringify({items:[{
+                          id:700,category:'india',title:'Withdrawn fixture headline',source:'Fixture'
+                        }]}));"""
+                    )
+                else:
+                    isolated.add_init_script("localStorage.setItem('ph-consent-v1','essential')")
+                try:
+                    reader = isolated.new_page()
+                    reader.goto(base + '/__newsroom_static_fixture', wait_until='domcontentloaded')
+                    reader.get_by_role('heading', name='No reports in this desk yet').wait_for()
+                    require(not reader.locator('#news-home-title').count(), 'Old static headlines remained visible')
+                    require('Withdrawn fixture headline' not in reader.locator('#app').inner_text(),
+                            'A cached headline survived the validated empty feed')
+                    if cached:
+                        require(reader.evaluate("JSON.parse(localStorage.getItem('ph-news-cache')).items.length") == 0,
+                                'The validated empty list was not saved')
+                finally:
+                    isolated.close()
+
+        check('valid empty snapshots replace old static headlines and optional cache',
+              empty_snapshot_replaces_saved_headlines)
+
+
 
         def density():
             compact = page.locator('[data-news-density="compact"]')
