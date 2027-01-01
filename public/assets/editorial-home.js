@@ -230,7 +230,9 @@ function pickReads(stories) {
   const start=`<div class="ph14-home ph-ui-home"><div class="edition-day">
    <span><b>${esc(c==='all'?'India edition':label)}</b>${esc(day)}</span>
    <div class="ph-ui-intro-actions"><a href="/briefing/">Quick briefing　→</a></div></div>`;
-  if(!lead && (S.api!=='empty' && document.querySelector('#app .edition-cards a.edition-story') || (c==='all' && document.querySelector('#news-home-title'))))return;
+  const currentFeed = c==='hindi' ? S.hindiFeedCurrent : S.primaryFeedCurrent;
+  if(!lead && !currentFeed && (document.querySelector('#app .edition-cards a.edition-story') ||
+      (c==='all' && document.querySelector('#news-home-title'))))return;
   if(!lead){$('#app').innerHTML=start+'<div class="msg"><h1>No reports in this desk yet</h1><p>Browse another desk or return when more stories are published.</p><p><a class="btn secondary" href="/archive/">Browse the archive</a></p></div>'+'</div>';if(ui)ui.bind($('#app .ph-ui-home'));return}
   var leadPublished=phTs(lead.date);
   var leadPublishedMarkup=leadPublished>0 && leadPublished<Date.now()+86400000
