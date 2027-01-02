@@ -1871,14 +1871,15 @@ def public_search():
    rows=matching_news(rows,q)
    overlay_applied=True
   else:rows=[dict(row) for row in database.search_public(q)]+_archive_rows(database,q)
- except RuntimeError:
+ except (RuntimeError, PostgresError, SQLiteError):
   rows=_snapshot_rows("all",q)+_archive_rows(search=q)
  finally:
   if database is not None:database.close()
  if not overlay_applied:rows+=matching_news(_hindi_rows()+_official_exam_rows(),q)
- # Deduplicate identities, not similar headlines across different news dates.
+ from app.live_publication import without_withheld_sources
+ # Apply withdrawals before deduplication, ranking, totals and pagination.
  unique=[]; ids=set(); urls=set()
- for row in rows:
+ for row in without_withheld_sources(rows):
   if str(row["id"]) in ids or row.get("url") in urls:continue
   ids.add(str(row["id"])); urls.add(row.get("url"))
   row["category"]=normalize_category(row.get("category"),row.get("title"),row.get("bot_summary") or row.get("summary"))

@@ -61,15 +61,36 @@ def phone_enabled():
     return os.getenv('POLITICSHUB_LOCAL_ADMIN')=='1' and os.getenv('VERCEL')!='1' and len(os.getenv('POLITICSHUB_ADMIN_BRIDGE_SECRET',''))>=32
 
 
+_WITHHELD_PATH = Path(__file__).parent / "data/archive-withheld.json"
+
+
 @lru_cache(maxsize=4)
-def _withheld(path,modified):
-    try:return set(json.loads(Path(path).read_text()))
-    except (OSError,ValueError,TypeError):return set()
+def _withheld(path, modified):
+    try:
+        return frozenset(json.loads(Path(path).read_text(encoding="utf-8")))
+    except (OSError, ValueError, TypeError):
+        return frozenset()
+
+
+def _withheld_source_hashes():
+    try:
+        return _withheld(str(_WITHHELD_PATH), _WITHHELD_PATH.stat().st_mtime_ns)
+    except OSError:
+        return frozenset()
+
+
+def _withheld_source(url, hashes):
+    return bool(hashes) and hashlib.sha256(str(url or "").encode()).hexdigest() in hashes
+
 
 def source_withheld(url):
-    file=Path(__file__).parent/'data/archive-withheld.json'
-    if not file.exists():return False
-    return hashlib.sha256(str(url or '').encode()).hexdigest() in _withheld(str(file),file.stat().st_mtime_ns)
+    return _withheld_source(url, _withheld_source_hashes())
+
+
+def without_withheld_sources(rows):
+    """Apply one consistent editorial withdrawal list to a batch of public rows."""
+    hashes = _withheld_source_hashes()
+    return (row for row in rows if not _withheld_source(row.get("url"), hashes))
 
 
 def export_row(row,*,body=True,featured=None):
